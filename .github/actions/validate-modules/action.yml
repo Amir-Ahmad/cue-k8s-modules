@@ -16,21 +16,20 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - name: Setup CUE
-      uses: cue-lang/setup-cue@v1.0.1
+    - name: Set up Go
+      uses: actions/setup-go@v7
       with:
-        version: 'v0.15.0-alpha.2'
+        go-version: '1.27.x'
+        cache-dependency-path: test/go.sum
 
-    - name: Setup Timoni
-      if: inputs.is-timoni == 'true'
-      uses: stefanprodan/timoni/actions/setup@main
+    - name: Set up module tools
+      uses: jdx/mise-action@v5
       with:
-        version: 0.25.1
-
-    - name: Setup Go
-      uses: actions/setup-go@v5
-      with:
-        go-version: '1.24.x'
+        version: v2026.12.15
+        install: true
+        install_args: aqua:cue-lang/cue ${{ inputs.is-timoni == 'true' && 'aqua:stefanprodan/timoni' || '' }}
+        cache: true
+        github_token: ${{ inputs.github-token }}
 
     - name: Run Go tests
       shell: bash

@@ -1,0 +1,4 @@
+[tools]
+go = "1.27.5"
+"aqua:cue-lang/cue" = "v0.18.1"
+"aqua:stefanprodan/timoni" = "v0.25.1"
