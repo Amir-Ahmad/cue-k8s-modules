@@ -9,24 +9,20 @@ import (
 #PushSecret: {
 	_embeddedResource
 
-	// APIVersion defines the versioned schema of this representation
-	// of an object.
-	// Servers should convert recognized schemas to the latest
-	// internal value, and
+	// APIVersion defines the versioned schema of this representation of an object.
+	// Servers should convert recognized schemas to the latest internal value, and
 	// may reject unrecognized values.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
 	apiVersion?: string
 
-	// Kind is a string value representing the REST resource this
-	// object represents.
-	// Servers may infer this from the endpoint the client submits
-	// requests to.
+	// Kind is a string value representing the REST resource this object represents.
+	// Servers may infer this from the endpoint the client submits requests to.
 	// Cannot be updated.
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// PushSecretSpec configures the behavior of the PushSecret.
@@ -52,28 +48,106 @@ import (
 			}
 
 			// Metadata is metadata attached to the secret.
-			// The structure of metadata is provider specific, please look it
-			// up in the provider documentation.
-			metadata?: null | bool | number | string | [...] | {
-				...
+			// The structure of metadata is provider specific, please look it up in the provider documentation.
+			metadata?: null | bool | number | string | [...] | {...}
+		}]
+
+		// DataTo defines bulk push rules that expand source Secret keys into provider entries.
+		dataTo?: [...{
+			// Used to define a conversion Strategy for the secret keys
+			conversionStrategy?: "None" | "ReverseUnicode"
+
+			// Match pattern for selecting keys from the source Secret.
+			// If not specified, all keys are selected.
+			match?: {
+				// Regexp matches keys by regular expression.
+				// If not specified, all keys are matched.
+				regexp?: string
+			}
+
+			// Metadata is metadata attached to the secret.
+			// The structure of metadata is provider specific, please look it up in the provider documentation.
+			metadata?: null | bool | number | string | [...] | {...}
+
+			// RemoteKey is the name of the single provider secret that will receive ALL
+			// matched keys bundled as a JSON object (e.g. {"DB_HOST":"...","DB_USER":"..."}).
+			// When set, per-key expansion is skipped and a single push is performed.
+			// The provider's store prefix (if any) is still prepended to this value.
+			// When not set, each matched key is pushed as its own individual provider secret.
+			remoteKey?: string
+
+			// Rewrite operations to transform keys before pushing to the provider.
+			// Operations are applied sequentially.
+			rewrite?: [...{
+				// Used to rewrite with regular expressions.
+				regexp?: {
+					// Used to define the regular expression of a re.Compiler.
+					source!: string
+
+					// Used to define the target pattern of a ReplaceAll operation.
+					target!: string
+				}
+
+				// Used to apply string transformation on the secrets.
+				transform?: {
+					// Used to define the template to apply on the secret name.
+					// `.value ` will specify the secret name in the template.
+					template!: string
+				}
+			}]
+
+			// StoreRef specifies which SecretStore to push to. Required.
+			storeRef?: {
+				// Kind of the SecretStore resource (SecretStore or ClusterSecretStore)
+				kind?: "SecretStore" | "ClusterSecretStore"
+
+				// Optionally, sync to secret stores with label selector
+				labelSelector?: {
+					// matchExpressions is a list of label selector requirements. The requirements are ANDed.
+					matchExpressions?: [...{
+						// key is the label key that the selector applies to.
+						key!: string
+
+						// operator represents a key's relationship to a set of values.
+						// Valid operators are In, NotIn, Exists and DoesNotExist.
+						operator!: string
+
+						// values is an array of string values. If the operator is In or NotIn,
+						// the values array must be non-empty. If the operator is Exists or DoesNotExist,
+						// the values array must be empty. This array is replaced during a strategic
+						// merge patch.
+						values?: [...string]
+					}]
+
+					// matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+					// map is equivalent to an element of matchExpressions, whose key field is "key", the
+					// operator is "In", and the values array contains only "value". The requirements are ANDed.
+					matchLabels?: [string]: string
+				}
+
+				// Optionally, sync to the SecretStore of the given name
+				name?: strings.MaxRunes(
+					253,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}
 		}]
 
 		// Deletion Policy to handle Secrets in the provider.
 		deletionPolicy?: "Delete" | "None"
 
-		// The Interval to which External Secrets will try to push a
-		// secret definition
+		// The Interval to which External Secrets will try to push a secret definition
 		refreshInterval?: string
 		secretStoreRefs!: [...{
-			// Kind of the SecretStore resource (SecretStore or
-			// ClusterSecretStore)
+			// Kind of the SecretStore resource (SecretStore or ClusterSecretStore)
 			kind?: "SecretStore" | "ClusterSecretStore"
 
 			// Optionally, sync to secret stores with label selector
 			labelSelector?: {
-				// matchExpressions is a list of label selector requirements. The
-				// requirements are ANDed.
+				// matchExpressions is a list of label selector requirements. The requirements are ANDed.
 				matchExpressions?: [...{
 					// key is the label key that the selector applies to.
 					key!: string
@@ -82,90 +156,107 @@ import (
 					// Valid operators are In, NotIn, Exists and DoesNotExist.
 					operator!: string
 
-					// values is an array of string values. If the operator is In or
-					// NotIn,
-					// the values array must be non-empty. If the operator is Exists
-					// or DoesNotExist,
-					// the values array must be empty. This array is replaced during a
-					// strategic
+					// values is an array of string values. If the operator is In or NotIn,
+					// the values array must be non-empty. If the operator is Exists or DoesNotExist,
+					// the values array must be empty. This array is replaced during a strategic
 					// merge patch.
 					values?: [...string]
 				}]
 
-				// matchLabels is a map of {key,value} pairs. A single {key,value}
-				// in the matchLabels
-				// map is equivalent to an element of matchExpressions, whose key
-				// field is "key", the
-				// operator is "In", and the values array contains only "value".
-				// The requirements are ANDed.
+				// matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+				// map is equivalent to an element of matchExpressions, whose key field is "key", the
+				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: string
 			}
 
 			// Optionally, sync to the SecretStore of the given name
 			name?: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 
 		// The Secret Selector (k8s source) for the Push Secret
-		selector!: struct.MinFields(
-			1) & struct.MaxFields(
-			1) & {
-				// Point to a generator to create a Secret.
-				generatorRef?: {
-					// Specify the apiVersion of the generator resource
-					apiVersion?: string
+		selector!: struct.MaxFields(
+			1,
+		) & struct.MinFields(
+			1,
+		) & {
+			// Point to a generator to create a Secret.
+			generatorRef?: {
+				// Specify the apiVersion of the generator resource
+				apiVersion?: string
 
-					// Specify the Kind of the generator resource
-					kind!: "ACRAccessToken" | "ClusterGenerator" | "CloudsmithAccessToken" | "ECRAuthorizationToken" | "Fake" | "GCRAccessToken" | "GithubAccessToken" | "QuayAccessToken" | "Password" | "SSHKey" | "STSSessionToken" | "UUID" | "VaultDynamicSecret" | "Webhook" | "Grafana" | "MFA"
+				// Specify the Kind of the generator resource
+				kind!: "ACRAccessToken" |
+					"BeyondtrustWorkloadCredentialsDynamicSecret" |
+					"ClusterGenerator" |
+					"CloudsmithAccessToken" |
+					"ECRAuthorizationToken" |
+					"Fake" |
+					"GCRAccessToken" |
+					"GithubAccessToken" |
+					"GitlabDeployToken" |
+					"QuayAccessToken" |
+					"Password" |
+					"SSHKey" |
+					"STSSessionToken" |
+					"UUID" |
+					"VaultDynamicSecret" |
+					"Webhook" |
+					"Grafana" |
+					"MFA"
 
-					// Specify the name of the generator resource
-					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
-				}
+				// Specify the name of the generator resource
+				name!: strings.MaxRunes(
+					253,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			}
 
-				// Select a Secret to Push.
-				secret?: {
-					// Name of the Secret.
-					// The Secret must exist in the same namespace as the PushSecret
-					// manifest.
-					name?: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			// Select a Secret to Push.
+			secret?: {
+				// Name of the Secret.
+				// The Secret must exist in the same namespace as the PushSecret manifest.
+				name?: strings.MaxRunes(
+					253,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
-					// Selector chooses secrets using a labelSelector.
-					selector?: {
-						// matchExpressions is a list of label selector requirements. The
-						// requirements are ANDed.
-						matchExpressions?: [...{
-							// key is the label key that the selector applies to.
-							key!: string
+				// Selector chooses secrets using a labelSelector.
+				selector?: {
+					// matchExpressions is a list of label selector requirements. The requirements are ANDed.
+					matchExpressions?: [...{
+						// key is the label key that the selector applies to.
+						key!: string
 
-							// operator represents a key's relationship to a set of values.
-							// Valid operators are In, NotIn, Exists and DoesNotExist.
-							operator!: string
+						// operator represents a key's relationship to a set of values.
+						// Valid operators are In, NotIn, Exists and DoesNotExist.
+						operator!: string
 
-							// values is an array of string values. If the operator is In or
-							// NotIn,
-							// the values array must be non-empty. If the operator is Exists
-							// or DoesNotExist,
-							// the values array must be empty. This array is replaced during a
-							// strategic
-							// merge patch.
-							values?: [...string]
-						}]
+						// values is an array of string values. If the operator is In or NotIn,
+						// the values array must be non-empty. If the operator is Exists or DoesNotExist,
+						// the values array must be empty. This array is replaced during a strategic
+						// merge patch.
+						values?: [...string]
+					}]
 
-						// matchLabels is a map of {key,value} pairs. A single {key,value}
-						// in the matchLabels
-						// map is equivalent to an element of matchExpressions, whose key
-						// field is "key", the
-						// operator is "In", and the values array contains only "value".
-						// The requirements are ANDed.
-						matchLabels?: [string]: string
-					}
+					// matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
+					// map is equivalent to an element of matchExpressions, whose key field is "key", the
+					// operator is "In", and the values array contains only "value". The requirements are ANDed.
+					matchLabels?: [string]: string
 				}
 			}
+		}
 
 		// Template defines a blueprint for the created Secret resource.
 		template?: {
@@ -175,50 +266,83 @@ import (
 			// that should be used to compile/execute the
 			// template specified in .data and .templateFrom[].
 			engineVersion?: "v2"
-			mergePolicy?:   "Replace" | "Merge"
 
-			// ExternalSecretTemplateMetadata defines metadata fields for the
-			// Secret blueprint.
+			// TemplateMergePolicy defines how the rendered template should be merged with
+			// the existing Secret data.
+			mergePolicy?: "Replace" | "Merge"
+
+			// ExternalSecretTemplateMetadata defines metadata fields for the Secret blueprint.
 			metadata?: {
 				annotations?: [string]: string
 				finalizers?: [...string]
 				labels?: [string]: string
 			}
 			templateFrom?: [...{
+				// TemplateRef specifies a reference to either a ConfigMap or a Secret resource.
 				configMap?: {
-					// A list of keys in the ConfigMap/Secret to use as templates for
-					// Secret data
+					// A list of keys in the ConfigMap/Secret to use as templates for Secret data
 					items!: [...{
 						// A key in the ConfigMap/Secret
-						key!:        strings.MaxRunes(
-								253) & strings.MinRunes(
-								1) & =~"^[-._a-zA-Z0-9]+$"
+						key!: strings.MaxRunes(
+							253,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
+
+						// TemplateScope specifies how the template keys should be interpreted.
 						templateAs?: "Values" | "KeysAndValues"
 					}]
 
 					// The name of the ConfigMap/Secret resource
 					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 				literal?: string
+
+				// TemplateRef specifies a reference to either a ConfigMap or a Secret resource.
 				secret?: {
-					// A list of keys in the ConfigMap/Secret to use as templates for
-					// Secret data
+					// A list of keys in the ConfigMap/Secret to use as templates for Secret data
 					items!: [...{
 						// A key in the ConfigMap/Secret
-						key!:        strings.MaxRunes(
-								253) & strings.MinRunes(
-								1) & =~"^[-._a-zA-Z0-9]+$"
+						key!: strings.MaxRunes(
+							253,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
+
+						// TemplateScope specifies how the template keys should be interpreted.
 						templateAs?: "Values" | "KeysAndValues"
 					}]
 
 					// The name of the ConfigMap/Secret resource
 					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
-				target?: "Data" | "Annotations" | "Labels"
+
+				// Target specifies where to place the template result.
+				// For Secret resources the accepted values are empty, "Data", "Annotations" and "Labels";
+				// any other value is rejected because it would allow writes to privileged Secret fields.
+				// For custom resources (when spec.target.manifest is set), this supports
+				// nested paths like "spec.database.config" or "data".
+				target?: string
+
+				// Used to define a decoding Strategy for the rendered template values.
+				// Defaults to None when omitted.
+				valuesDecodingStrategy?: "Auto" | "Base64" | "Base64URL" | "None"
 			}]
 			type?: string
 		}
@@ -227,8 +351,7 @@ import (
 		updatePolicy?: "Replace" | "IfNotExists"
 	}
 
-	// PushSecretStatus indicates the history of the status of
-	// PushSecret.
+	// PushSecretStatus indicates the history of the status of PushSecret.
 	status?: {
 		conditions?: [...{
 			lastTransitionTime?: time.Time
@@ -236,21 +359,16 @@ import (
 			reason?:             string
 			status!:             string
 
-			// PushSecretConditionType indicates the condition of the
-			// PushSecret.
+			// PushSecretConditionType indicates the condition of the PushSecret.
 			type!: string
 		}]
 
-		// refreshTime is the time and date the external secret was
-		// fetched and
+		// refreshTime is the time and date the external secret was fetched and
 		// the target secret updated
-		refreshTime?:
-			null | time.Time
+		refreshTime?: null | time.Time
 
-		// Synced PushSecrets, including secrets that already exist in
-		// provider.
-		// Matches secret stores to PushSecretData that was stored to that
-		// secret store.
+		// Synced PushSecrets, including secrets that already exist in provider.
+		// Matches secret stores to PushSecretData that was stored to that secret store.
 		syncedPushSecrets?: [string]: [string]: {
 			// Used to define a conversion Strategy for the secret keys
 			conversionStrategy?: "None" | "ReverseUnicode"
@@ -271,11 +389,8 @@ import (
 			}
 
 			// Metadata is metadata attached to the secret.
-			// The structure of metadata is provider specific, please look it
-			// up in the provider documentation.
-			metadata?: null | bool | number | string | [...] | {
-				...
-			}
+			// The structure of metadata is provider specific, please look it up in the provider documentation.
+			metadata?: null | bool | number | string | [...] | {...}
 		}
 
 		// SyncedResourceVersion keeps track of the last synced version.
@@ -285,16 +400,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "external-secrets.io/v1alpha1"
 	kind:       "PushSecret"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

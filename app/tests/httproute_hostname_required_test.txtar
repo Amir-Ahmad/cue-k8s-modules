@@ -1,6 +1,6 @@
 # HTTPRoutes require a hostname
 ! exec cue export -e out --out yaml ./apps/...
-stderr 'hostnames.*does not satisfy list.MinItems'
+stderr 'hostnames.*(required field missing|does not satisfy list\.MinItems)'
 
 -- apps/foo.cue --
 package app
