@@ -4,7 +4,6 @@ import (
 	"list"
 	"github.com/amir-ahmad/cue-k8s-modules/app/k8s"
 	gateway_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/gateway.networking.k8s.io/v1"
-	gateway_v1alpha2 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/gateway.networking.k8s.io/v1alpha2"
 )
 
 #IngressType:   "Ingress"
@@ -79,7 +78,7 @@ import (
 	}
 
 	if c.type == #TCPRouteType {
-		out: gateway_v1alpha2.#TCPRoute & {spec: {
+		out: gateway_v1.#TCPRoute & {spec: {
 			rules: [{
 				backendRefs: [{
 					name: c.serviceName
