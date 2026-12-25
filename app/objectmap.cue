@@ -43,6 +43,7 @@ import (
 #ObjectMap: clusterscoped: ClusterExternalSecret?: [string]: eso_v1.#ClusterExternalSecret
 #ObjectMap: namespaced: Gateway?: [string]:                  gateway_v1.#Gateway
 #ObjectMap: namespaced: HTTPRoute?: [string]:                gateway_v1.#HTTPRoute
+#ObjectMap: namespaced: TCPRoute?: [string]:                 gateway_v1.#TCPRoute
 #ObjectMap: namespaced: GRPCRoute?: [string]:                gateway_v1.#GRPCRoute
 #ObjectMap: namespaced: BackendTLSPolicy?: [string]:         gateway_v1.#BackendTLSPolicy
 #ObjectMap: clusterscoped: GatewayClass?: [string]:          gateway_v1.#GatewayClass
