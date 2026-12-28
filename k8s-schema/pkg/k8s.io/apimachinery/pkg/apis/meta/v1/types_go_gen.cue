@@ -25,6 +25,7 @@ import (
 //
 // +k8s:deepcopy-gen=false
 #TypeMeta: {
+
 	// Kind is a string value representing the REST resource this object represents.
 	// Servers may infer this from the endpoint the client submits requests to.
 	// Cannot be updated.
@@ -44,6 +45,7 @@ import (
 // ListMeta describes metadata that synthetic resources must have, including lists and
 // various status objects. A resource may have only one of {ObjectMeta, ListMeta}.
 #ListMeta: {
+
 	// Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.
 	// +optional
 	selfLink?: string @go(SelfLink) @protobuf(1,bytes,opt)
@@ -76,7 +78,28 @@ import (
 	// The intended use of the remainingItemCount is *estimating* the size of a collection. Clients
 	// should not rely on the remainingItemCount to be set or to be exact.
 	// +optional
-	remainingItemCount?: null | int64 @go(RemainingItemCount,*int64) @protobuf(4,bytes,opt)
+	remainingItemCount?: int64 @go(RemainingItemCount,*int64) @protobuf(4,bytes,opt)
+
+	// shardInfo is set when the list is a filtered subset of the full collection,
+	// as selected by a shard selector on the request. It echoes back the selector
+	// so clients can verify which shard they received and merge sharded responses.
+	// Clients should not cache sharded list responses as a full representation
+	// of the collection.
+	//
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
+	// +featureGate=ShardedListAndWatch
+	// +optional
+	shardInfo?: #ShardInfo @go(ShardInfo,*ShardInfo) @protobuf(5,bytes,opt)
+}
+
+// ShardInfo describes the shard selector that was applied to produce a list response.
+// Its presence on a list response indicates the list is a filtered subset.
+#ShardInfo: {
+
+	// selector is the shard selector string from the request, echoed back so clients
+	// can verify which shard they received and merge responses from multiple shards.
+	// +required
+	selector: string @go(Selector) @protobuf(1,bytes,opt)
 }
 
 #ObjectNameField: "metadata.name"
@@ -87,6 +110,7 @@ import (
 // ObjectMeta is metadata that all persisted resources must have, which includes all objects
 // users must create.
 #ObjectMeta: {
+
 	// Name must be unique within a namespace. Is required when creating resources, although
 	// some resources may allow a client to request the generation of an appropriate name
 	// automatically. Name is primarily intended for creation idempotence and configuration
@@ -120,6 +144,8 @@ import (
 	// Cannot be updated.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces
 	// +optional
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:immutable
 	namespace?: string @go(Namespace) @protobuf(3,bytes,opt)
 
 	// Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.
@@ -134,6 +160,8 @@ import (
 	// Read-only.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
 	uid?: types.#UID @go(UID) @protobuf(5,bytes,opt,casttype=k8s.io/kubernetes/pkg/types.UID)
 
 	// An opaque value that represents the internal version of this object that can
@@ -152,6 +180,10 @@ import (
 	// A sequence number representing a specific generation of the desired state.
 	// Populated by the system. Read-only.
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:minimum=0
+	// +k8s:alpha(since: "1.38")=+k8s:monotonic
+	// +k8s:alpha(since: "1.38")=+k8s:update=NoUnset
 	generation?: int64 @go(Generation) @protobuf(7,varint,opt)
 
 	// CreationTimestamp is a timestamp representing the server time when this object was
@@ -163,6 +195,7 @@ import (
 	// Null for lists.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
 	creationTimestamp?: #Time @go(CreationTimestamp) @protobuf(8,bytes,opt)
 
 	// DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This
@@ -184,14 +217,18 @@ import (
 	// Read-only.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
-	deletionTimestamp?: null | #Time @go(DeletionTimestamp,*Time) @protobuf(9,bytes,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	deletionTimestamp?: #Time @go(DeletionTimestamp,*Time) @protobuf(9,bytes,opt)
 
 	// Number of seconds allowed for this object to gracefully terminate before
 	// it will be removed from the system. Only set when deletionTimestamp is also set.
 	// May only be shortened.
 	// Read-only.
 	// +optional
-	deletionGracePeriodSeconds?: null | int64 @go(DeletionGracePeriodSeconds,*int64) @protobuf(10,varint,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	deletionGracePeriodSeconds?: int64 @go(DeletionGracePeriodSeconds,*int64) @protobuf(10,varint,opt)
 
 	// Map of string keys and values that can be used to organize and categorize
 	// (scope and select) objects. May match selectors of replication controllers
@@ -216,6 +253,7 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=uid
+	// +k8s:beta(since:"1.38")=+k8s:optional
 	ownerReferences?: [...#OwnerReference] @go(OwnerReferences,[]OwnerReference) @protobuf(13,bytes,rep)
 
 	// Must be empty before the object is deleted from the registry. Each entry
@@ -246,6 +284,7 @@ import (
 	//
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.38")=+k8s:optional
 	managedFields?: [...#ManagedFieldsEntry] @go(ManagedFields,[]ManagedFieldsEntry) @protobuf(17,bytes,rep)
 }
 
@@ -269,24 +308,29 @@ import (
 // be cluster-scoped, so there is no namespace field.
 // +structType=atomic
 #OwnerReference: {
+
 	// API version of the referent.
+	// +k8s:beta(since:"1.38")=+k8s:required
 	apiVersion: string @go(APIVersion) @protobuf(5,bytes,opt)
 
 	// Kind of the referent.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+	// +k8s:beta(since:"1.38")=+k8s:required
 	kind: string @go(Kind) @protobuf(1,bytes,opt)
 
 	// Name of the referent.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names
+	// +k8s:beta(since:"1.38")=+k8s:required
 	name: string @go(Name) @protobuf(3,bytes,opt)
 
 	// UID of the referent.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids
+	// +k8s:beta(since:"1.38")=+k8s:required
 	uid: types.#UID @go(UID) @protobuf(4,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
 
 	// If true, this reference points to the managing controller.
 	// +optional
-	controller?: null | bool @go(Controller,*bool) @protobuf(6,varint,opt)
+	controller?: bool @go(Controller,*bool) @protobuf(6,varint,opt)
 
 	// If true, AND if the owner has the "foregroundDeletion" finalizer, then
 	// the owner cannot be deleted from the key-value store until this
@@ -297,7 +341,7 @@ import (
 	// To set this field, a user needs "delete" permission of the owner,
 	// otherwise 422 (Unprocessable Entity) will be returned.
 	// +optional
-	blockOwnerDeletion?: null | bool @go(BlockOwnerDeletion,*bool) @protobuf(7,varint,opt)
+	blockOwnerDeletion?: bool @go(BlockOwnerDeletion,*bool) @protobuf(7,varint,opt)
 }
 
 // ListOptions is the query options to a standard REST list call.
@@ -349,7 +393,7 @@ import (
 	// Timeout for the list/watch call.
 	// This limits the duration of the call, regardless of any activity or inactivity.
 	// +optional
-	timeoutSeconds?: null | int64 @go(TimeoutSeconds,*int64) @protobuf(5,varint,opt)
+	timeoutSeconds?: int64 @go(TimeoutSeconds,*int64) @protobuf(5,varint,opt)
 
 	// limit is a maximum number of responses to return for a list call. If more items exist, the
 	// server will set the `continue` field on the list metadata to a value that can be used with the
@@ -409,7 +453,39 @@ import (
 	// Defaults to true if `resourceVersion=""` or `resourceVersion="0"` (for backward
 	// compatibility reasons) and to false otherwise.
 	// +optional
-	sendInitialEvents?: null | bool @go(SendInitialEvents,*bool) @protobuf(11,varint,opt)
+	sendInitialEvents?: bool @go(SendInitialEvents,*bool) @protobuf(11,varint,opt)
+
+	// shardSelector restricts the list of returned objects using a CEL-based
+	// shard selector expression. The format uses the shardRange() function
+	// combined with || (logical OR) to specify one or more hash ranges:
+	//
+	//   shardRange(object.metadata.uid, '0x0', '0x8000000000000000')
+	//   shardRange(object.metadata.uid, '0x0', '0x8000000000000000') || shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
+	//
+	// Field paths use CEL-style object-rooted syntax (e.g. "object.metadata.uid"),
+	// NOT the fieldSelector format ("metadata.uid"). Currently supported paths:
+	//   - object.metadata.uid
+	//   - object.metadata.namespace
+	//
+	// hexStart and hexEnd are single-quoted CEL string literals with a '0x' prefix,
+	// defining the inclusive lower and exclusive upper bounds over the 64-bit FNV-1a
+	// hash space. The full range is [0x0, 0x10000000000000000), where the exclusive
+	// upper bound equals 2^64.
+	//
+	// Examples:
+	//   2-shard split:
+	//     shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x8000000000000000')
+	//     shard 1: shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
+	//   4-shard split:
+	//     shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x4000000000000000')
+	//     shard 1: shardRange(object.metadata.uid, '0x4000000000000000', '0x8000000000000000')
+	//     shard 2: shardRange(object.metadata.uid, '0x8000000000000000', '0xc000000000000000')
+	//     shard 3: shardRange(object.metadata.uid, '0xc000000000000000', '0x10000000000000000')
+	//
+	// This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
+	// +featureGate=ShardedListAndWatch
+	// +optional
+	shardSelector?: string @go(ShardSelector) @protobuf(15,bytes,opt)
 }
 
 // InitialEventsAnnotationKey the name of the key
@@ -418,20 +494,6 @@ import (
 //
 // The annotation is added to a "Bookmark" event.
 #InitialEventsAnnotationKey: "k8s.io/initial-events-end"
-
-// InitialEventsListBlueprintAnnotationKey is the name of the key
-// where an empty, versioned list is encoded in the requested format
-// (e.g., protobuf, JSON, CBOR), then base64-encoded and stored as a string.
-//
-// This encoding matches the request encoding format, which may be
-// protobuf, JSON, CBOR, or others, depending on what the client requested.
-// This ensures that the reconstructed list can be processed through the
-// same decoder chain that would handle a standard LIST call response.
-//
-// The annotation is added to a "Bookmark" event and is used by clients
-// to guarantee the format consistency when reconstructing
-// the list during WatchList processing.
-#InitialEventsListBlueprintAnnotationKey: "kubernetes.io/initial-events-list-blueprint"
 
 // resourceVersionMatch specifies how the resourceVersion parameter is applied. resourceVersionMatch
 // may only be set if resourceVersion is also set.
@@ -445,7 +507,7 @@ import (
 
 #enumResourceVersionMatch:
 	#ResourceVersionMatchNotOlderThan |
-	#ResourceVersionMatchExact
+		#ResourceVersionMatchExact
 
 // ResourceVersionMatchNotOlderThan matches data at least as new as the provided
 // resourceVersion.
@@ -474,8 +536,8 @@ import (
 
 #enumDeletionPropagation:
 	#DeletePropagationOrphan |
-	#DeletePropagationBackground |
-	#DeletePropagationForeground
+		#DeletePropagationBackground |
+		#DeletePropagationForeground
 
 // Orphans the dependents.
 #DeletePropagationOrphan: #DeletionPropagation & "Orphan"
@@ -504,20 +566,20 @@ import (
 	// specified type will be used.
 	// Defaults to a per object value if not specified. zero means delete immediately.
 	// +optional
-	gracePeriodSeconds?: null | int64 @go(GracePeriodSeconds,*int64) @protobuf(1,varint,opt)
+	gracePeriodSeconds?: int64 @go(GracePeriodSeconds,*int64) @protobuf(1,varint,opt)
 
 	// Must be fulfilled before a deletion is carried out. If not possible, a 409 Conflict status will be
 	// returned.
 	// +k8s:conversion-gen=false
 	// +optional
-	preconditions?: null | #Preconditions @go(Preconditions,*Preconditions) @protobuf(2,bytes,opt)
+	preconditions?: #Preconditions @go(Preconditions,*Preconditions) @protobuf(2,bytes,opt)
 
 	// Deprecated: please use the PropagationPolicy, this field will be deprecated in 1.7.
 	// Should the dependent objects be orphaned. If true/false, the "orphan"
 	// finalizer will be added to/removed from the object's finalizers list.
 	// Either this field or PropagationPolicy may be set, but not both.
 	// +optional
-	orphanDependents?: null | bool @go(OrphanDependents,*bool) @protobuf(3,varint,opt)
+	orphanDependents?: bool @go(OrphanDependents,*bool) @protobuf(3,varint,opt)
 
 	// Whether and how garbage collection will be performed.
 	// Either this field or OrphanDependents may be set, but not both.
@@ -528,7 +590,7 @@ import (
 	// 'Foreground' - a cascading policy that deletes all dependents in the
 	// foreground.
 	// +optional
-	propagationPolicy?: null | #DeletionPropagation @go(PropagationPolicy,*DeletionPropagation) @protobuf(4,varint,opt)
+	propagationPolicy?: #DeletionPropagation @go(PropagationPolicy,*DeletionPropagation) @protobuf(4,varint,opt)
 
 	// When present, indicates that modifications should not be
 	// persisted. An invalid or unrecognized dryRun directive will
@@ -552,7 +614,7 @@ import (
 	// deletion flow. Use only if you REALLY know what you are doing.
 	// The default value is false, and the user must opt in to enable it
 	// +optional
-	ignoreStoreReadErrorWithClusterBreakingPotential?: null | bool @go(IgnoreStoreReadErrorWithClusterBreakingPotential,*bool) @protobuf(6,varint,opt)
+	ignoreStoreReadErrorWithClusterBreakingPotential?: bool @go(IgnoreStoreReadErrorWithClusterBreakingPotential,*bool) @protobuf(6,varint,opt)
 }
 
 // FieldValidationIgnore ignores unknown/duplicate fields
@@ -622,7 +684,7 @@ import (
 	// re-acquire conflicting fields owned by other people. Force
 	// flag must be unset for non-apply patch requests.
 	// +optional
-	force?: null | bool @go(Force,*bool) @protobuf(2,varint,opt)
+	force?: bool @go(Force,*bool) @protobuf(2,varint,opt)
 
 	// fieldManager is a name associated with the actor or entity
 	// that is making these changes. The value must be less than or
@@ -725,13 +787,14 @@ import (
 
 // Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
 #Preconditions: {
+
 	// Specifies the target UID.
 	// +optional
-	uid?: null | types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
+	uid?: types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
 
 	// Specifies the target ResourceVersion
 	// +optional
-	resourceVersion?: null | string @go(ResourceVersion,*string) @protobuf(2,bytes,opt)
+	resourceVersion?: string @go(ResourceVersion,*string) @protobuf(2,bytes,opt)
 }
 
 // Status is a return value for calls that don't return other objects.
@@ -765,8 +828,7 @@ import (
 	// is not guaranteed to conform to any schema except that defined by
 	// the reason type.
 	// +optional
-	// +listType=atomic
-	details?: null | #StatusDetails @go(Details,*StatusDetails) @protobuf(5,bytes,opt)
+	details?: #StatusDetails @go(Details,*StatusDetails) @protobuf(5,bytes,opt)
 
 	// Suggested HTTP return code for this status, 0 if not set.
 	// +optional
@@ -780,6 +842,7 @@ import (
 // and should assume that any attribute may be empty, invalid, or under
 // defined.
 #StatusDetails: {
+
 	// The name attribute of the resource associated with the status StatusReason
 	// (when there is a single name which can be described).
 	// +optional
@@ -825,25 +888,25 @@ import (
 
 #enumStatusReason:
 	#StatusReasonUnknown |
-	#StatusReasonUnauthorized |
-	#StatusReasonForbidden |
-	#StatusReasonNotFound |
-	#StatusReasonAlreadyExists |
-	#StatusReasonConflict |
-	#StatusReasonGone |
-	#StatusReasonInvalid |
-	#StatusReasonServerTimeout |
-	#StatusReasonStoreReadError |
-	#StatusReasonTimeout |
-	#StatusReasonTooManyRequests |
-	#StatusReasonBadRequest |
-	#StatusReasonMethodNotAllowed |
-	#StatusReasonNotAcceptable |
-	#StatusReasonRequestEntityTooLarge |
-	#StatusReasonUnsupportedMediaType |
-	#StatusReasonInternalError |
-	#StatusReasonExpired |
-	#StatusReasonServiceUnavailable
+		#StatusReasonUnauthorized |
+		#StatusReasonForbidden |
+		#StatusReasonNotFound |
+		#StatusReasonAlreadyExists |
+		#StatusReasonConflict |
+		#StatusReasonGone |
+		#StatusReasonInvalid |
+		#StatusReasonServerTimeout |
+		#StatusReasonStoreReadError |
+		#StatusReasonTimeout |
+		#StatusReasonTooManyRequests |
+		#StatusReasonBadRequest |
+		#StatusReasonMethodNotAllowed |
+		#StatusReasonNotAcceptable |
+		#StatusReasonRequestEntityTooLarge |
+		#StatusReasonUnsupportedMediaType |
+		#StatusReasonInternalError |
+		#StatusReasonExpired |
+		#StatusReasonServiceUnavailable
 
 // StatusReasonUnknown means the server has declined to indicate a specific reason.
 // The details field may contain other information about this error.
@@ -1008,6 +1071,7 @@ import (
 // StatusCause provides more information about an api.Status failure, including
 // cases when multiple errors are encountered.
 #StatusCause: {
+
 	// A machine-readable description of the cause of the error. If this value is
 	// empty there is no information available.
 	// +optional
@@ -1038,18 +1102,20 @@ import (
 
 #enumCauseType:
 	#CauseTypeFieldValueNotFound |
-	#CauseTypeFieldValueRequired |
-	#CauseTypeFieldValueDuplicate |
-	#CauseTypeFieldValueInvalid |
-	#CauseTypeFieldValueNotSupported |
-	#CauseTypeForbidden |
-	#CauseTypeTooLong |
-	#CauseTypeTooMany |
-	#CauseTypeInternal |
-	#CauseTypeTypeInvalid |
-	#CauseTypeUnexpectedServerResponse |
-	#CauseTypeFieldManagerConflict |
-	#CauseTypeResourceVersionTooLarge
+		#CauseTypeFieldValueRequired |
+		#CauseTypeFieldValueDuplicate |
+		#CauseTypeFieldValueInvalid |
+		#CauseTypeFieldValueNotSupported |
+		#CauseTypeForbidden |
+		#CauseTypeTooLong |
+		#CauseTypeTooShort |
+		#CauseTypeTooMany |
+		#CauseTypeTooFew |
+		#CauseTypeInternal |
+		#CauseTypeTypeInvalid |
+		#CauseTypeUnexpectedServerResponse |
+		#CauseTypeFieldManagerConflict |
+		#CauseTypeResourceVersionTooLarge
 
 // CauseTypeFieldValueNotFound is used to report failure to find a requested value
 // (e.g. looking up an ID).
@@ -1082,10 +1148,19 @@ import (
 // too-long value.  See TooLong().
 #CauseTypeTooLong: #CauseType & "FieldValueTooLong"
 
+// CauseTypeTooShort is used to report that the given value is too short.
+// This is similar to ErrorTypeInvalid. See TooShort().
+#CauseTypeTooShort: #CauseType & "FieldValueTooShort"
+
 // CauseTypeTooMany is used to report "too many". This is used to
 // report that a given list has too many items. This is similar to FieldValueTooLong,
 // but the error indicates quantity instead of length.
 #CauseTypeTooMany: #CauseType & "FieldValueTooMany"
+
+// CauseTypeTooFew is used to report "too few". This is used to
+// report that a given list has too few items. This is similar to FieldValueTooLong,
+// but the error indicates quantity instead of length.
+#CauseTypeTooFew: #CauseType & "FieldValueTooFew"
 
 // CauseTypeInternal is used to report other errors that are not related
 // to user input.  See InternalError().
@@ -1184,6 +1259,7 @@ import (
 
 // ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
 #ServerAddressByClientCIDR: {
+
 	// The CIDR with which clients can match their IP to figure out the server address that they should use.
 	clientCIDR: string @go(ClientCIDR) @protobuf(1,bytes,opt)
 
@@ -1195,6 +1271,7 @@ import (
 // GroupVersion contains the "group/version" and "version" string of a version.
 // It is made a struct to keep extensibility.
 #GroupVersionForDiscovery: {
+
 	// groupVersion specifies the API group and version in the form "group/version"
 	groupVersion: string @go(GroupVersion) @protobuf(1,bytes,opt)
 
@@ -1205,6 +1282,7 @@ import (
 
 // APIResource specifies the name of a resource and whether it is namespaced.
 #APIResource: {
+
 	// name is the plural name of the resource.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -1273,6 +1351,7 @@ import (
 // RootPaths lists the paths available at root.
 // For example: "/healthz", "/apis".
 #RootPaths: {
+
 	// paths are the paths available at root.
 	// +listType=atomic
 	paths: [...string] @go(Paths,[]string) @protobuf(1,bytes,rep)
@@ -1286,6 +1365,7 @@ import (
 // label selector matches no objects.
 // +structType=atomic
 #LabelSelector: {
+
 	// matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
 	// map is equivalent to an element of matchExpressions, whose key field is "key", the
 	// operator is "In", and the values array contains only "value". The requirements are ANDed.
@@ -1301,6 +1381,7 @@ import (
 // A label selector requirement is a selector that contains values, a key, and an operator that
 // relates the key and values.
 #LabelSelectorRequirement: {
+
 	// key is the label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -1322,9 +1403,9 @@ import (
 
 #enumLabelSelectorOperator:
 	#LabelSelectorOpIn |
-	#LabelSelectorOpNotIn |
-	#LabelSelectorOpExists |
-	#LabelSelectorOpDoesNotExist
+		#LabelSelectorOpNotIn |
+		#LabelSelectorOpExists |
+		#LabelSelectorOpDoesNotExist
 
 #LabelSelectorOpIn:           #LabelSelectorOperator & "In"
 #LabelSelectorOpNotIn:        #LabelSelectorOperator & "NotIn"
@@ -1334,6 +1415,7 @@ import (
 // FieldSelectorRequirement is a selector that contains values, a key, and an operator that
 // relates the key and values.
 #FieldSelectorRequirement: {
+
 	// key is the field selector key that the requirement applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -1355,9 +1437,9 @@ import (
 
 #enumFieldSelectorOperator:
 	#FieldSelectorOpIn |
-	#FieldSelectorOpNotIn |
-	#FieldSelectorOpExists |
-	#FieldSelectorOpDoesNotExist
+		#FieldSelectorOpNotIn |
+		#FieldSelectorOpExists |
+		#FieldSelectorOpDoesNotExist
 
 #FieldSelectorOpIn:           #FieldSelectorOperator & "In"
 #FieldSelectorOpNotIn:        #FieldSelectorOperator & "NotIn"
@@ -1367,11 +1449,13 @@ import (
 // ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource
 // that the fieldset applies to.
 #ManagedFieldsEntry: {
+
 	// Manager is an identifier of the workflow managing these fields.
 	manager?: string @go(Manager) @protobuf(1,bytes,opt)
 
 	// Operation is the type of operation which lead to this ManagedFieldsEntry being created.
 	// The only valid values for this field are 'Apply' and 'Update'.
+	// +k8s:beta(since: "1.38")=+k8s:required
 	operation?: #ManagedFieldsOperationType @go(Operation) @protobuf(2,bytes,opt,casttype=ManagedFieldsOperationType)
 
 	// APIVersion defines the version of this resource that this field set
@@ -1386,7 +1470,7 @@ import (
 	// timestamp does not update when a field is removed from the entry
 	// because another manager took it over.
 	// +optional
-	time?: null | #Time @go(Time,*Time) @protobuf(4,bytes,opt)
+	time?: #Time @go(Time,*Time) @protobuf(4,bytes,opt)
 
 	// FieldsType is the discriminator for the different fields format and version.
 	// There is currently only one possible value: "FieldsV1"
@@ -1394,7 +1478,7 @@ import (
 
 	// FieldsV1 holds the first JSON version format as described in the "FieldsV1" type.
 	// +optional
-	fieldsV1?: null | #FieldsV1 @go(FieldsV1,*FieldsV1) @protobuf(7,bytes,opt)
+	fieldsV1?: #FieldsV1 @go(FieldsV1,*FieldsV1) @protobuf(7,bytes,opt)
 
 	// Subresource is the name of the subresource used to update that object, or
 	// empty string if the object was updated through the main resource. The
@@ -1407,28 +1491,15 @@ import (
 }
 
 // ManagedFieldsOperationType is the type of operation which lead to a ManagedFieldsEntry being created.
+// +k8s:beta(since: "1.38")=+k8s:enum
 #ManagedFieldsOperationType: string // #enumManagedFieldsOperationType
 
 #enumManagedFieldsOperationType:
 	#ManagedFieldsOperationApply |
-	#ManagedFieldsOperationUpdate
+		#ManagedFieldsOperationUpdate
 
 #ManagedFieldsOperationApply:  #ManagedFieldsOperationType & "Apply"
 #ManagedFieldsOperationUpdate: #ManagedFieldsOperationType & "Update"
-
-// FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.
-//
-// Each key is either a '.' representing the field itself, and will always map to an empty set,
-// or a string representing a sub-field or item. The string will follow one of these four formats:
-// 'f:<name>', where <name> is the name of a field in a struct, or key in a map
-// 'v:<value>', where <value> is the exact json formatted value of a list item
-// 'i:<index>', where <index> is position of a item in a list
-// 'k:<keys>', where <keys> is a map of  a list item's key fields to their unique values
-// If a key maps to an empty Fields value, the field that key represents is part of the set.
-//
-// The exact format is defined in sigs.k8s.io/structured-merge-diff
-// +protobuf.options.(gogoproto.goproto_stringer)=false
-#FieldsV1: _
 
 // Table is a tabular representation of a set of API resources. The server transforms the
 // object into a set of preferred columns for quickly reviewing the objects.
@@ -1455,6 +1526,7 @@ import (
 // TableColumnDefinition contains information about a column returned in the Table.
 // +protobuf=false
 #TableColumnDefinition: {
+
 	// name is a human readable name for the column.
 	name: string @go(Name)
 
@@ -1482,11 +1554,12 @@ import (
 // TableRow is an individual row in a table.
 // +protobuf=false
 #TableRow: {
+
 	// cells will be as wide as the column definitions array and may contain strings, numbers (float64 or
 	// int64), booleans, simple maps, lists, or null. See the type field of the column definition for a
 	// more detailed description.
 	// +listType=atomic
-	cells: [...] @go(Cells,[]interface{})
+	cells: [..._] @go(Cells,[]interface{})
 
 	// conditions describe additional status of a row that are relevant for a human user. These conditions
 	// apply to the row, not to the object, and will be specific to table output. The only defined
@@ -1509,6 +1582,7 @@ import (
 // TableRowCondition allows a row to be marked with additional information.
 // +protobuf=false
 #TableRowCondition: {
+
 	// Type of row condition. The only defined value is 'Completed' indicating that the
 	// object this row represents has reached a completed state and may be given less visual
 	// priority than other rows. Clients are not required to honor any conditions but should
@@ -1536,12 +1610,13 @@ import (
 // visual priority than other resources.
 #RowCompleted: #RowConditionType & "Completed"
 
+// +k8s:beta(since: "1.38")=+k8s:enum
 #ConditionStatus: string // #enumConditionStatus
 
 #enumConditionStatus:
 	#ConditionTrue |
-	#ConditionFalse |
-	#ConditionUnknown
+		#ConditionFalse |
+		#ConditionUnknown
 
 #ConditionTrue:    #ConditionStatus & "True"
 #ConditionFalse:   #ConditionStatus & "False"
@@ -1552,8 +1627,8 @@ import (
 
 #enumIncludeObjectPolicy:
 	#IncludeNone |
-	#IncludeMetadata |
-	#IncludeObject
+		#IncludeMetadata |
+		#IncludeObject
 
 // IncludeNone returns no object.
 #IncludeNone: #IncludeObjectPolicy & "None"
@@ -1586,6 +1661,7 @@ import (
 	// Standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: #ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 }
 
@@ -1614,11 +1690,15 @@ import (
 //	    // +patchStrategy=merge
 //	    // +listType=map
 //	    // +listMapKey=type
+//	    // +k8s:beta(since: "1.38")=+k8s:optional
+//	    // +k8s:beta(since: "1.38")=+k8s:listType=map
+//	    // +k8s:beta(since: "1.38")=+k8s:listMapKey=type
 //	    Conditions []metav1.Condition `json:"conditions,omitempty" patchStrategy:"merge" patchMergeKey:"type" protobuf:"bytes,1,rep,name=conditions"`
 //
 //	    // other fields
 //	}
 #Condition: {
+
 	// type of condition in CamelCase or in foo.example.com/CamelCase.
 	// ---
 	// Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be
@@ -1628,12 +1708,15 @@ import (
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`
 	// +kubebuilder:validation:MaxLength=316
+	// +k8s:beta(since: "1.38")=+k8s:required
+	// +k8s:alpha(since: "1.38")=+k8s:format=k8s-label-key
 	type: string @go(Type) @protobuf(1,bytes,opt)
 
 	// status of the condition, one of True, False, Unknown.
 	// +required
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Enum=True;False;Unknown
+	// +k8s:beta(since: "1.38")=+k8s:required
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt)
 
 	// observedGeneration represents the .metadata.generation that the condition was set based upon.
@@ -1641,6 +1724,8 @@ import (
 	// with respect to the current state of the instance.
 	// +optional
 	// +kubebuilder:validation:Minimum=0
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:minimum=0
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(3,varint,opt)
 
 	// lastTransitionTime is the last time the condition transitioned from one status to another.
@@ -1649,6 +1734,7 @@ import (
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Type=string
 	// +kubebuilder:validation:Format=date-time
+	// +k8s:beta(since: "1.38")=+k8s:customValidation
 	lastTransitionTime: #Time @go(LastTransitionTime) @protobuf(4,bytes,opt)
 
 	// reason contains a programmatic identifier indicating the reason for the condition's last transition.
@@ -1661,12 +1747,17 @@ import (
 	// +kubebuilder:validation:MaxLength=1024
 	// +kubebuilder:validation:MinLength=1
 	// +kubebuilder:validation:Pattern=`^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$`
+	// +k8s:beta(since: "1.38")=+k8s:required
+	// +k8s:alpha(since: "1.38")=+k8s:maxBytes=1024
 	reason: string @go(Reason) @protobuf(5,bytes,opt)
 
 	// message is a human readable message indicating details about the transition.
 	// This may be an empty string.
-	// +required
-	// +kubebuilder:validation:Required
+	// +optional
+	// +kubebuilder:validation:Optional
+	// +default=""
 	// +kubebuilder:validation:MaxLength=32768
-	message: string @go(Message) @protobuf(6,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:maxBytes=32768
+	message?: string @go(Message) @protobuf(6,bytes,opt)
 }

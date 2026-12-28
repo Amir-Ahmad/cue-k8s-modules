@@ -72,20 +72,21 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // FlowSchema defines the schema of a group of flows. Note that a flow is made up of a set of inbound API requests with
 // similar attributes and is identified by a pair of strings: the name of the FlowSchema and a "flow distinguisher".
+// +k8s:supportsSubresource="/status"
 #FlowSchema: {
 	metav1.#TypeMeta
 
-	// `metadata` is the standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// `spec` is the specification of the desired behavior of a FlowSchema.
+	// spec is the specification of the desired behavior of a FlowSchema.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #FlowSchemaSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #FlowSchemaSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// `status` is the current status of a FlowSchema.
+	// status is the current status of a FlowSchema.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #FlowSchemaStatus @go(Status) @protobuf(3,bytes,opt)
@@ -106,24 +107,26 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // FlowSchemaSpec describes how the FlowSchema's specification looks like.
 #FlowSchemaSpec: {
-	// `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot
+
+	// priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot
 	// be resolved, the FlowSchema will be ignored and marked as invalid in its status.
 	// Required.
+	// +required
 	priorityLevelConfiguration: #PriorityLevelConfigurationReference @go(PriorityLevelConfiguration) @protobuf(1,bytes,opt)
 
-	// `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen
+	// matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen
 	// FlowSchema is among those with the numerically lowest (which we take to be logically highest)
 	// MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000].
 	// Note that if the precedence is not specified, it will be set to 1000 as default.
 	// +optional
 	matchingPrecedence?: int32 @go(MatchingPrecedence) @protobuf(2,varint,opt)
 
-	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema.
+	// distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema.
 	// `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	// +optional
-	distinguisherMethod?: null | #FlowDistinguisherMethod @go(DistinguisherMethod,*FlowDistinguisherMethod) @protobuf(3,bytes,opt)
+	distinguisherMethod?: #FlowDistinguisherMethod @go(DistinguisherMethod,*FlowDistinguisherMethod) @protobuf(3,bytes,opt)
 
-	// `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if
+	// rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if
 	// at least one member of rules matches the request.
 	// if it is an empty slice, there will be no requests matching the FlowSchema.
 	// +listType=atomic
@@ -136,7 +139,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 #enumFlowDistinguisherMethodType:
 	#FlowDistinguisherMethodByUserType |
-	#FlowDistinguisherMethodByNamespaceType
+		#FlowDistinguisherMethodByNamespaceType
 
 // FlowDistinguisherMethodByUserType specifies that the flow distinguisher is the username in the request.
 // This type is used to provide some insulation between users.
@@ -151,16 +154,20 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // FlowDistinguisherMethod specifies the method of a flow distinguisher.
 #FlowDistinguisherMethod: {
-	// `type` is the type of flow distinguisher method
+
+	// type is the type of flow distinguisher method
 	// The supported types are "ByUser" and "ByNamespace".
 	// Required.
+	// +required
 	type: #FlowDistinguisherMethodType @go(Type) @protobuf(1,bytes,opt)
 }
 
 // PriorityLevelConfigurationReference contains information that points to the "request-priority" being used.
 #PriorityLevelConfigurationReference: {
-	// `name` is the name of the priority level configuration being referenced
+
+	// name is the name of the priority level configuration being referenced
 	// Required.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 }
 
@@ -169,21 +176,23 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // a request if and only if both (a) at least one member of subjects matches the request and (b) at least one member
 // of resourceRules or nonResourceRules matches the request.
 #PolicyRulesWithSubjects: {
+
 	// subjects is the list of normal user, serviceaccount, or group that this rule cares about.
 	// There must be at least one member in this slice.
 	// A slice that includes both the system:authenticated and system:unauthenticated user groups matches every request.
 	// +listType=atomic
 	// Required.
+	// +required
 	subjects: [...#Subject] @go(Subjects,[]Subject) @protobuf(1,bytes,rep)
 
-	// `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the
+	// resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the
 	// target resource.
 	// At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
 	// +listType=atomic
 	// +optional
 	resourceRules?: [...#ResourcePolicyRule] @go(ResourceRules,[]ResourcePolicyRule) @protobuf(2,bytes,opt)
 
-	// `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb
+	// nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb
 	// and the target non-resource URL.
 	// +listType=atomic
 	// +optional
@@ -194,22 +203,24 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // ways of matching an originator; by user, group, or service account.
 // +union
 #Subject: {
-	// `kind` indicates which one of the other fields is non-empty.
+
+	// kind indicates which one of the other fields is non-empty.
 	// Required
+	// +required
 	// +unionDiscriminator
 	kind: #SubjectKind @go(Kind) @protobuf(1,bytes,opt)
 
-	// `user` matches based on username.
+	// user matches based on username.
 	// +optional
-	user?: null | #UserSubject @go(User,*UserSubject) @protobuf(2,bytes,opt)
+	user?: #UserSubject @go(User,*UserSubject) @protobuf(2,bytes,opt)
 
-	// `group` matches based on user group name.
+	// group matches based on user group name.
 	// +optional
-	group?: null | #GroupSubject @go(Group,*GroupSubject) @protobuf(3,bytes,opt)
+	group?: #GroupSubject @go(Group,*GroupSubject) @protobuf(3,bytes,opt)
 
-	// `serviceAccount` matches ServiceAccounts.
+	// serviceAccount matches ServiceAccounts.
 	// +optional
-	serviceAccount?: null | #ServiceAccountSubject @go(ServiceAccount,*ServiceAccountSubject) @protobuf(4,bytes,opt)
+	serviceAccount?: #ServiceAccountSubject @go(ServiceAccount,*ServiceAccountSubject) @protobuf(4,bytes,opt)
 }
 
 // SubjectKind is the kind of subject.
@@ -217,8 +228,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 #enumSubjectKind:
 	#SubjectKindUser |
-	#SubjectKindGroup |
-	#SubjectKindServiceAccount
+		#SubjectKindGroup |
+		#SubjectKindServiceAccount
 
 #SubjectKindUser:           #SubjectKind & "User"
 #SubjectKindGroup:          #SubjectKind & "Group"
@@ -226,28 +237,35 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // UserSubject holds detailed information for user-kind subject.
 #UserSubject: {
-	// `name` is the username that matches, or "*" to match all usernames.
+
+	// name is the username that matches, or "*" to match all usernames.
 	// Required.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 }
 
 // GroupSubject holds detailed information for group-kind subject.
 #GroupSubject: {
+
 	// name is the user group that matches, or "*" to match all user groups.
 	// See https://github.com/kubernetes/apiserver/blob/master/pkg/authentication/user/user.go for some
 	// well-known group names.
 	// Required.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 }
 
 // ServiceAccountSubject holds detailed information for service-account-kind subject.
 #ServiceAccountSubject: {
-	// `namespace` is the namespace of matching ServiceAccount objects.
+
+	// namespace is the namespace of matching ServiceAccount objects.
 	// Required.
+	// +required
 	namespace: string @go(Namespace) @protobuf(1,bytes,opt)
 
-	// `name` is the name of matching ServiceAccount objects, or "*" to match regardless of name.
+	// name is the name of matching ServiceAccount objects, or "*" to match regardless of name.
 	// Required.
+	// +required
 	name: string @go(Name) @protobuf(2,bytes,opt)
 }
 
@@ -261,27 +279,31 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // true or (d2) the request specifies a namespace and least one member
 // of namespaces matches the request's namespace.
 #ResourcePolicyRule: {
-	// `verbs` is a list of matching verbs and may not be empty.
+
+	// verbs is a list of matching verbs and may not be empty.
 	// "*" matches all verbs and, if present, must be the only entry.
 	// +listType=set
 	// Required.
+	// +required
 	verbs: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
 
-	// `apiGroups` is a list of matching API groups and may not be empty.
+	// apiGroups is a list of matching API groups and may not be empty.
 	// "*" matches all API groups and, if present, must be the only entry.
 	// +listType=set
 	// Required.
+	// +required
 	apiGroups: [...string] @go(APIGroups,[]string) @protobuf(2,bytes,rep)
 
-	// `resources` is a list of matching resources (i.e., lowercase
+	// resources is a list of matching resources (i.e., lowercase
 	// and plural) with, if desired, subresource.  For example, [
 	// "services", "nodes/status" ].  This list may not be empty.
 	// "*" matches all resources and, if present, must be the only entry.
 	// Required.
 	// +listType=set
+	// +required
 	resources: [...string] @go(Resources,[]string) @protobuf(3,bytes,rep)
 
-	// `clusterScope` indicates whether to match requests that do not
+	// clusterScope indicates whether to match requests that do not
 	// specify a namespace (which happens either because the resource
 	// is not namespaced or the request targets all namespaces).
 	// If this field is omitted or false then the `namespaces` field
@@ -289,7 +311,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// +optional
 	clusterScope?: bool @go(ClusterScope) @protobuf(4,varint,opt)
 
-	// `namespaces` is a list of target namespaces that restricts
+	// namespaces is a list of target namespaces that restricts
 	// matches.  A request that specifies a target namespace matches
 	// only if either (a) this list contains that target namespace or
 	// (b) this list contains "*".  Note that "*" matches any
@@ -306,13 +328,15 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // target non-resource URL. A NonResourcePolicyRule matches a request if and only if both (a) at least one member
 // of verbs matches the request and (b) at least one member of nonResourceURLs matches the request.
 #NonResourcePolicyRule: {
-	// `verbs` is a list of matching verbs and may not be empty.
+
+	// verbs is a list of matching verbs and may not be empty.
 	// "*" matches all verbs. If it is present, it must be the only entry.
 	// +listType=set
 	// Required.
+	// +required
 	verbs: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
 
-	// `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty.
+	// nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty.
 	// For example:
 	//   - "/healthz" is legal
 	//   - "/hea*" is illegal
@@ -322,11 +346,13 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// "*" matches all non-resource urls. if it is present, it must be the only entry.
 	// +listType=set
 	// Required.
+	// +required
 	nonResourceURLs: [...string] @go(NonResourceURLs,[]string) @protobuf(6,bytes,rep)
 }
 
 // FlowSchemaStatus represents the current state of a FlowSchema.
 #FlowSchemaStatus: {
+
 	// `conditions` is a list of the current states of FlowSchema.
 	// +listType=map
 	// +listMapKey=type
@@ -338,22 +364,27 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // FlowSchemaCondition describes conditions for a FlowSchema.
 #FlowSchemaCondition: {
-	// `type` is the type of the condition.
-	// Required.
-	type?: #FlowSchemaConditionType @go(Type) @protobuf(1,bytes,opt)
 
-	// `status` is the status of the condition.
-	// Can be True, False, Unknown.
+	// type is the type of the condition.
 	// Required.
+	// +required
+	type: #FlowSchemaConditionType @go(Type) @protobuf(1,bytes,opt)
+
+	// status is the status of the condition.
+	// Should be specified and set to one of True, False, Unknown.
+	// +optional
 	status?: #ConditionStatus @go(Status) @protobuf(2,bytes,opt)
 
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
+	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
+	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
+	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
 
@@ -361,20 +392,21 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 #FlowSchemaConditionType: string
 
 // PriorityLevelConfiguration represents the configuration of a priority level.
+// +k8s:supportsSubresource="/status"
 #PriorityLevelConfiguration: {
 	metav1.#TypeMeta
 
-	// `metadata` is the standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// `spec` is the specification of the desired behavior of a "request-priority".
+	// spec is the specification of the desired behavior of a "request-priority".
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #PriorityLevelConfigurationSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #PriorityLevelConfigurationSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// `status` is the current status of a "request-priority".
+	// status is the current status of a "request-priority".
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #PriorityLevelConfigurationStatus @go(Status) @protobuf(3,bytes,opt)
@@ -396,7 +428,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // PriorityLevelConfigurationSpec specifies the configuration of a priority level.
 // +union
 #PriorityLevelConfigurationSpec: {
-	// `type` indicates whether this priority level is subject to
+
+	// type indicates whether this priority level is subject to
 	// limitation on request execution.  A value of `"Exempt"` means
 	// that requests of this priority level are not subject to a limit
 	// (and thus are never queued) and do not detract from the
@@ -405,21 +438,28 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// _are_ subject to limits and (b) some of the server's limited
 	// capacity is made available exclusively to this priority level.
 	// Required.
+	// +required
 	// +unionDiscriminator
+	// +k8s:beta(since: "1.37")=+k8s:required
+	// +k8s:beta(since: "1.37")=+k8s:modeDiscriminator
 	type: #PriorityLevelEnablement @go(Type) @protobuf(1,bytes,opt)
 
-	// `limited` specifies how requests are handled for a Limited priority level.
-	// This field must be non-empty if and only if `type` is `"Limited"`.
+	// limited specifies how requests are handled for a Limited priority level.
+	// This field must be non-empty if and only if type is `"Limited"`.
 	// +optional
-	limited?: null | #LimitedPriorityLevelConfiguration @go(Limited,*LimitedPriorityLevelConfiguration) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:optional
+	// +k8s:beta(since: "1.37")=+k8s:ifMode("Limited")=+k8s:required
+	limited?: #LimitedPriorityLevelConfiguration @go(Limited,*LimitedPriorityLevelConfiguration) @protobuf(2,bytes,opt)
 
-	// `exempt` specifies how requests are handled for an exempt priority level.
+	// exempt specifies how requests are handled for an exempt priority level.
 	// This field MUST be empty if `type` is `"Limited"`.
 	// This field MAY be non-empty if `type` is `"Exempt"`.
 	// If empty and `type` is `"Exempt"` then the default values
 	// for `ExemptPriorityLevelConfiguration` apply.
 	// +optional
-	exempt?: null | #ExemptPriorityLevelConfiguration @go(Exempt,*ExemptPriorityLevelConfiguration) @protobuf(3,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:optional
+	// +k8s:beta(since: "1.37")=+k8s:ifMode("Exempt")=+k8s:optional
+	exempt?: #ExemptPriorityLevelConfiguration @go(Exempt,*ExemptPriorityLevelConfiguration) @protobuf(3,bytes,opt)
 }
 
 // PriorityLevelEnablement indicates whether limits on execution are enabled for the priority level
@@ -427,7 +467,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 #enumPriorityLevelEnablement:
 	#PriorityLevelEnablementExempt |
-	#PriorityLevelEnablementLimited
+		#PriorityLevelEnablementLimited
 
 // PriorityLevelEnablementExempt means that requests are not subject to limits
 #PriorityLevelEnablementExempt: #PriorityLevelEnablement & "Exempt"
@@ -440,7 +480,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 //   - How are requests for this priority level limited?
 //   - What should be done with requests that exceed the limit?
 #LimitedPriorityLevelConfiguration: {
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the
+
+	// nominalConcurrencyShares (NCS) contributes to the computation of the
 	// NominalConcurrencyLimit (NominalCL) of this level.
 	// This is the number of execution seats available at this priority level.
 	// This is used both for requests dispatched from this priority level
@@ -461,12 +502,13 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// "jail" for this priority level that is used to hold some request(s)
 	//
 	// +optional
-	nominalConcurrencyShares?: null | int32 @go(NominalConcurrencyShares,*int32) @protobuf(1,varint,opt)
+	nominalConcurrencyShares?: int32 @go(NominalConcurrencyShares,*int32) @protobuf(1,varint,opt)
 
-	// `limitResponse` indicates what to do with requests that can not be executed right now
-	limitResponse?: #LimitResponse @go(LimitResponse) @protobuf(2,bytes,opt)
+	// limitResponse indicates what to do with requests that can not be executed right now
+	// +required
+	limitResponse: #LimitResponse @go(LimitResponse) @protobuf(2,bytes,opt)
 
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that
+	// lendablePercent prescribes the fraction of the level's NominalCL that
 	// can be borrowed by other priority levels. The value of this
 	// field must be between 0 and 100, inclusive, and it defaults to 0.
 	// The number of seats that other levels can borrow from this level, known
@@ -475,10 +517,10 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	//
 	// +optional
-	lendablePercent?: null | int32 @go(LendablePercent,*int32) @protobuf(3,varint,opt)
+	lendablePercent?: int32 @go(LendablePercent,*int32) @protobuf(3,varint,opt)
 
-	// `borrowingLimitPercent`, if present, configures a limit on how many
-	// seats this priority level can borrow from other priority levels.
+	// borrowingLimitPercent configures a limit on how many
+	// seats this priority level can borrow from other priority levels, if present.
 	// The limit is known as this level's BorrowingConcurrencyLimit
 	// (BorrowingCL) and is a limit on the total number of seats that this
 	// level may borrow at any one time.
@@ -493,7 +535,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// its own nominal concurrency limit (NominalCL).
 	// When this field is left `nil`, the limit is effectively infinite.
 	// +optional
-	borrowingLimitPercent?: null | int32 @go(BorrowingLimitPercent,*int32) @protobuf(4,varint,opt)
+	borrowingLimitPercent?: int32 @go(BorrowingLimitPercent,*int32) @protobuf(4,varint,opt)
 }
 
 // ExemptPriorityLevelConfiguration describes the configurable aspects
@@ -501,7 +543,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // In the mandatory exempt configuration object the values in the fields
 // here can be modified by authorized users, unlike the rest of the `spec`.
 #ExemptPriorityLevelConfiguration: {
-	// `nominalConcurrencyShares` (NCS) contributes to the computation of the
+
+	// nominalConcurrencyShares (NCS) contributes to the computation of the
 	// NominalConcurrencyLimit (NominalCL) of this level.
 	// This is the number of execution seats nominally reserved for this priority level.
 	// This DOES NOT limit the dispatching from this priority level
@@ -516,9 +559,9 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// at the expense of every other priority level.
 	// This field has a default value of zero.
 	// +optional
-	nominalConcurrencyShares?: null | int32 @go(NominalConcurrencyShares,*int32) @protobuf(1,varint,opt)
+	nominalConcurrencyShares?: int32 @go(NominalConcurrencyShares,*int32) @protobuf(1,varint,opt)
 
-	// `lendablePercent` prescribes the fraction of the level's NominalCL that
+	// lendablePercent prescribes the fraction of the level's NominalCL that
 	// can be borrowed by other priority levels.  This value of this
 	// field must be between 0 and 100, inclusive, and it defaults to 0.
 	// The number of seats that other levels can borrow from this level, known
@@ -527,26 +570,32 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
 	//
 	// +optional
-	lendablePercent?: null | int32 @go(LendablePercent,*int32) @protobuf(2,varint,opt)
+	lendablePercent?: int32 @go(LendablePercent,*int32) @protobuf(2,varint,opt)
 }
 
 // LimitResponse defines how to handle requests that can not be executed right now.
 // +union
 #LimitResponse: {
-	// `type` is "Queue" or "Reject".
+
+	// type is "Queue" or "Reject".
 	// "Queue" means that requests that can not be executed upon arrival
 	// are held in a queue until they can be executed or a queuing limit
 	// is reached.
 	// "Reject" means that requests that can not be executed upon arrival
 	// are rejected.
 	// Required.
+	// +required
 	// +unionDiscriminator
+	// +k8s:beta(since: "1.37")=+k8s:required
+	// +k8s:beta(since: "1.37")=+k8s:modeDiscriminator
 	type: #LimitResponseType @go(Type) @protobuf(1,bytes,opt)
 
-	// `queuing` holds the configuration parameters for queuing.
+	// queuing holds the configuration parameters for queuing.
 	// This field may be non-empty only if `type` is `"Queue"`.
 	// +optional
-	queuing?: null | #QueuingConfiguration @go(Queuing,*QueuingConfiguration) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:optional
+	// +k8s:beta(since: "1.37")=+k8s:ifMode("Queue")=+k8s:required
+	queuing?: #QueuingConfiguration @go(Queuing,*QueuingConfiguration) @protobuf(2,bytes,opt)
 }
 
 // LimitResponseType identifies how a Limited priority level handles a request that can not be executed right now
@@ -554,7 +603,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 #enumLimitResponseType:
 	#LimitResponseTypeQueue |
-	#LimitResponseTypeReject
+		#LimitResponseTypeReject
 
 // LimitResponseTypeQueue means that requests that can not be executed right now are queued until they can be executed or a queuing limit is hit
 #LimitResponseTypeQueue: #LimitResponseType & "Queue"
@@ -564,7 +613,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // QueuingConfiguration holds the configuration parameters for queuing
 #QueuingConfiguration: {
-	// `queues` is the number of queues for this priority level. The
+
+	// queues is the number of queues for this priority level. The
 	// queues exist independently at each apiserver. The value must be
 	// positive.  Setting it to 1 effectively precludes
 	// shufflesharding and thus makes the distinguisher method of
@@ -573,7 +623,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// +optional
 	queues?: int32 @go(Queues) @protobuf(1,varint,opt)
 
-	// `handSize` is a small positive number that configures the
+	// handSize is a small positive number that configures the
 	// shuffle sharding of requests into queues.  When enqueuing a request
 	// at this priority level the request's flow identifier (a string
 	// pair) is hashed and the hash value is used to shuffle the list
@@ -587,7 +637,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 	// +optional
 	handSize?: int32 @go(HandSize) @protobuf(2,varint,opt)
 
-	// `queueLengthLimit` is the maximum number of requests allowed to
+	// queueLengthLimit is the maximum number of requests allowed to
 	// be waiting in a given queue of this priority level at a time;
 	// excess requests are rejected.  This value must be positive.  If
 	// not specified, it will be defaulted to 50.
@@ -600,6 +650,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // PriorityLevelConfigurationStatus represents the current state of a "request-priority".
 #PriorityLevelConfigurationStatus: {
+
 	// `conditions` is the current state of "request-priority".
 	// +listType=map
 	// +listMapKey=type
@@ -611,22 +662,27 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // PriorityLevelConfigurationCondition defines the condition of priority level.
 #PriorityLevelConfigurationCondition: {
-	// `type` is the type of the condition.
-	// Required.
-	type?: #PriorityLevelConfigurationConditionType @go(Type) @protobuf(1,bytes,opt)
 
-	// `status` is the status of the condition.
-	// Can be True, False, Unknown.
+	// type is the type of the condition.
 	// Required.
+	// +required
+	type: #PriorityLevelConfigurationConditionType @go(Type) @protobuf(1,bytes,opt)
+
+	// status is the status of the condition.
+	// Should be specified and set to one of True, False, Unknown.
+	// +optional
 	status?: #ConditionStatus @go(Status) @protobuf(2,bytes,opt)
 
-	// `lastTransitionTime` is the last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
+	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is a unique, one-word, CamelCase reason for the condition's last transition.
+	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// `message` is a human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
+	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
 
@@ -635,8 +691,8 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 #enumConditionStatus:
 	#ConditionTrue |
-	#ConditionFalse |
-	#ConditionUnknown
+		#ConditionFalse |
+		#ConditionUnknown
 
 #ConditionTrue:    #ConditionStatus & "True"
 #ConditionFalse:   #ConditionStatus & "False"

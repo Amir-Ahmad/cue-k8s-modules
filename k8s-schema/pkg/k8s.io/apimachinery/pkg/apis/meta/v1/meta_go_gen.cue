@@ -13,6 +13,9 @@ package v1
 // a default value.
 #Object: _
 
+// APIResult is an interface that represents the result of an API operation.
+#APIResult: _
+
 // ListMetaAccessor retrieves the list interface from an object
 #ListMetaAccessor: _
 
@@ -27,6 +30,10 @@ package v1
 // not support that field will be a no-op and return a default value.
 // TODO: move this, and TypeMeta and ListMeta, to a different package
 #ListInterface: _
+
+// ShardedListInterface can be implemented by list types to indicate that they
+// represent a sharded subset of the full collection rather than the complete list.
+#ShardedListInterface: _
 
 // Type exposes the type and APIVersion of versioned or internal API objects.
 // TODO: move this, and TypeMeta and ListMeta, to a different package

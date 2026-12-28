@@ -14,10 +14,10 @@ import "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery
 
 #enumEventType:
 	#Added |
-	#Modified |
-	#Deleted |
-	#Bookmark |
-	#Error
+		#Modified |
+		#Deleted |
+		#Bookmark |
+		#Error
 
 #Added:    #EventType & "ADDED"
 #Modified: #EventType & "MODIFIED"
@@ -45,6 +45,4 @@ import "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery
 #FakeOptions: ChannelSize: int
 
 // RaceFreeFakeWatcher lets you test anything that consumes a watch.Interface; threadsafe.
-#RaceFreeFakeWatcher: {
-	Stopped: bool
-}
+#RaceFreeFakeWatcher: Stopped: bool

@@ -18,23 +18,30 @@ import (
 #StorageClass: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// provisioner indicates the type of the provisioner.
+	// +required
+	// +k8s:required
+	// +k8s:immutable
 	provisioner: string @go(Provisioner) @protobuf(2,bytes,opt)
 
 	// parameters holds the parameters for the provisioner that should
 	// create volumes of this storage class.
 	// +optional
+	// +k8s:immutable
+	// +k8s:optional
 	parameters?: {[string]: string} @go(Parameters,map[string]string) @protobuf(3,bytes,rep)
 
 	// reclaimPolicy controls the reclaimPolicy for dynamically provisioned PersistentVolumes of this storage class.
 	// Defaults to Delete.
 	// +optional
-	reclaimPolicy?: null | v1.#PersistentVolumeReclaimPolicy @go(ReclaimPolicy,*v1.PersistentVolumeReclaimPolicy) @protobuf(4,bytes,opt,casttype=k8s.io/api/core/v1.PersistentVolumeReclaimPolicy)
+	// +k8s:immutable
+	// +k8s:optional
+	reclaimPolicy?: v1.#PersistentVolumeReclaimPolicy @go(ReclaimPolicy,*v1.PersistentVolumeReclaimPolicy) @protobuf(4,bytes,opt,casttype=k8s.io/api/core/v1.PersistentVolumeReclaimPolicy)
 
 	// mountOptions controls the mountOptions for dynamically provisioned PersistentVolumes of this storage class.
 	// e.g. ["ro", "soft"]. Not validated -
@@ -45,13 +52,15 @@ import (
 
 	// allowVolumeExpansion shows whether the storage class allow volume expand.
 	// +optional
-	allowVolumeExpansion?: null | bool @go(AllowVolumeExpansion,*bool) @protobuf(6,varint,opt)
+	allowVolumeExpansion?: bool @go(AllowVolumeExpansion,*bool) @protobuf(6,varint,opt)
 
 	// volumeBindingMode indicates how PersistentVolumeClaims should be
 	// provisioned and bound.  When unset, VolumeBindingImmediate is used.
 	// This field is only honored by servers that enable the VolumeScheduling feature.
 	// +optional
-	volumeBindingMode?: null | #VolumeBindingMode @go(VolumeBindingMode,*VolumeBindingMode) @protobuf(7,bytes,opt)
+	// +k8s:immutable
+	// +k8s:optional
+	volumeBindingMode?: #VolumeBindingMode @go(VolumeBindingMode,*VolumeBindingMode) @protobuf(7,bytes,opt)
 
 	// allowedTopologies restrict the node topologies where volumes can be dynamically provisioned.
 	// Each volume plugin defines its own supported topology specifications.
@@ -77,11 +86,12 @@ import (
 
 // VolumeBindingMode indicates how PersistentVolumeClaims should be bound.
 // +enum
+// +k8s:validation-gen-nolint
 #VolumeBindingMode: string // #enumVolumeBindingMode
 
 #enumVolumeBindingMode:
 	#VolumeBindingImmediate |
-	#VolumeBindingWaitForFirstConsumer
+		#VolumeBindingWaitForFirstConsumer
 
 // VolumeBindingImmediate indicates that PersistentVolumeClaims should be
 // immediately provisioned and bound.  This is the default mode.
@@ -100,13 +110,15 @@ import (
 #VolumeAttachment: {
 	metav1.#TypeMeta
 
-	// Standard object metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// spec represents specification of the desired attach/detach volume behavior.
 	// Populated by the Kubernetes system.
+	// +k8s:beta(since: "1.37")=+k8s:immutable
+	// +required
 	spec: #VolumeAttachmentSpec @go(Spec) @protobuf(2,bytes,opt)
 
 	// status represents status of the VolumeAttachment request.
@@ -131,14 +143,21 @@ import (
 
 // VolumeAttachmentSpec is the specification of a VolumeAttachment request.
 #VolumeAttachmentSpec: {
+
 	// attacher indicates the name of the volume driver that MUST handle this
 	// request. This is the name returned by GetPluginName().
+	// +required
+	// +k8s:beta(since: "1.37")=+k8s:required
+	// +k8s:beta(since: "1.37")=+k8s:format="k8s-long-name-caseless"
+	// +k8s:beta(since: "1.37")=+k8s:maxLength=63
 	attacher: string @go(Attacher) @protobuf(1,bytes,opt)
 
 	// source represents the volume that should be attached.
+	// +required
 	source: #VolumeAttachmentSource @go(Source) @protobuf(2,bytes,opt)
 
 	// nodeName represents the node that the volume should be attached to.
+	// +required
 	nodeName: string @go(NodeName) @protobuf(3,bytes,opt)
 }
 
@@ -147,9 +166,10 @@ import (
 // in the future we may allow also inline volumes in pods.
 // Exactly one member can be set.
 #VolumeAttachmentSource: {
+
 	// persistentVolumeName represents the name of the persistent volume to attach.
 	// +optional
-	persistentVolumeName?: null | string @go(PersistentVolumeName,*string) @protobuf(1,bytes,opt)
+	persistentVolumeName?: string @go(PersistentVolumeName,*string) @protobuf(1,bytes,opt)
 
 	// inlineVolumeSpec contains all the information necessary to attach
 	// a persistent volume defined by a pod's inline VolumeSource. This field
@@ -158,15 +178,17 @@ import (
 	// PersistentVolumeSpec. This field is beta-level and is only
 	// honored by servers that enabled the CSIMigration feature.
 	// +optional
-	inlineVolumeSpec?: null | v1.#PersistentVolumeSpec @go(InlineVolumeSpec,*v1.PersistentVolumeSpec) @protobuf(2,bytes,opt)
+	inlineVolumeSpec?: v1.#PersistentVolumeSpec @go(InlineVolumeSpec,*v1.PersistentVolumeSpec) @protobuf(2,bytes,opt)
 }
 
 // VolumeAttachmentStatus is the status of a VolumeAttachment request.
 #VolumeAttachmentStatus: {
+
 	// attached indicates the volume is successfully attached.
 	// This field must only be set by the entity completing the attach
 	// operation, i.e. the external-attacher.
-	attached: bool @go(Attached) @protobuf(1,varint,opt)
+	// +optional
+	attached?: bool @go(Attached) @protobuf(1,varint,opt)
 
 	// attachmentMetadata is populated with any
 	// information returned by the attach operation, upon successful attach, that must be passed
@@ -180,17 +202,18 @@ import (
 	// This field must only be set by the entity completing the attach
 	// operation, i.e. the external-attacher.
 	// +optional
-	attachError?: null | #VolumeError @go(AttachError,*VolumeError) @protobuf(3,bytes,opt,casttype=VolumeError)
+	attachError?: #VolumeError @go(AttachError,*VolumeError) @protobuf(3,bytes,opt,casttype=VolumeError)
 
 	// detachError represents the last error encountered during detach operation, if any.
 	// This field must only be set by the entity completing the detach
 	// operation, i.e. the external-attacher.
 	// +optional
-	detachError?: null | #VolumeError @go(DetachError,*VolumeError) @protobuf(4,bytes,opt,casttype=VolumeError)
+	detachError?: #VolumeError @go(DetachError,*VolumeError) @protobuf(4,bytes,opt,casttype=VolumeError)
 }
 
 // VolumeError captures an error encountered during a volume operation.
 #VolumeError: {
+
 	// time represents the time the error was encountered.
 	// +optional
 	time?: metav1.#Time @go(Time) @protobuf(1,bytes,opt)
@@ -203,11 +226,11 @@ import (
 
 	// errorCode is a numeric gRPC code representing the error encountered during Attach or Detach operations.
 	//
-	// This is an optional, alpha field that requires the MutableCSINodeAllocatableCount feature gate being enabled to be set.
+	// This field requires the MutableCSINodeAllocatableCount feature gate being enabled to be set.
 	//
 	// +featureGate=MutableCSINodeAllocatableCount
 	// +optional
-	errorCode?: null | int32 @go(ErrorCode,*int32) @protobuf(3,varint,opt)
+	errorCode?: int32 @go(ErrorCode,*int32) @protobuf(3,varint,opt)
 }
 
 // CSIDriver captures information about a Container Storage Interface (CSI)
@@ -218,7 +241,7 @@ import (
 #CSIDriver: {
 	metav1.#TypeMeta
 
-	// Standard object metadata.
+	// metadata is the standard object metadata.
 	// metadata.Name indicates the name of the CSI driver that this object
 	// refers to; it MUST be the same name returned by the CSI GetPluginName()
 	// call for that driver.
@@ -226,10 +249,12 @@ import (
 	// an alphanumeric character ([a-z0-9A-Z]) with dashes (-), dots (.), and
 	// alphanumerics between.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// spec represents the specification of the CSI Driver.
-	spec: #CSIDriverSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +optional
+	spec?: #CSIDriverSpec @go(Spec) @protobuf(2,bytes,opt)
 }
 
 // CSIDriverList is a collection of CSIDriver objects.
@@ -247,6 +272,7 @@ import (
 
 // CSIDriverSpec is the specification of a CSIDriver.
 #CSIDriverSpec: {
+
 	// attachRequired indicates this CSI volume driver requires an attach
 	// operation (because it implements the CSI ControllerPublishVolume()
 	// method), and that the Kubernetes attach detach controller should call
@@ -254,14 +280,13 @@ import (
 	// and waits until the volume is attached before proceeding to mounting.
 	// The CSI external-attacher coordinates with CSI volume driver and updates
 	// the volumeattachment status when the attach operation is complete.
-	// If the CSIDriverRegistry feature gate is enabled and the value is
-	// specified to false, the attach operation will be skipped.
+	// If the value is specified to false, the attach operation will be skipped.
 	// Otherwise the attach operation will be called.
 	//
 	// This field is immutable.
 	//
 	// +optional
-	attachRequired?: null | bool @go(AttachRequired,*bool) @protobuf(1,varint,opt)
+	attachRequired?: bool @go(AttachRequired,*bool) @protobuf(1,varint,opt)
 
 	// podInfoOnMount indicates this CSI volume driver requires additional pod information (like podName, podUID, etc.)
 	// during mount operations, if set to true.
@@ -290,7 +315,7 @@ import (
 	// This field was immutable in Kubernetes < 1.29 and now is mutable.
 	//
 	// +optional
-	podInfoOnMount?: null | bool @go(PodInfoOnMount,*bool) @protobuf(2,bytes,opt)
+	podInfoOnMount?: bool @go(PodInfoOnMount,*bool) @protobuf(2,bytes,opt)
 
 	// volumeLifecycleModes defines what kind of volumes this CSI volume driver supports.
 	// The default if the list is empty is "Persistent", which is the usage defined by the
@@ -309,6 +334,8 @@ import (
 	//
 	// +optional
 	// +listType=set
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
 	volumeLifecycleModes?: [...#VolumeLifecycleMode] @go(VolumeLifecycleModes,[]VolumeLifecycleMode) @protobuf(3,bytes,opt)
 
 	// storageCapacity indicates that the CSI volume driver wants pod scheduling to consider the storage
@@ -328,7 +355,7 @@ import (
 	//
 	// +optional
 	// +featureGate=CSIStorageCapacity
-	storageCapacity?: null | bool @go(StorageCapacity,*bool) @protobuf(4,bytes,opt)
+	storageCapacity?: bool @go(StorageCapacity,*bool) @protobuf(4,bytes,opt)
 
 	// fsGroupPolicy defines if the underlying volume supports changing ownership and
 	// permission of the volume before being mounted.
@@ -342,7 +369,7 @@ import (
 	// if a fstype is defined and the volume's access mode contains ReadWriteOnce.
 	//
 	// +optional
-	fsGroupPolicy?: null | #FSGroupPolicy @go(FSGroupPolicy,*FSGroupPolicy) @protobuf(5,bytes,opt)
+	fsGroupPolicy?: #FSGroupPolicy @go(FSGroupPolicy,*FSGroupPolicy) @protobuf(5,bytes,opt)
 
 	// tokenRequests indicates the CSI driver needs pods' service account
 	// tokens it is mounting volume for to do necessary authentication. Kubelet
@@ -373,7 +400,7 @@ import (
 	// mount points will not be seen by a running container.
 	//
 	// +optional
-	requiresRepublish?: null | bool @go(RequiresRepublish,*bool) @protobuf(7,varint,opt)
+	requiresRepublish?: bool @go(RequiresRepublish,*bool) @protobuf(7,varint,opt)
 
 	// seLinuxMount specifies if the CSI driver supports "-o context"
 	// mount option.
@@ -395,7 +422,7 @@ import (
 	//
 	// +featureGate=SELinuxMountReadWriteOncePod
 	// +optional
-	seLinuxMount?: null | bool @go(SELinuxMount,*bool) @protobuf(8,varint,opt)
+	seLinuxMount?: bool @go(SELinuxMount,*bool) @protobuf(8,varint,opt)
 
 	// nodeAllocatableUpdatePeriodSeconds specifies the interval between periodic updates of
 	// the CSINode allocatable capacity for this driver. When set, both periodic updates and
@@ -403,13 +430,58 @@ import (
 	// occur (neither periodic nor upon detecting capacity-related failures), and the
 	// allocatable.count remains static. The minimum allowed value for this field is 10 seconds.
 	//
-	// This is an alpha feature and requires the MutableCSINodeAllocatableCount feature gate to be enabled.
+	// This feature requires the MutableCSINodeAllocatableCount feature gate to be enabled.
 	//
 	// This field is mutable.
 	//
 	// +featureGate=MutableCSINodeAllocatableCount
 	// +optional
-	nodeAllocatableUpdatePeriodSeconds?: null | int64 @go(NodeAllocatableUpdatePeriodSeconds,*int64) @protobuf(9,varint,opt)
+	nodeAllocatableUpdatePeriodSeconds?: int64 @go(NodeAllocatableUpdatePeriodSeconds,*int64) @protobuf(9,varint,opt)
+
+	// serviceAccountTokenInSecrets is an opt-in for CSI drivers to indicate that
+	// service account tokens should be passed via the Secrets field in NodePublishVolumeRequest
+	// instead of the VolumeContext field. The CSI specification provides a dedicated Secrets
+	// field for sensitive information like tokens, which is the appropriate mechanism for
+	// handling credentials. This addresses security concerns where sensitive tokens were being
+	// logged as part of volume context.
+	//
+	// When "true", kubelet will pass the tokens only in the Secrets field with the key
+	// "csi.storage.k8s.io/serviceAccount.tokens". The CSI driver must be updated to read
+	// tokens from the Secrets field instead of VolumeContext.
+	//
+	// When "false" or not set, kubelet will pass the tokens in VolumeContext with the key
+	// "csi.storage.k8s.io/serviceAccount.tokens" (existing behavior). This maintains backward
+	// compatibility with existing CSI drivers.
+	//
+	// This field can only be set when TokenRequests is configured. The API server will reject
+	// CSIDriver specs that set this field without TokenRequests.
+	//
+	// Default behavior if unset is to pass tokens in the VolumeContext field.
+	//
+	// +featureGate=CSIServiceAccountTokenSecrets
+	// +optional
+	serviceAccountTokenInSecrets?: bool @go(ServiceAccountTokenInSecrets,*bool) @protobuf(10,varint,opt)
+
+	// preventPodSchedulingIfMissing indicates that the CSI driver wants to prevent pod
+	// scheduling if the CSI driver on the node is missing.
+	//
+	// Enabling this option will prevent the scheduler (or any other
+	// component which embeds default scheduler such as cluster-autoscaler) from
+	// scheduling pods to nodes where CSI driver is not installed.
+	//
+	// For components(such as cluster-autoscaler) that embed the scheduler and run
+	// pod placement simulations using scheduler plugins, they MUST be aware of
+	// CSI driver registration information via CSINode object. They must create simulated
+	// CSINode objects in addition to Node objects during scheduling simulation, otherwise
+	// if PreventPodSchedulingIfMissing is enabled globally for CSIDriver object, any
+	// newly created node may be rejected by the scheduler because of missing CSI driver
+	// information from the node.
+	//
+	// This is a beta feature and requires the VolumeLimitScaling feature gate to be enabled.
+	// Default is "false".
+	// +featureGate=VolumeLimitScaling
+	// +optional
+	preventPodSchedulingIfMissing?: bool @go(PreventPodSchedulingIfMissing,*bool) @protobuf(11,varint,opt)
 }
 
 // FSGroupPolicy specifies if a CSI Driver supports modifying
@@ -419,8 +491,8 @@ import (
 
 #enumFSGroupPolicy:
 	#ReadWriteOnceWithFSTypeFSGroupPolicy |
-	#FileFSGroupPolicy |
-	#NoneFSGroupPolicy
+		#FileFSGroupPolicy |
+		#NoneFSGroupPolicy
 
 // ReadWriteOnceWithFSTypeFSGroupPolicy indicates that each volume will be examined
 // to determine if the volume ownership and permissions
@@ -453,19 +525,21 @@ import (
 
 #enumVolumeLifecycleMode:
 	#VolumeLifecyclePersistent |
-	#VolumeLifecycleEphemeral
+		#VolumeLifecycleEphemeral
 
 // TokenRequest contains parameters of a service account token.
 #TokenRequest: {
+
 	// audience is the intended audience of the token in "TokenRequestSpec".
 	// It will default to the audiences of kube apiserver.
-	audience: string @go(Audience) @protobuf(1,bytes,opt)
+	// +optional
+	audience?: string @go(Audience) @protobuf(1,bytes,opt)
 
 	// expirationSeconds is the duration of validity of the token in "TokenRequestSpec".
 	// It has the same default value of "ExpirationSeconds" in "TokenRequestSpec".
 	//
 	// +optional
-	expirationSeconds?: null | int64 @go(ExpirationSeconds,*int64) @protobuf(2,varint,opt)
+	expirationSeconds?: int64 @go(ExpirationSeconds,*int64) @protobuf(2,varint,opt)
 }
 
 // VolumeLifecyclePersistent explicitly confirms that the driver implements
@@ -492,6 +566,8 @@ import (
 // they use the node-driver-registrar sidecar container, the kubelet will
 // automatically populate the CSINode object for the CSI driver as part of
 // kubelet plugin registration.
+// For a driver in spec.driverRegistrations, the kubelet only adds the
+// registration, and external-attacher populates its spec.drivers entry.
 // CSINode has the same name as a node. If the object is missing, it means either
 // there are no CSI Drivers available on the node, or the Kubelet version is low
 // enough that it doesn't create this object.
@@ -499,30 +575,60 @@ import (
 #CSINode: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// metadata.name must be the Kubernetes node name.
+	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// spec is the specification of CSINode
-	spec: #CSINodeSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +optional
+	spec?: #CSINodeSpec @go(Spec) @protobuf(2,bytes,opt)
+
+	// status contains health and status information for the node's storage.
+	// +optional
+	status?: #CSINodeStatus @go(Status) @protobuf(3,bytes,opt)
 }
 
 // CSINodeSpec holds information about the specification of all CSI drivers installed on a node
 #CSINodeSpec: {
+
 	// drivers is a list of information of all CSI Drivers existing on a node.
 	// If all drivers in the list are uninstalled, this can become empty.
+	// A driver in driverRegistrations may be missing from this list until
+	// external-attacher adds it.
 	// +patchMergeKey=name
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=name
-	drivers: [...#CSINodeDriver] @go(Drivers,[]CSINodeDriver) @protobuf(1,bytes,rep)
+	// +optional
+	drivers?: [...#CSINodeDriver] @go(Drivers,[]CSINodeDriver) @protobuf(1,bytes,rep)
+
+	// driverRegistrations lists CSI drivers on this node whose topology and volume
+	// attachment limit are reported by the CSI controller instead of the node.
+	// kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call,
+	// and external-attacher then adds the driver to drivers using ControllerGetNodeInfo.
+	// An entry's nodeID must match the nodeID of the drivers entry with the same name,
+	// if one exists.
+	// This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+	// +optional
+	// +k8s:optional
+	// +listType=map
+	// +listMapKey=name
+	// +k8s:listType=map
+	// +k8s:listMapKey=name
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +featureGate=CSIControllerGetNodeInfo
+	driverRegistrations?: [...#CSINodeDriverRegistration] @go(DriverRegistrations,[]CSINodeDriverRegistration) @protobuf(2,bytes,rep)
 }
 
 // CSINodeDriver holds information about the specification of one CSI driver installed on a node
 #CSINodeDriver: {
+
 	// name represents the name of the CSI driver that this object refers to.
 	// This MUST be the same name returned by the CSI GetPluginName() call for
 	// that driver.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
 	// nodeID of the node from the driver point of view.
@@ -533,6 +639,7 @@ import (
 	// system to attach a volume to a specific node, it can use this field to
 	// refer to the node name using the ID that the storage system will
 	// understand, e.g. "nodeA" instead of "node1". This field is required.
+	// +required
 	nodeID: string @go(NodeID) @protobuf(2,bytes,opt)
 
 	// topologyKeys is the list of keys supported by the driver.
@@ -541,6 +648,8 @@ import (
 	// When a driver is initialized on a node, it provides the same topology keys
 	// along with values. Kubelet will expose these topology keys as labels
 	// on its own node object.
+	// For a driver in spec.driverRegistrations, external-attacher adds these
+	// labels instead.
 	// When Kubernetes does topology aware provisioning, it can use this list to
 	// determine which labels it should retrieve from the node object and pass
 	// back to the driver.
@@ -553,17 +662,145 @@ import (
 	// allocatable represents the volume resources of a node that are available for scheduling.
 	// This field is beta.
 	// +optional
-	allocatable?: null | #VolumeNodeResources @go(Allocatable,*VolumeNodeResources) @protobuf(4,bytes,opt)
+	allocatable?: #VolumeNodeResources @go(Allocatable,*VolumeNodeResources) @protobuf(4,bytes,opt)
 }
 
 // VolumeNodeResources is a set of resource limits for scheduling of volumes.
 #VolumeNodeResources: {
+
 	// count indicates the maximum number of unique volumes managed by the CSI driver that can be used on a node.
 	// A volume that is both attached and mounted on a node is considered to be used once, not twice.
 	// The same rule applies for a unique volume that is shared among multiple pods on the same node.
 	// If this field is not specified, then the supported number of volumes on this node is unbounded.
 	// +optional
-	count?: null | int32 @go(Count,*int32) @protobuf(1,varint,opt)
+	count?: int32 @go(Count,*int32) @protobuf(1,varint,opt)
+}
+
+// CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and
+// volume attachment limit are reported by the CSI controller.
+#CSINodeDriverRegistration: {
+
+	// name is the name of the CSI driver. This MUST be the same name returned by
+	// the CSI GetPluginInfo() call for that driver. This field is required.
+	// +required
+	// +k8s:required
+	// +k8s:format=k8s-long-name-caseless
+	// +k8s:maxLength=63
+	name: string @go(Name) @protobuf(1,bytes,opt)
+
+	// nodeID is the ID of the node from the driver's point of view, as returned
+	// by the driver's NodeGetInfo call. This field is required.
+	// +required
+	// +k8s:required
+	// +k8s:maxBytes=256
+	nodeID: string @go(NodeID) @protobuf(2,bytes,opt)
+}
+
+// StorageHealthStatusType describes the health status category of a storage backend.
+// +enum
+// +k8s:alpha(since: "1.38")=+k8s:enum
+#StorageHealthStatusType: string // #enumStorageHealthStatusType
+
+#enumStorageHealthStatusType:
+	#StorageHealthUnknown |
+		#StorageUnreachable |
+		#StorageDegraded |
+		#StorageHealthy
+
+// StorageHealthUnknown indicates that the driver reported an unknown health status, or a status
+// Kubernetes does not recognize. The storage subsystem should not be considered healthy.
+#StorageHealthUnknown: #StorageHealthStatusType & "StorageHealthUnknown"
+
+// StorageUnreachable indicates the storage backend is unreachable.
+#StorageUnreachable: #StorageHealthStatusType & "StorageUnreachable"
+
+// StorageDegraded indicates the storage backend is functioning with reduced capability.
+#StorageDegraded: #StorageHealthStatusType & "StorageDegraded"
+
+// StorageHealthy indicates that the storage backend is healthy as seen from this node.
+#StorageHealthy: #StorageHealthStatusType & "StorageHealthy"
+
+// StorageHealthCondition represents a health condition reported
+// by a CSI driver for its storage backend on a node.
+#StorageHealthCondition: {
+
+	// status is the health status category.
+	// Possible values are:
+	// - "StorageHealthUnknown": the driver reported an unknown health status, or a status Kubernetes does not recognize; the backend must not be considered healthy.
+	// - "StorageUnreachable": the storage backend is unreachable.
+	// - "StorageDegraded": the storage backend is functioning with reduced capability.
+	// - "StorageHealthy": the storage backend is healthy as seen from this node.
+	//
+	// Additional values may be introduced as the CSI specification evolves.
+	// Writers that do not recognize a status may classify it as StorageHealthUnknown.
+	// Readers that do not recognize a status must use it only for health reporting
+	// and observability.
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	status: #StorageHealthStatusType @go(Status) @protobuf(1,bytes,opt,casttype=StorageHealthStatusType)
+
+	// reason is a brief CamelCase machine-parseable reason.
+	// Maximum permitted length of a reason is 256 bytes.
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	// +k8s:alpha(since: "1.38")=+k8s:maxBytes=256
+	// +k8s:alpha(since: "1.38")=+k8s:format=k8s-condition-reason
+	reason: string @go(Reason) @protobuf(2,bytes,opt)
+
+	// message is a human-readable description.
+	// Maximum permitted length of a message is 1024 bytes.
+	// +optional
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:maxBytes=1024
+	message?: string @go(Message) @protobuf(3,bytes,opt)
+
+	// accessMode is the access mode affected. Nil means all access modes are affected.
+	// +optional
+	accessMode?: v1.#PersistentVolumeAccessMode @go(AccessMode,*v1.PersistentVolumeAccessMode) @protobuf(4,bytes,opt,casttype=k8s.io/api/core/v1.PersistentVolumeAccessMode)
+
+	// volumeMode is the volume mode affected. Nil means both are affected.
+	// +optional
+	volumeMode?: v1.#PersistentVolumeMode @go(VolumeMode,*v1.PersistentVolumeMode) @protobuf(5,bytes,opt,casttype=k8s.io/api/core/v1.PersistentVolumeMode)
+
+	// lastTransitionTime is when this condition first appeared at its current state.
+	// lastTransitionTime remains unchanged when only the message changes.
+	// +optional
+	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(6,bytes,opt)
+}
+
+// StorageHealth contains storage backend health reported by a CSI driver on a node.
+#StorageHealth: {
+
+	// name is the CSI driver name, matching CSINodeDriver.name.
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	name: string @go(Name) @protobuf(1,bytes,opt)
+
+	// healthConditions are the storage backend conditions reported by the CSI driver.
+	// At most 16 conditions may be reported.
+	// An empty list means the CSI driver either does not support storage health
+	// or has not reported it yet. If the driver supports storage health and its
+	// storage backend is healthy, the kubelet reports a StorageHealthy condition.
+	// +optional
+	// +listType=atomic
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:maxItems=16
+	healthConditions?: [...#StorageHealthCondition] @go(HealthConditions,[]StorageHealthCondition) @protobuf(2,bytes,rep)
+}
+
+// CSINodeStatus contains health and status information for storage on a node.
+#CSINodeStatus: {
+
+	// storageHealth contains backend health reports for CSI drivers registered on the node.
+	// This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
+	// +optional
+	// +k8s:optional
+	// +listType=map
+	// +listMapKey=name
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +featureGate=CSIVolumeHealth
+	storageHealth?: [...#StorageHealth] @go(StorageHealth,[]StorageHealth) @protobuf(1,bytes,rep)
 }
 
 // CSINodeList is a collection of CSINode objects.
@@ -606,7 +843,7 @@ import (
 #CSIStorageCapacity: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// The name has no particular meaning. It must be a DNS subdomain (dots allowed, 253 characters).
 	// To ensure that there are no conflicts with other CSI drivers on the cluster,
 	// the recommendation is to use csisc-<uuid>, a generated name, or a reverse-domain name
@@ -625,7 +862,7 @@ import (
 	// immutable.
 	//
 	// +optional
-	nodeTopology?: null | metav1.#LabelSelector @go(NodeTopology,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	nodeTopology?: metav1.#LabelSelector @go(NodeTopology,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
 	// storageClassName represents the name of the StorageClass that the reported capacity applies to.
 	// It must meet the same requirements as the name of a StorageClass
@@ -633,6 +870,9 @@ import (
 	// the CSIStorageCapacity object is obsolete and should be removed by its
 	// creator.
 	// This field is immutable.
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	// +k8s:alpha(since: "1.38")=+k8s:immutable
 	storageClassName: string @go(StorageClassName) @protobuf(3,bytes)
 
 	// capacity is the value reported by the CSI driver in its GetCapacityResponse
@@ -645,7 +885,7 @@ import (
 	// unavailable.
 	//
 	// +optional
-	capacity?: null | resource.#Quantity @go(Capacity,*resource.Quantity) @protobuf(4,bytes,opt)
+	capacity?: resource.#Quantity @go(Capacity,*resource.Quantity) @protobuf(4,bytes,opt)
 
 	// maximumVolumeSize is the value reported by the CSI driver in its GetCapacityResponse
 	// for a GetCapacityRequest with topology and parameters that match the
@@ -659,7 +899,7 @@ import (
 	// API is ResourceRequirements.Requests in a volume claim.
 	//
 	// +optional
-	maximumVolumeSize?: null | resource.#Quantity @go(MaximumVolumeSize,*resource.Quantity) @protobuf(5,bytes,opt)
+	maximumVolumeSize?: resource.#Quantity @go(MaximumVolumeSize,*resource.Quantity) @protobuf(5,bytes,opt)
 }
 
 // CSIStorageCapacityList is a collection of CSIStorageCapacity objects.
@@ -673,4 +913,50 @@ import (
 
 	// items is the list of CSIStorageCapacity objects.
 	items: [...#CSIStorageCapacity] @go(Items,[]CSIStorageCapacity) @protobuf(2,bytes,rep)
+}
+
+// VolumeAttributesClass represents a specification of mutable volume attributes
+// defined by the CSI driver. The class can be specified during dynamic provisioning
+// of PersistentVolumeClaims, and changed in the PersistentVolumeClaim spec after provisioning.
+#VolumeAttributesClass: {
+	metav1.#TypeMeta
+
+	// metadata is the standard object metadata.
+	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// +optional
+	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
+
+	// driverName is the name of the CSI driver
+	// This field is immutable.
+	// +required
+	driverName: string @go(DriverName) @protobuf(2,bytes,opt)
+
+	// parameters hold volume attributes defined by the CSI driver. These values
+	// are opaque to the Kubernetes and are passed directly to the CSI driver.
+	// The underlying storage provider supports changing these attributes on an
+	// existing volume, however the parameters field itself is immutable. To
+	// invoke a volume update, a new VolumeAttributesClass should be created with
+	// new parameters, and the PersistentVolumeClaim should be updated to reference
+	// the new VolumeAttributesClass.
+	//
+	// This field is required and must contain at least one key/value pair.
+	// The keys cannot be empty, and the maximum number of parameters is 512, with
+	// a cumulative max size of 256K. If the CSI driver rejects invalid parameters,
+	// the target PersistentVolumeClaim will be set to an "Infeasible" state in the
+	// modifyVolumeStatus field.
+	// +required
+	parameters: {[string]: string} @go(Parameters,map[string]string) @protobuf(3,bytes,rep)
+}
+
+// VolumeAttributesClassList is a collection of VolumeAttributesClass objects.
+#VolumeAttributesClassList: {
+	metav1.#TypeMeta
+
+	// Standard list metadata
+	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// +optional
+	metadata?: metav1.#ListMeta @go(ListMeta) @protobuf(1,bytes,opt)
+
+	// items is the list of VolumeAttributesClass objects.
+	items: [...#VolumeAttributesClass] @go(Items,[]VolumeAttributesClass) @protobuf(2,bytes,rep)
 }

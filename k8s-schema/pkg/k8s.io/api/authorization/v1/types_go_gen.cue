@@ -7,18 +7,21 @@ package v1
 import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/apis/meta/v1"
 
 // SubjectAccessReview checks whether or not a user or group can perform an action.
+// +k8s:supportsSubresource="/status"
 #SubjectAccessReview: {
 	metav1.#TypeMeta
 
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec holds information about the request being evaluated
+	// spec holds information about the request being evaluated
+	// +required
 	spec: #SubjectAccessReviewSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is filled in by the server and indicates whether the request is allowed or not
+	// status is filled in by the server and indicates whether the request is allowed or not
 	// +optional
 	status?: #SubjectAccessReviewStatus @go(Status) @protobuf(3,bytes,opt)
 }
@@ -26,18 +29,21 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // SelfSubjectAccessReview checks whether or the current user can perform an action.  Not filling in a
 // spec.namespace means "in all namespaces".  Self is a special case, because users should always be able
 // to check whether they can perform an action
+// +k8s:supportsSubresource="/status"
 #SelfSubjectAccessReview: {
 	metav1.#TypeMeta
 
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec holds information about the request being evaluated.  user and groups must be empty
+	// spec holds information about the request being evaluated.  user and groups must be empty
+	// +required
 	spec: #SelfSubjectAccessReviewSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is filled in by the server and indicates whether the request is allowed or not
+	// status is filled in by the server and indicates whether the request is allowed or not
 	// +optional
 	status?: #SubjectAccessReviewStatus @go(Status) @protobuf(3,bytes,opt)
 }
@@ -45,69 +51,67 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // LocalSubjectAccessReview checks whether or not a user or group can perform an action in a given namespace.
 // Having a namespace scoped resource makes it much easier to grant namespace scoped policy that includes permissions
 // checking.
+// +k8s:supportsSubresource="/status"
 #LocalSubjectAccessReview: {
 	metav1.#TypeMeta
 
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec holds information about the request being evaluated.  spec.namespace must be equal to the namespace
+	// spec holds information about the request being evaluated.  spec.namespace must be equal to the namespace
 	// you made the request against.  If empty, it is defaulted.
+	// +required
 	spec: #SubjectAccessReviewSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is filled in by the server and indicates whether the request is allowed or not
+	// status is filled in by the server and indicates whether the request is allowed or not
 	// +optional
 	status?: #SubjectAccessReviewStatus @go(Status) @protobuf(3,bytes,opt)
 }
 
 // ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
 #ResourceAttributes: {
-	// Namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces
+
+	// namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces
 	// "" (empty) is defaulted for LocalSubjectAccessReviews
 	// "" (empty) is empty for cluster-scoped resources
 	// "" (empty) means "all" for namespace scoped resources from a SubjectAccessReview or SelfSubjectAccessReview
 	// +optional
 	namespace?: string @go(Namespace) @protobuf(1,bytes,opt)
 
-	// Verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.
+	// verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.
 	// +optional
 	verb?: string @go(Verb) @protobuf(2,bytes,opt)
 
-	// Group is the API Group of the Resource.  "*" means all.
+	// group is the API Group of the Resource.  "*" means all.
 	// +optional
 	group?: string @go(Group) @protobuf(3,bytes,opt)
 
-	// Version is the API Version of the Resource.  "*" means all.
+	// version is the API Version of the Resource.  "*" means all.
 	// +optional
 	version?: string @go(Version) @protobuf(4,bytes,opt)
 
-	// Resource is one of the existing resource types.  "*" means all.
+	// resource is one of the existing resource types.  "*" means all.
 	// +optional
 	resource?: string @go(Resource) @protobuf(5,bytes,opt)
 
-	// Subresource is one of the existing resource types.  "" means none.
+	// subresource is one of the existing resource types.  "" means none.
 	// +optional
 	subresource?: string @go(Subresource) @protobuf(6,bytes,opt)
 
-	// Name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.
+	// name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.
 	// +optional
 	name?: string @go(Name) @protobuf(7,bytes,opt)
 
 	// fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
-	//
-	// This field  is alpha-level. To use this field, you must enable the
-	// `AuthorizeWithSelectors` feature gate (disabled by default).
 	// +optional
-	fieldSelector?: null | #FieldSelectorAttributes @go(FieldSelector,*FieldSelectorAttributes) @protobuf(8,bytes,opt)
+	fieldSelector?: #FieldSelectorAttributes @go(FieldSelector,*FieldSelectorAttributes) @protobuf(8,bytes,opt)
 
 	// labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
-	//
-	// This field  is alpha-level. To use this field, you must enable the
-	// `AuthorizeWithSelectors` feature gate (disabled by default).
 	// +optional
-	labelSelector?: null | #LabelSelectorAttributes @go(LabelSelector,*LabelSelectorAttributes) @protobuf(9,bytes,opt)
+	labelSelector?: #LabelSelectorAttributes @go(LabelSelector,*LabelSelectorAttributes) @protobuf(9,bytes,opt)
 }
 
 // LabelSelectorAttributes indicates a label limited access.
@@ -121,6 +125,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // * If rawSelector is empty and requirements are present, the requirements should be honored
 // * If rawSelector is present and requirements are present, the request is invalid.
 #LabelSelectorAttributes: {
+
 	// rawSelector is the serialization of a field selector that would be included in a query parameter.
 	// Webhook implementations are encouraged to ignore rawSelector.
 	// The kube-apiserver's *SubjectAccessReview will parse the rawSelector as long as the requirements are not present.
@@ -148,6 +153,7 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // * If rawSelector is empty and requirements are present, the requirements should be honored
 // * If rawSelector is present and requirements are present, the request is invalid.
 #FieldSelectorAttributes: {
+
 	// rawSelector is the serialization of a field selector that would be included in a query parameter.
 	// Webhook implementations are encouraged to ignore rawSelector.
 	// The kube-apiserver's *SubjectAccessReview will parse the rawSelector as long as the requirements are not present.
@@ -166,44 +172,59 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // NonResourceAttributes includes the authorization attributes available for non-resource requests to the Authorizer interface
 #NonResourceAttributes: {
-	// Path is the URL path of the request
+
+	// path is the URL path of the request
 	// +optional
 	path?: string @go(Path) @protobuf(1,bytes,opt)
 
-	// Verb is the standard HTTP verb
+	// verb is the standard HTTP verb
 	// +optional
 	verb?: string @go(Verb) @protobuf(2,bytes,opt)
 }
 
-// SubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes
-// and NonResourceAuthorizationAttributes must be set
+// SubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes
+// and nonResourceAttributes must be set
 #SubjectAccessReviewSpec: {
-	// ResourceAuthorizationAttributes describes information for a resource access request
-	// +optional
-	resourceAttributes?: null | #ResourceAttributes @go(ResourceAttributes,*ResourceAttributes) @protobuf(1,bytes,opt)
 
-	// NonResourceAttributes describes information for a non-resource access request
+	// resourceAttributes describes information for a resource access request
 	// +optional
-	nonResourceAttributes?: null | #NonResourceAttributes @go(NonResourceAttributes,*NonResourceAttributes) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:unionMember
+	resourceAttributes?: #ResourceAttributes @go(ResourceAttributes,*ResourceAttributes) @protobuf(1,bytes,opt)
 
-	// User is the user you're testing for.
+	// nonResourceAttributes describes information for a non-resource access request
+	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:unionMember
+	nonResourceAttributes?: #NonResourceAttributes @go(NonResourceAttributes,*NonResourceAttributes) @protobuf(2,bytes,opt)
+
+	// user is the user you're testing for.
 	// If you specify "User" but not "Groups", then is it interpreted as "What if User were not a member of any groups
 	// +optional
 	user?: string @go(User) @protobuf(3,bytes,opt)
 
-	// Groups is the groups you're testing for.
+	// groups is the groups you're testing for.
 	// +optional
 	// +listType=atomic
 	groups?: [...string] @go(Groups,[]string) @protobuf(4,bytes,rep)
 
-	// Extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer
+	// extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer
 	// it needs a reflection here.
 	// +optional
 	extra?: {[string]: #ExtraValue} @go(Extra,map[string]ExtraValue) @protobuf(5,bytes,rep)
 
-	// UID information about the requesting user.
+	// uid information about the requesting user.
 	// +optional
 	uid?: string @go(UID) @protobuf(6,bytes,opt)
+
+	// authorizationOptions contains options for specifying the client's authorization abilities.
+	// If unset, only unconditional authorization is supported, for backwards-compatibility.
+	// Requires the ConditionalAuthorization feature to be enabled.
+	// +optional
+	// +featureGate=ConditionalAuthorization
+	// +k8s:ifEnabled("ConditionalAuthorization")=+k8s:optional
+	// +k8s:ifDisabled("ConditionalAuthorization")=+k8s:forbidden
+	authorizationOptions?: #AuthorizationOptions @go(AuthorizationOptions,*AuthorizationOptions) @protobuf(7,bytes,opt)
 }
 
 // ExtraValue masks the value so protobuf can generate
@@ -211,39 +232,69 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // +protobuf.options.(gogoproto.goproto_stringer)=false
 #ExtraValue: [...string]
 
-// SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of ResourceAuthorizationAttributes
-// and NonResourceAuthorizationAttributes must be set
+// SelfSubjectAccessReviewSpec is a description of the access request.  Exactly one of resourceAttributes
+// and nonResourceAttributes must be set
 #SelfSubjectAccessReviewSpec: {
-	// ResourceAuthorizationAttributes describes information for a resource access request
-	// +optional
-	resourceAttributes?: null | #ResourceAttributes @go(ResourceAttributes,*ResourceAttributes) @protobuf(1,bytes,opt)
 
-	// NonResourceAttributes describes information for a non-resource access request
+	// resourceAttributes describes information for a resource access request
 	// +optional
-	nonResourceAttributes?: null | #NonResourceAttributes @go(NonResourceAttributes,*NonResourceAttributes) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:unionMember
+	resourceAttributes?: #ResourceAttributes @go(ResourceAttributes,*ResourceAttributes) @protobuf(1,bytes,opt)
+
+	// nonResourceAttributes describes information for a non-resource access request
+	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:unionMember
+	nonResourceAttributes?: #NonResourceAttributes @go(NonResourceAttributes,*NonResourceAttributes) @protobuf(2,bytes,opt)
+
+	// authorizationOptions contains options for specifying the client's authorization abilities.
+	// If unset, only unconditional authorization is supported, for backwards-compatibility.
+	// Requires the ConditionalAuthorization feature to be enabled.
+	// +optional
+	// +featureGate=ConditionalAuthorization
+	// +k8s:ifEnabled("ConditionalAuthorization")=+k8s:optional
+	// +k8s:ifDisabled("ConditionalAuthorization")=+k8s:forbidden
+	authorizationOptions?: #AuthorizationOptions @go(AuthorizationOptions,*AuthorizationOptions) @protobuf(3,bytes,opt)
 }
 
 // SubjectAccessReviewStatus
 #SubjectAccessReviewStatus: {
-	// Allowed is required. True if the action would be allowed, false otherwise.
-	allowed: bool @go(Allowed) @protobuf(1,varint,opt)
 
-	// Denied is optional. True if the action would be denied, otherwise
-	// false. If both allowed is false and denied is false, then the
-	// authorizer has no opinion on whether to authorize the action. Denied
-	// may not be true if Allowed is true.
+	// allowed is true if the action would be allowed, false otherwise.
+	// allowed=true is mutually exclusive with denied=true and conditionalDecision != nil.
+	// +optional
+	allowed?: bool @go(Allowed) @protobuf(1,varint,opt)
+
+	// denied is optional. True if the action would be denied, otherwise false
+	// If allowed is false, denied is false, and conditionalDecision is unset,
+	// then the authorizer has no opinion on whether to authorize the action.
+	// denied=true is mutually exclusive with allowed=true and conditionalDecision != nil.
 	// +optional
 	denied?: bool @go(Denied) @protobuf(4,varint,opt)
 
-	// Reason is optional.  It indicates why a request was allowed or denied.
+	// reason is optional.  It indicates why a request was allowed or denied.
 	// +optional
 	reason?: string @go(Reason) @protobuf(2,bytes,opt)
 
-	// EvaluationError is an indication that some error occurred during the authorization check.
+	// evaluationError is an indication that some error occurred during the authorization check.
 	// It is entirely possible to get an error and be able to continue determine authorization status in spite of it.
 	// For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
 	// +optional
 	evaluationError?: string @go(EvaluationError) @protobuf(3,bytes,opt)
+
+	// conditionalDecision represents a conditional decision returned by the authorizer.
+	// When conditionalDecision is set, allowed, denied, reason and evaluationError must have their zero values.
+	// The top-level decision type should be ConditionsAwareDecisionTypeConditionsMap or
+	// ConditionsAwareDecisionTypeUnion, as Allow/Deny/NoOpinion decisions can be represented
+	// with SubjectAccessReviewStatus.Allowed and SubjectAccessReviewStatus.Denied alone.
+	// May only be set if spec.authorizationOptions.handledDecisionTypes includes `ConditionsMap` and `Union`.
+	// Requires the ConditionalAuthorization feature to be enabled.
+	// +optional
+	// +featureGate=ConditionalAuthorization
+	// +k8s:ifEnabled("ConditionalAuthorization")=+k8s:optional
+	// +k8s:ifDisabled("ConditionalAuthorization")=+k8s:forbidden
+	conditionalDecision?: #ConditionsAwareDecision @go(ConditionalDecision,*ConditionsAwareDecision) @protobuf(5,bytes,opt)
 }
 
 // SelfSubjectRulesReview enumerates the set of actions the current user can perform within a namespace.
@@ -252,26 +303,31 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // or to quickly let an end user reason about their permissions. It should NOT Be used by external systems to
 // drive authorization decisions as this raises confused deputy, cache lifetime/revocation, and correctness concerns.
 // SubjectAccessReview, and LocalAccessReview are the correct way to defer authorization decisions to the API server.
+// +k8s:supportsSubresource="/status"
 #SelfSubjectRulesReview: {
 	metav1.#TypeMeta
 
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec holds information about the request being evaluated.
+	// spec holds information about the request being evaluated.
+	// +required
 	spec: #SelfSubjectRulesReviewSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is filled in by the server and indicates the set of actions a user can perform.
+	// status is filled in by the server and indicates the set of actions a user can perform.
 	// +optional
 	status?: #SubjectRulesReviewStatus @go(Status) @protobuf(3,bytes,opt)
 }
 
 // SelfSubjectRulesReviewSpec defines the specification for SelfSubjectRulesReview.
 #SelfSubjectRulesReviewSpec: {
-	// Namespace to evaluate rules for. Required.
-	namespace?: string @go(Namespace) @protobuf(1,bytes,opt)
+
+	// namespace to evaluate rules for. Required.
+	// +required
+	namespace: string @go(Namespace) @protobuf(1,bytes,opt)
 }
 
 // SubjectRulesReviewStatus contains the result of a rules check. This check can be incomplete depending on
@@ -279,21 +335,25 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // Because authorization rules are additive, if a rule appears in a list it's safe to assume the subject has that permission,
 // even if that list is incomplete.
 #SubjectRulesReviewStatus: {
-	// ResourceRules is the list of actions the subject is allowed to perform on resources.
-	// The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
-	// +listType=atomic
-	resourceRules: [...#ResourceRule] @go(ResourceRules,[]ResourceRule) @protobuf(1,bytes,rep)
 
-	// NonResourceRules is the list of actions the subject is allowed to perform on non-resources.
+	// resourceRules is the list of actions the subject is allowed to perform on resources.
 	// The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
+	// +optional
 	// +listType=atomic
-	nonResourceRules: [...#NonResourceRule] @go(NonResourceRules,[]NonResourceRule) @protobuf(2,bytes,rep)
+	resourceRules?: [...#ResourceRule] @go(ResourceRules,[]ResourceRule) @protobuf(1,bytes,rep)
 
-	// Incomplete is true when the rules returned by this call are incomplete. This is most commonly
+	// nonResourceRules is the list of actions the subject is allowed to perform on non-resources.
+	// The list ordering isn't significant, may contain duplicates, and possibly be incomplete.
+	// +optional
+	// +listType=atomic
+	nonResourceRules?: [...#NonResourceRule] @go(NonResourceRules,[]NonResourceRule) @protobuf(2,bytes,rep)
+
+	// incomplete is true when the rules returned by this call are incomplete. This is most commonly
 	// encountered when an authorizer, such as an external authorizer, doesn't support rules evaluation.
-	incomplete: bool @go(Incomplete) @protobuf(3,bytes,rep)
+	// +optional
+	incomplete?: bool @go(Incomplete) @protobuf(3,bytes,rep)
 
-	// EvaluationError can appear in combination with Rules. It indicates an error occurred during
+	// evaluationError can appear in combination with Rules. It indicates an error occurred during
 	// rule evaluation, such as an authorizer that doesn't support rule evaluation, and that
 	// ResourceRules and/or NonResourceRules may be incomplete.
 	// +optional
@@ -303,23 +363,25 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 // ResourceRule is the list of actions the subject is allowed to perform on resources. The list ordering isn't significant,
 // may contain duplicates, and possibly be incomplete.
 #ResourceRule: {
-	// Verb is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all.
-	// +listType=atomic
-	verbs: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
 
-	// APIGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of
+	// verbs is a list of kubernetes resource API verbs, like: get, list, watch, create, update, delete, proxy.  "*" means all.
+	// +optional
+	// +listType=atomic
+	verbs?: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
+
+	// apiGroups is the name of the APIGroup that contains the resources.  If multiple API groups are specified, any action requested against one of
 	// the enumerated resources in any API group will be allowed.  "*" means all.
 	// +optional
 	// +listType=atomic
 	apiGroups?: [...string] @go(APIGroups,[]string) @protobuf(2,bytes,rep)
 
-	// Resources is a list of resources this rule applies to.  "*" means all in the specified apiGroups.
+	// resources is a list of resources this rule applies to.  "*" means all in the specified apiGroups.
 	//  "*/foo" represents the subresource 'foo' for all resources in the specified apiGroups.
 	// +optional
 	// +listType=atomic
 	resources?: [...string] @go(Resources,[]string) @protobuf(3,bytes,rep)
 
-	// ResourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.  "*" means all.
+	// resourceNames is an optional white list of names that the rule applies to.  An empty set means that everything is allowed.  "*" means all.
 	// +optional
 	// +listType=atomic
 	resourceNames?: [...string] @go(ResourceNames,[]string) @protobuf(4,bytes,rep)
@@ -327,13 +389,242 @@ import metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apima
 
 // NonResourceRule holds information that describes a rule for the non-resource
 #NonResourceRule: {
-	// Verb is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
-	// +listType=atomic
-	verbs: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
 
-	// NonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full,
+	// verbs is a list of kubernetes non-resource API verbs, like: get, post, put, delete, patch, head, options.  "*" means all.
+	// +optional
+	// +listType=atomic
+	verbs?: [...string] @go(Verbs,[]string) @protobuf(1,bytes,rep)
+
+	// nonResourceURLs is a set of partial urls that a user should have access to.  *s are allowed, but only as the full,
 	// final step in the path.  "*" means all.
 	// +optional
 	// +listType=atomic
 	nonResourceURLs?: [...string] @go(NonResourceURLs,[]string) @protobuf(2,bytes,rep)
+}
+
+// AuthorizationOptions contains options for specifying the client's authorization abilities.
+#AuthorizationOptions: {
+
+	// handledDecisionTypes specifies what decision types the client can handle in the context it is in.
+	// Currently valid values are:
+	// - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or
+	// - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients)
+	// If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+	//   the authorizer must fail closed to a safe unconditional decision
+	//   (Deny if any Deny conditions were present, otherwise NoOpinion).
+	// Order does not matter in this slice; set semantics should be used.
+	// The server does not reject unrecognized decision types, but focuses on whether the client
+	// supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+	// +listType=set
+	// +k8s:listType=set
+	// +k8s:required
+	// +required
+	// +k8s:eachVal=+k8s:opaqueType
+	// +k8s:maxItems=32
+	handledDecisionTypes: [...#ConditionsAwareDecisionType] @go(HandledDecisionTypes,[]ConditionsAwareDecisionType) @protobuf(1,bytes,rep)
+}
+
+// Condition represents a single authorization condition to be evaluated against
+// data available later in the request chain, e.g. objects available in admission.
+#Condition: {
+
+	// id uniquely identifies this condition within the scope of the authorizer
+	// that authored it and ConditionsMap it is part of. Validated as a Kubernetes label key.
+	// Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	// +k8s:required
+	// +k8s:format=k8s-prefixed-label-key
+	// +required
+	id: string @go(ID) @protobuf(1,bytes,opt)
+
+	// condition returns a string encoding of the condition to be evaluated.
+	// It is a pure, deterministic function from ConditionsData to a boolean (or error).
+	// Might or might not be human-readable.
+	// Optional, if the ID alone is enough for the authorizer to know how to evaluate the condition.
+	// +k8s:maxBytes=10240
+	// +k8s:optional
+	// +optional
+	condition?: string @go(Condition) @protobuf(2,bytes,opt)
+
+	// type describes the type of the condition, if there are multiple possibilities.
+	// Should be formatted as a Kubernetes label key.
+	// Any domain of form *.k8s.io or *.kubernetes.io is reserved for Kubernetes use.
+	// authorizer.kubernetes.io/cel is a conditions type for CEL, handled by kube-apiserver.
+	// Optional. Can be omitted if the authorizer already knows how to evaluate the condition.
+	// +k8s:format=k8s-prefixed-label-key
+	// +k8s:optional
+	// +optional
+	type?: string @go(Type) @protobuf(3,bytes,opt)
+
+	// description is an optional human-friendly description that can be shown
+	// as an error message or for debugging. Optional.
+	// +k8s:maxBytes=1024
+	// +k8s:optional
+	// +optional
+	description?: string @go(Description) @protobuf(4,bytes,opt)
+}
+
+// ConditionsMap represents a map of conditions, keyed by ID across all conditions, across
+// all effects. The ConditionsMap must have at least one Allow condition or at least one
+// Deny condition. It cannot contain more than 128 conditions in total. The conditions are evaluated
+// against data available later, to determine whether the authorizer that authored the conditions
+// allows or denies the request.
+// If all conditions in the map evaluate to false, the final decision must be NoOpinion.
+#ConditionsMap: {
+
+	// denyConditions contains the conditions with Deny effect. If any such condition evaluates to
+	// true or error, the ConditionsMap as a whole must evaluate to Deny.
+	// +listType=map
+	// +listMapKey=id
+	// +k8s:listType=map
+	// +k8s:listMapKey=id
+	// +k8s:maxItems=128
+	// +k8s:optional
+	// +optional
+	denyConditions?: [...#Condition] @go(DenyConditions,[]Condition) @protobuf(1,bytes,rep)
+
+	// noOpinionConditions contains the conditions with NoOpinion effect. If any such condition evaluates to
+	// true or error, the ConditionsMap as a whole must evaluate to NoOpinion.
+	// +listType=map
+	// +listMapKey=id
+	// +k8s:listType=map
+	// +k8s:listMapKey=id
+	// +k8s:maxItems=128
+	// +k8s:optional
+	// +optional
+	noOpinionConditions?: [...#Condition] @go(NoOpinionConditions,[]Condition) @protobuf(2,bytes,rep)
+
+	// allowConditions contains the conditions with Allow effect. If any such condition evaluates to
+	// true, the ConditionsMap as a whole must evaluate to Allow.
+	// +listType=map
+	// +listMapKey=id
+	// +k8s:listType=map
+	// +k8s:listMapKey=id
+	// +k8s:maxItems=128
+	// +k8s:optional
+	// +optional
+	allowConditions?: [...#Condition] @go(AllowConditions,[]Condition) @protobuf(3,bytes,rep)
+}
+
+// ConditionsAwareDecisionType is an enum representing what kind of authorization decision
+// the ConditionsAwareDecision represents.
+// +k8s:enum
+#ConditionsAwareDecisionType: string // #enumConditionsAwareDecisionType
+
+#enumConditionsAwareDecisionType:
+	#ConditionsAwareDecisionTypeDeny |
+		#ConditionsAwareDecisionTypeAllow |
+		#ConditionsAwareDecisionTypeNoOpinion |
+		#ConditionsAwareDecisionTypeConditionsMap |
+		#ConditionsAwareDecisionTypeUnion
+
+// ConditionsAwareDecisionTypeDeny represents an unconditional Deny authorizer decision.
+#ConditionsAwareDecisionTypeDeny: #ConditionsAwareDecisionType & "Deny"
+
+// ConditionsAwareDecisionTypeAllow represents an unconditional Allow authorizer decision.
+#ConditionsAwareDecisionTypeAllow: #ConditionsAwareDecisionType & "Allow"
+
+// ConditionsAwareDecisionTypeNoOpinion represents an unconditional NoOpinion authorizer decision,
+// which means that the authorizer does not have a specific opinion on whether the request
+// should be allowed or denied, and thus can other authorizers later in the union have their say.
+#ConditionsAwareDecisionTypeNoOpinion: #ConditionsAwareDecisionType & "NoOpinion"
+
+// ConditionsAwareDecisionTypeConditionsMap represents an authorizer decision that is dependent
+// on request data available later in the request chain, and thus at this stage conditional.
+#ConditionsAwareDecisionTypeConditionsMap: #ConditionsAwareDecisionType & "ConditionsMap"
+
+// ConditionsAwareDecisionTypeUnion is a decision type whose final decision is computed by
+// an ordered list of sub-authorizers, with their individual decisions. A decision can thus
+// be represented as a tree, with Union decisions being internal nodes, and
+// Deny/Allow/NoOpinion/ConditionsMap decisions being leaf nodes, which are visited in depth-first order.
+#ConditionsAwareDecisionTypeUnion: #ConditionsAwareDecisionType & "Union"
+
+// ConditionsAwareDecision represents one authorizer's decision. It is an enum type,
+// with variants described in ConditionsAwareDecisionType, plus a reason and error.
+#ConditionsAwareDecision: {
+
+	// type describes the type of the decision, and acts as an enum discriminator.
+	// +k8s:unionDiscriminator
+	// +k8s:required
+	// +required
+	type: #ConditionsAwareDecisionType @go(Type) @protobuf(1,bytes,opt,casttype=ConditionsAwareDecisionType)
+
+	// deny represents an unconditional Deny decision.
+	// Must be non-null when type == "Deny", otherwise this field must be unset.
+	// +k8s:unionMember
+	// +k8s:optional
+	// +optional
+	deny?: #UnconditionalDecision @go(Deny,*UnconditionalDecision) @protobuf(2,bytes,opt)
+
+	// noOpinion represents an unconditional NoOpinion decision.
+	// Must be non-null when type == "NoOpinion", otherwise this field must be unset.
+	// +k8s:unionMember
+	// +k8s:optional
+	// +optional
+	noOpinion?: #UnconditionalDecision @go(NoOpinion,*UnconditionalDecision) @protobuf(3,bytes,opt)
+
+	// allow represents an unconditional Allow decision.
+	// Must be non-null when type == "Allow", otherwise this field must be unset.
+	// +k8s:unionMember
+	// +k8s:optional
+	// +optional
+	allow?: #UnconditionalDecision @go(Allow,*UnconditionalDecision) @protobuf(4,bytes,opt)
+
+	// conditionsMap represents a conditional decision, modelled as a map of conditions.
+	// Must be non-null when type == "ConditionsMap", otherwise this field must be unset.
+	// +k8s:unionMember
+	// +k8s:optional
+	// +optional
+	conditionsMap?: #ConditionsMap @go(ConditionsMap,*ConditionsMap) @protobuf(5,bytes,opt)
+
+	// union forms an ordered tree of decisions, where the union decision is represented by
+	// an internal node, and all other decision types are leaf nodes. During evaluation, the
+	// leaf decisions are evaluated in depth-first order, until an Allow or Deny decision is found.
+	// The order of the decisions should match the order of the authorizers in the union authorizer
+	// for interpretability, but the authorizerName is the map key.
+	// At least one of the leaves must be of type ConditionsMap, as otherwise the union could be trivially
+	// reduced to just a single Allow/Deny/NoOpinion.
+	//
+	// Must have at least one element when type == "Union", otherwise this field must be unset.
+	//
+	// +k8s:unionMember
+	// +k8s:optional
+	// +optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=authorizerName
+	// +listType=map
+	// +listMapKey=authorizerName
+	union?: [...#NamedConditionsAwareDecision] @go(Union,[]NamedConditionsAwareDecision) @protobuf(6,bytes,rep)
+}
+
+// NamedConditionsAwareDecision is a named ConditionsAwareDecision, returned by a unioned authorizer.
+#NamedConditionsAwareDecision: {
+
+	// authorizerName details the name of the authorizer that authored the condition, such that
+	// the right Decision can be paired with the right authorizer when evaluating the conditions,
+	// even across API server replicas. The name must be stable over time.
+	// This name must be unique within a given union authorizer, not necessarily globally.
+	// +required
+	// +k8s:required
+	// +k8s:format=k8s-long-name
+	authorizerName: string @go(AuthorizerName) @protobuf(1,bytes,opt)
+
+	// decision carries the inner decision returned from the authorizer.
+	// +required
+	decision: #ConditionsAwareDecision @go(Decision) @protobuf(2,bytes,opt)
+}
+
+// UnconditionalDecision represents the data associated with an unconditional decision.
+#UnconditionalDecision: {
+
+	// reason is optional. It indicates why a request was allowed or denied.
+	// +k8s:optional
+	// +optional
+	reason?: string @go(Reason) @protobuf(1,bytes,opt)
+
+	// evaluationError is an indication that some error occurred during the authorization check.
+	// It is entirely possible to get an error and be able to continue determine authorization status in spite of it.
+	// For instance, RBAC can be missing a role, but enough roles are still present and bound to reason about the request.
+	// +k8s:optional
+	// +optional
+	evaluationError?: string @go(EvaluationError) @protobuf(2,bytes,opt)
 }

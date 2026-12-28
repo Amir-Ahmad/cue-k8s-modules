@@ -14,14 +14,18 @@ import (
 #PriorityClass: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// value represents the integer value of this priority class. This is the actual priority that pods
 	// receive when they have the name of this class in their pod spec.
-	value: int32 @go(Value) @protobuf(2,bytes,opt)
+	// +optional
+	// +default=0
+	// +k8s:alpha(since: "1.38")=+k8s:immutable
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	value?: int32 @go(Value) @protobuf(2,bytes,opt)
 
 	// globalDefault specifies whether this PriorityClass should be considered as
 	// the default priority for pods that do not have any priority class.
@@ -40,7 +44,7 @@ import (
 	// One of Never, PreemptLowerPriority.
 	// Defaults to PreemptLowerPriority if unset.
 	// +optional
-	preemptionPolicy?: null | apiv1.#PreemptionPolicy @go(PreemptionPolicy,*apiv1.PreemptionPolicy) @protobuf(5,bytes,opt)
+	preemptionPolicy?: apiv1.#PreemptionPolicy @go(PreemptionPolicy,*apiv1.PreemptionPolicy) @protobuf(5,bytes,opt)
 }
 
 // PriorityClassList is a collection of priority classes.
@@ -55,3 +59,394 @@ import (
 	// items is the list of PriorityClasses
 	items: [...#PriorityClass] @go(Items,[]PriorityClass) @protobuf(2,bytes,rep)
 }
+
+// WorkloadTopologyConstraint defines a topology constraint for a group of
+// pods managed by a workload controller.
+#WorkloadTopologyConstraint: {
+
+	// key specifies the key of the node label representing the topology domain.
+	// All pods within the PodGroup (or CompositePodGroup) must be colocated within
+	// the same domain instance. Different groups can land on different domain
+	// instances even if they derive from the same template. Nodes where this label
+	// is missing or has an empty value do not belong to any domain instance, so
+	// pods within the PodGroup/CompositePodGroup cannot be scheduled onto them.
+	// Examples: "topology.kubernetes.io/rack"
+	//
+	// +required
+	// +k8s:required
+	// +k8s:format=k8s-label-key
+	key: string @go(Key) @protobuf(1,bytes,opt)
+}
+
+// WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a
+// group of pods managed by a workload controller.
+// Exactly one policy must be set.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a controller's own
+// API, next to its other scheduling fields (for example, in a Job's
+// spec.scheduling). It's recommended to block changing the policy
+// after creation, while still allowing gang.minCount to change. DV cannot
+// express that only gang.minCount is mutable while the basic/gang variant is
+// frozen, so the embedder must enforce variant immutability with hand-written
+// validation. For example,
+//
+//	type JobSchedulingConfiguration struct {
+//		// schedulingPolicy defines the scheduling policy for this Job.
+//		// Exactly one of Basic or Gang must be set.
+//		// This field is immutable after creation: the policy may not be added or
+//		// removed. The policy variant (basic/gang) is frozen by the controller's
+//		// hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:update=NoSet
+//		// +k8s:update=NoUnset
+//		SchedulingPolicy *schedulingv1.WorkloadPodGroupSchedulingPolicy `json:"schedulingPolicy,omitempty" protobuf:"bytes,N,opt,name=schedulingPolicy"`
+//
+//		// other scheduling fields
+//	}
+//
+// +union
+#WorkloadPodGroupSchedulingPolicy: {
+
+	// basic specifies that standard, pod-by-pod Kubernetes scheduling
+	// behavior should be used.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	basic?: #WorkloadPodGroupBasicSchedulingPolicy @go(Basic,*WorkloadPodGroupBasicSchedulingPolicy) @protobuf(1,bytes,opt)
+
+	// gang specifies all-or-nothing scheduling semantics.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	gang?: #WorkloadPodGroupGangSchedulingPolicy @go(Gang,*WorkloadPodGroupGangSchedulingPolicy) @protobuf(2,bytes,opt)
+}
+
+// WorkloadPodGroupBasicSchedulingPolicy indicates standard Kubernetes
+// scheduling behavior.
+#WorkloadPodGroupBasicSchedulingPolicy: {}
+
+// WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang
+// (all-or-nothing) scheduling.
+#WorkloadPodGroupGangSchedulingPolicy: {
+
+	// minCount is the minimum number of pods that must be scheduled
+	// at the same time for the scheduler to admit the entire group.
+	// This field is optional. If it is not specified, the controller
+	// should inject a context-specific sane default (e.g.,
+	// parallelism for a Job).
+	// If set, it must be a positive integer.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:minimum=1
+	minCount?: int32 @go(MinCount,*int32) @protobuf(1,varint,opt)
+}
+
+// WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling
+// constraints, such as topology.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a controller's own
+// API, next to its other scheduling fields (for example, in a Job's
+// spec.scheduling). It's recommended to freeze the field after creation
+// (+k8s:immutable), since constraints are immutable in the compiled Workload.
+// For example,
+//
+//	type JobSchedulingConfiguration struct {
+//		// schedulingConstraints defines scheduling constraints (e.g. topology)
+//		// for the Job's pods.
+//		// This field is immutable after creation.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:immutable
+//		SchedulingConstraints *schedulingv1.WorkloadPodGroupSchedulingConstraints `json:"schedulingConstraints,omitempty" protobuf:"bytes,N,opt,name=schedulingConstraints"`
+//
+//		// other scheduling fields
+//	}
+#WorkloadPodGroupSchedulingConstraints: {
+
+	// topology specifies desired topological placements for all pods
+	// within the pod group.
+	// If unset, no topology placement is requested.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:maxItems=1
+	// +listType=atomic
+	// +k8s:listType=atomic
+	topology?: [...#WorkloadTopologyConstraint] @go(Topology,[]WorkloadTopologyConstraint) @protobuf(1,bytes,rep)
+}
+
+// WorkloadPodGroupResourceClaim references a dynamic resource claim
+// that is shared across pods in the group.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a controller's own
+// API as a list, next to its other scheduling fields (for example, in a Job's
+// spec.scheduling). It's recommended to freeze the whole list after creation
+// (+k8s:immutable), since the list is immutable in the compiled Workload. For
+// example,
+//
+//	type JobSchedulingConfiguration struct {
+//		// resourceClaims lists the ResourceClaims shared among the group's pods.
+//		// At most 4 claims may be set, matching the limit on the resulting PodGroup.
+//		// This list is immutable after creation: entries may neither be added,
+//		// removed, nor modified.
+//		// +optional
+//		// +patchMergeKey=name
+//		// +patchStrategy=merge
+//		// +listType=map
+//		// +listMapKey=name
+//		// +k8s:optional
+//		// +k8s:listType=map
+//		// +k8s:listMapKey=name
+//		// +k8s:maxItems=4
+//		// +k8s:immutable
+//		ResourceClaims []schedulingv1.WorkloadPodGroupResourceClaim `json:"resourceClaims,omitempty" patchStrategy:"merge" patchMergeKey:"name" protobuf:"bytes,N,rep,name=resourceClaims"`
+//
+//		// other scheduling fields
+//	}
+#WorkloadPodGroupResourceClaim: {
+
+	// name uniquely identifies this resource claim inside the group.
+	// This field is required. It must be a DNS_LABEL.
+	//
+	// +required
+	// +k8s:required
+	// +k8s:format=k8s-short-name
+	name: string @go(Name) @protobuf(1,bytes,opt)
+
+	// resourceClaimName is the name of a ResourceClaim object in the same
+	// namespace.
+	// This field is optional. If it is not specified, no resource claim
+	// is used. If set, it must be a DNS subdomain.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	// +k8s:format=k8s-long-name
+	resourceClaimName?: string @go(ResourceClaimName,*string) @protobuf(2,bytes,opt)
+
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate
+	// object in the same namespace.
+	// This field is optional. If it is not specified, no resource claim
+	// template is used. If set, it must be a DNS subdomain.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	// +k8s:format=k8s-long-name
+	resourceClaimTemplateName?: string @go(ResourceClaimTemplateName,*string) @protobuf(3,bytes,opt)
+}
+
+// WorkloadPodGroupDisruptionMode defines how individual pods within a
+// group can be disrupted. Exactly one mode must be set.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a controller's own
+// API, next to its other scheduling fields (for example, in a Job's
+// spec.scheduling). It's recommended to freeze the field after creation
+// (+k8s:immutable), since the selected mode is immutable in the compiled
+// Workload. For example,
+//
+//	type JobSchedulingConfiguration struct {
+//		// disruptionMode defines the mode in which the Job's pods can be disrupted.
+//		// One of Single, All.
+//		// This field is immutable after creation: it may not be added or removed,
+//		// and the selected mode may not be changed.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:immutable
+//		DisruptionMode *schedulingv1.WorkloadPodGroupDisruptionMode `json:"disruptionMode,omitempty" protobuf:"bytes,N,opt,name=disruptionMode"`
+//
+//		// other scheduling fields
+//	}
+//
+// +union
+#WorkloadPodGroupDisruptionMode: {
+
+	// single specifies that pods can be disrupted independently from each other.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	single?: #WorkloadPodGroupSingleDisruptionMode @go(Single,*WorkloadPodGroupSingleDisruptionMode) @protobuf(1,bytes,opt)
+
+	// all specifies that all pods in the group must be disrupted together.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	all?: #WorkloadPodGroupAllDisruptionMode @go(All,*WorkloadPodGroupAllDisruptionMode) @protobuf(2,bytes,opt)
+}
+
+// WorkloadPodGroupSingleDisruptionMode indicates that individual pods
+// can be disrupted independently.
+#WorkloadPodGroupSingleDisruptionMode: {}
+
+// WorkloadPodGroupAllDisruptionMode indicates that all pods in the
+// group must be disrupted together.
+#WorkloadPodGroupAllDisruptionMode: {}
+
+// WorkloadCompositePodGroupSchedulingPolicy defines the scheduling policy for a
+// CompositePodGroup (a group of groups) managed by a workload controller.
+// Exactly one policy must be set.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a composite
+// controller's own API, next to its other scheduling fields. It is the
+// group-of-groups analogue of WorkloadPodGroupSchedulingPolicy. The composite
+// scheduling policy is immutable, so it's recommended to freeze the whole
+// field after creation (+k8s:immutable). For example,
+//
+//	type JobSetSchedulingConfiguration struct {
+//		// schedulingPolicy defines the scheduling policy for this JobSet.
+//		// Exactly one of Basic or Gang must be set.
+//		// This field is immutable after creation.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:immutable
+//		SchedulingPolicy *schedulingv1.WorkloadCompositePodGroupSchedulingPolicy `json:"schedulingPolicy,omitempty" protobuf:"bytes,N,opt,name=schedulingPolicy"`
+//
+//		// other scheduling fields
+//	}
+//
+// +union
+#WorkloadCompositePodGroupSchedulingPolicy: {
+
+	// basic specifies that the child groups of this composite group should be
+	// scheduled independently.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	basic?: #WorkloadCompositePodGroupBasicSchedulingPolicy @go(Basic,*WorkloadCompositePodGroupBasicSchedulingPolicy) @protobuf(1,bytes,opt)
+
+	// gang specifies that the child groups of this composite group should be
+	// scheduled using all-or-nothing semantics.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	gang?: #WorkloadCompositePodGroupGangSchedulingPolicy @go(Gang,*WorkloadCompositePodGroupGangSchedulingPolicy) @protobuf(2,bytes,opt)
+}
+
+// WorkloadCompositePodGroupBasicSchedulingPolicy indicates that the child groups
+// of a composite group should be scheduled independently.
+#WorkloadCompositePodGroupBasicSchedulingPolicy: {}
+
+// WorkloadCompositePodGroupGangSchedulingPolicy defines the parameters for gang
+// scheduling of a composite group's child groups.
+#WorkloadCompositePodGroupGangSchedulingPolicy: {
+
+	// minGroupCount is the minimum number of child groups that must be
+	// schedulable at the same time for the scheduler to admit the entire
+	// composite group.
+	// This field is optional. If it is not specified, the controller
+	// should inject a context-specific sane default (e.g., the number of
+	// child groups).
+	// If set, it must be a positive integer.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:minimum=1
+	minGroupCount?: int32 @go(MinGroupCount,*int32) @protobuf(1,varint,opt)
+}
+
+// WorkloadCompositePodGroupSchedulingConstraints defines composite-level
+// scheduling constraints, such as topology, for a CompositePodGroup (a group of
+// groups) managed by a workload controller.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a composite
+// controller's own API, next to its other scheduling fields. It is the
+// group-of-groups analogue of WorkloadPodGroupSchedulingConstraints. It's
+// recommended to freeze the field after creation (+k8s:immutable), since
+// constraints are immutable in the compiled Workload. For example,
+//
+//	type JobSetSchedulingConfiguration struct {
+//		// schedulingConstraints defines scheduling constraints (e.g. topology)
+//		// for this JobSet.
+//		// This field is immutable after creation.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:immutable
+//		SchedulingConstraints *schedulingv1.WorkloadCompositePodGroupSchedulingConstraints `json:"schedulingConstraints,omitempty" protobuf:"bytes,N,opt,name=schedulingConstraints"`
+//
+//		// other scheduling fields
+//	}
+#WorkloadCompositePodGroupSchedulingConstraints: {
+
+	// topology specifies desired topological placements for all child groups
+	// within the composite group.
+	// If unset, no topology placement is requested.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:maxItems=1
+	// +listType=atomic
+	// +k8s:listType=atomic
+	topology?: [...#WorkloadTopologyConstraint] @go(Topology,[]WorkloadTopologyConstraint) @protobuf(1,bytes,rep)
+}
+
+// WorkloadCompositePodGroupDisruptionMode defines how the child groups of a
+// composite group can be disrupted. Exactly one mode must be set.
+//
+// ---
+//
+// This is a reusable building block meant to be embedded in a composite
+// controller's own API, next to its other scheduling fields. It is the
+// group-of-groups analogue of WorkloadPodGroupDisruptionMode. It's recommended
+// to freeze the field after creation (+k8s:immutable), since the selected mode
+// is immutable in the compiled Workload. For example,
+//
+//	type JobSetSchedulingConfiguration struct {
+//		// disruptionMode defines the mode in which this JobSet's child groups
+//		// can be disrupted.
+//		// One of Single, All.
+//		// This field is immutable after creation: it may not be added or removed,
+//		// and the selected mode may not be changed.
+//		// +optional
+//		// +k8s:optional
+//		// +k8s:immutable
+//		DisruptionMode *schedulingv1.WorkloadCompositePodGroupDisruptionMode `json:"disruptionMode,omitempty" protobuf:"bytes,N,opt,name=disruptionMode"`
+//
+//		// other scheduling fields
+//	}
+//
+// +union
+#WorkloadCompositePodGroupDisruptionMode: {
+
+	// single specifies that child groups can be disrupted independently from
+	// each other.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	single?: #WorkloadCompositePodGroupSingleDisruptionMode @go(Single,*WorkloadCompositePodGroupSingleDisruptionMode) @protobuf(1,bytes,opt)
+
+	// all specifies that all child groups must be disrupted together.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	all?: #WorkloadCompositePodGroupAllDisruptionMode @go(All,*WorkloadCompositePodGroupAllDisruptionMode) @protobuf(2,bytes,opt)
+}
+
+// WorkloadCompositePodGroupSingleDisruptionMode indicates that child groups
+// can be disrupted independently.
+#WorkloadCompositePodGroupSingleDisruptionMode: {}
+
+// WorkloadCompositePodGroupAllDisruptionMode indicates that all child groups
+// must be disrupted together.
+#WorkloadCompositePodGroupAllDisruptionMode: {}

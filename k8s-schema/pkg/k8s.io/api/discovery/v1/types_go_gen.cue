@@ -32,12 +32,17 @@ import (
 	// The EndpointSlice controller only generates, and kube-proxy only processes,
 	// slices of addressType "IPv4" and "IPv6". No semantics are defined for
 	// the "FQDN" type.
+	// +required
+	// +k8s:required
+	// +k8s:immutable
 	addressType: #AddressType @go(AddressType) @protobuf(4,bytes,rep)
 
 	// endpoints is a list of unique endpoints in this slice. Each slice may
 	// include a maximum of 1000 endpoints.
+	// +optional
 	// +listType=atomic
-	endpoints: [...#Endpoint] @go(Endpoints,[]Endpoint) @protobuf(2,bytes,rep)
+	// +k8s:optional
+	endpoints?: [...#Endpoint] @go(Endpoints,[]Endpoint) @protobuf(2,bytes,rep)
 
 	// ports specifies the list of network ports exposed by each endpoint in
 	// this slice. Each port must have a unique name. Each slice may include a
@@ -52,12 +57,13 @@ import (
 
 // AddressType represents the type of address referred to by an endpoint.
 // +enum
+// +k8s:enum
 #AddressType: string // #enumAddressType
 
 #enumAddressType:
 	#AddressTypeIPv4 |
-	#AddressTypeIPv6 |
-	#AddressTypeFQDN
+		#AddressTypeIPv6 |
+		#AddressTypeFQDN
 
 // AddressTypeIPv4 represents an IPv4 Address.
 #AddressTypeIPv4: #AddressType & "IPv4"
@@ -70,6 +76,7 @@ import (
 
 // Endpoint represents a single logical "backend" implementing a service.
 #Endpoint: {
+
 	// addresses of this endpoint. For EndpointSlices of addressType "IPv4" or "IPv6",
 	// the values are IP addresses in canonical form. The syntax and semantics of
 	// other addressType values are not defined. This must contain at least one
@@ -77,9 +84,13 @@ import (
 	// controller will always have exactly 1 address. No semantics are defined for
 	// additional addresses beyond the first, and kube-proxy does not look at them.
 	// +listType=set
+	// +required
+	// +k8s:required
+	// +k8s:maxItems=100
 	addresses: [...string] @go(Addresses,[]string) @protobuf(1,bytes,rep)
 
 	// conditions contains information about the current status of the endpoint.
+	// +optional
 	conditions?: #EndpointConditions @go(Conditions) @protobuf(2,bytes,opt)
 
 	// hostname of this endpoint. This field may be used by consumers of
@@ -88,12 +99,12 @@ import (
 	// fungible (e.g. multiple A values in DNS). Must be lowercase and pass DNS
 	// Label (RFC 1123) validation.
 	// +optional
-	hostname?: null | string @go(Hostname,*string) @protobuf(3,bytes,opt)
+	hostname?: string @go(Hostname,*string) @protobuf(3,bytes,opt)
 
 	// targetRef is a reference to a Kubernetes object that represents this
 	// endpoint.
 	// +optional
-	targetRef?: null | v1.#ObjectReference @go(TargetRef,*v1.ObjectReference) @protobuf(4,bytes,opt)
+	targetRef?: v1.#ObjectReference @go(TargetRef,*v1.ObjectReference) @protobuf(4,bytes,opt)
 
 	// deprecatedTopology contains topology information part of the v1beta1
 	// API. This field is deprecated, and will be removed when the v1beta1
@@ -107,20 +118,21 @@ import (
 	// nodeName represents the name of the Node hosting this endpoint. This can
 	// be used to determine endpoints local to a Node.
 	// +optional
-	nodeName?: null | string @go(NodeName,*string) @protobuf(6,bytes,opt)
+	nodeName?: string @go(NodeName,*string) @protobuf(6,bytes,opt)
 
 	// zone is the name of the Zone this endpoint exists in.
 	// +optional
-	zone?: null | string @go(Zone,*string) @protobuf(7,bytes,opt)
+	zone?: string @go(Zone,*string) @protobuf(7,bytes,opt)
 
 	// hints contains information associated with how an endpoint should be
 	// consumed.
 	// +optional
-	hints?: null | #EndpointHints @go(Hints,*EndpointHints) @protobuf(8,bytes,opt)
+	hints?: #EndpointHints @go(Hints,*EndpointHints) @protobuf(8,bytes,opt)
 }
 
 // EndpointConditions represents the current condition of an endpoint.
 #EndpointConditions: {
+
 	// ready indicates that this endpoint is ready to receive traffic,
 	// according to whatever system is managing the endpoint. A nil value
 	// should be interpreted as "true". In general, an endpoint should be
@@ -128,7 +140,7 @@ import (
 	// be overridden in some cases, such as when the associated Service has
 	// set the publishNotReadyAddresses flag.
 	// +optional
-	ready?: null | bool @go(Ready,*bool) @protobuf(1,bytes)
+	ready?: bool @go(Ready,*bool) @protobuf(1,bytes)
 
 	// serving indicates that this endpoint is able to receive traffic,
 	// according to whatever system is managing the endpoint. For endpoints
@@ -136,44 +148,50 @@ import (
 	// as serving if the pod's Ready condition is True. A nil value should be
 	// interpreted as "true".
 	// +optional
-	serving?: null | bool @go(Serving,*bool) @protobuf(2,bytes)
+	serving?: bool @go(Serving,*bool) @protobuf(2,bytes)
 
 	// terminating indicates that this endpoint is terminating. A nil value
 	// should be interpreted as "false".
 	// +optional
-	terminating?: null | bool @go(Terminating,*bool) @protobuf(3,bytes)
+	terminating?: bool @go(Terminating,*bool) @protobuf(3,bytes)
 }
 
 // EndpointHints provides hints describing how an endpoint should be consumed.
 #EndpointHints: {
+
 	// forZones indicates the zone(s) this endpoint should be consumed by when
 	// using topology aware routing. May contain a maximum of 8 entries.
+	// +optional
 	// +listType=atomic
 	forZones?: [...#ForZone] @go(ForZones,[]ForZone) @protobuf(1,bytes)
 
 	// forNodes indicates the node(s) this endpoint should be consumed by when
 	// using topology aware routing. May contain a maximum of 8 entries.
-	// This is an Alpha feature and is only used when the PreferSameTrafficDistribution
-	// feature gate is enabled.
+	// +optional
 	// +listType=atomic
 	forNodes?: [...#ForNode] @go(ForNodes,[]ForNode) @protobuf(2,bytes)
 }
 
 // ForZone provides information about which zones should consume this endpoint.
 #ForZone: {
+
 	// name represents the name of the zone.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes)
 }
 
 // ForNode provides information about which nodes should consume this endpoint.
 #ForNode: {
+
 	// name represents the name of the node.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes)
 }
 
 // EndpointPort represents a Port used by an EndpointSlice
 // +structType=atomic
 #EndpointPort: {
+
 	// name represents the name of this port. All ports in an EndpointSlice must have a unique name.
 	// If the EndpointSlice is derived from a Kubernetes service, this corresponds to the Service.ports[].name.
 	// Name must either be an empty string or pass DNS_LABEL validation:
@@ -181,18 +199,21 @@ import (
 	// * must consist of lower case alphanumeric characters or '-'.
 	// * must start and end with an alphanumeric character.
 	// Default is empty string.
-	name?: null | string @go(Name,*string) @protobuf(1,bytes)
+	// +optional
+	name?: string @go(Name,*string) @protobuf(1,bytes)
 
 	// protocol represents the IP protocol for this port.
 	// Must be UDP, TCP, or SCTP.
 	// Default is TCP.
-	protocol?: null | v1.#Protocol @go(Protocol,*v1.Protocol) @protobuf(2,bytes)
+	// +optional
+	protocol?: v1.#Protocol @go(Protocol,*v1.Protocol) @protobuf(2,bytes)
 
 	// port represents the port number of the endpoint.
 	// If the EndpointSlice is derived from a Kubernetes service, this must be set
 	// to the service's target port. EndpointSlices used for other purposes may have
 	// a nil port.
-	port?: null | int32 @go(Port,*int32) @protobuf(3,bytes,opt)
+	// +optional
+	port?: int32 @go(Port,*int32) @protobuf(3,bytes,opt)
 
 	// The application protocol for this port.
 	// This is used as a hint for implementations to offer richer behavior for protocols that they understand.
@@ -210,7 +231,7 @@ import (
 	// * Other protocols should use implementation-defined prefixed names such as
 	// mycompany.com/my-custom-protocol.
 	// +optional
-	appProtocol?: null | string @go(AppProtocol,*string) @protobuf(4,bytes)
+	appProtocol?: string @go(AppProtocol,*string) @protobuf(4,bytes)
 }
 
 // EndpointSliceList represents a list of endpoint slices

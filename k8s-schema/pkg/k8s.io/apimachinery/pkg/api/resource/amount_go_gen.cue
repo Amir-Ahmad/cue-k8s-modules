@@ -4,21 +4,28 @@
 
 package resource
 
+import "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/gopkg.in/inf.v0:inf"
+
 // Scale is used for getting and setting the base-10 scaled value.
 // Base-2 scales are omitted for mathematical simplicity.
+//
+// Scale is the power-of-10 exponent. 1E2 has scale 2. 1E-2 has scale -2.
+// This is the opposite of inf.Scale which counts digits after the decimal
+// point (for inf.Scale, 1E2 has scale -2. 1E-2 has scale 2).
+//
 // See Quantity.ScaledValue for more details.
 #Scale: int32 // #enumScale
 
 #enumScale:
 	#Nano |
-	#Micro |
-	#Milli |
-	#Kilo |
-	#Mega |
-	#Giga |
-	#Tera |
-	#Peta |
-	#Exa
+		#Micro |
+		#Milli |
+		#Kilo |
+		#Mega |
+		#Giga |
+		#Tera |
+		#Peta |
+		#Exa
 
 #values_Scale: {
 	Nano:  #Nano
@@ -32,15 +39,24 @@ package resource
 	Exa:   #Exa
 }
 
-#Nano:  #Scale & -9
-#Micro: #Scale & -6
-#Milli: #Scale & -3
-#Kilo:  #Scale & 3
-#Mega:  #Scale & 6
-#Giga:  #Scale & 9
-#Tera:  #Scale & 12
-#Peta:  #Scale & 15
-#Exa:   #Scale & 18
+// widenedScale is a Scale widened to int64, so it also holds a negated
+// inf.Scale and the difference of two scales without overflow.
+// Conversions should happen only via widenScale, widenInfScale and
+// narrowScale to ensure the sign is converted safely.
+_#widenedScale: int64
+
+#Nano:          #Scale & -9
+#Micro:         #Scale & -6
+#Milli:         #Scale & -3
+#Kilo:          #Scale & 3
+#Mega:          #Scale & 6
+#Giga:          #Scale & 9
+#Tera:          #Scale & 12
+#Peta:          #Scale & 15
+#Exa:           #Scale & 18
+_#nanoInfScale: inf.#Scale & 9
+
+_#maxScaleGap: 29
 
 // infDecAmount implements common operations over an inf.Dec that are specific to the quantity
 // representation.

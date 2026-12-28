@@ -7,6 +7,7 @@ package v1
 import (
 	metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/apis/meta/v1"
 	corev1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/core/v1"
+	schedulingv1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/scheduling/v1"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/types"
 )
 
@@ -53,20 +54,21 @@ _#labelPrefix: "batch.kubernetes.io/"
 #JobControllerName: "kubernetes.io/job-controller"
 
 // Job represents the configuration of a single job.
+// +k8s:supportsSubresource="/status"
 #Job: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of a job.
+	// spec is the specification of the desired behavior of a job.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #JobSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #JobSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Current status of a job.
+	// status is the current status of a job.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #JobStatus @go(Status) @protobuf(3,bytes,opt)
@@ -87,11 +89,12 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 // CompletionMode specifies how Pod completions of a Job are tracked.
 // +enum
+// +k8s:validation-gen-nolint
 #CompletionMode: string // #enumCompletionMode
 
 #enumCompletionMode:
 	#NonIndexedCompletion |
-	#IndexedCompletion
+		#IndexedCompletion
 
 // NonIndexedCompletion is a Job completion mode. In this mode, the Job is
 // considered complete when there have been .spec.completions
@@ -106,13 +109,14 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 // PodFailurePolicyAction specifies how a Pod failure is handled.
 // +enum
+// +k8s:validation-gen-nolint
 #PodFailurePolicyAction: string // #enumPodFailurePolicyAction
 
 #enumPodFailurePolicyAction:
 	#PodFailurePolicyActionFailJob |
-	#PodFailurePolicyActionFailIndex |
-	#PodFailurePolicyActionIgnore |
-	#PodFailurePolicyActionCount
+		#PodFailurePolicyActionFailIndex |
+		#PodFailurePolicyActionIgnore |
+		#PodFailurePolicyActionCount
 
 // This is an action which might be taken on a pod failure - mark the
 // pod's job as Failed and terminate all running pods.
@@ -134,22 +138,24 @@ _#labelPrefix: "batch.kubernetes.io/"
 #PodFailurePolicyActionCount: #PodFailurePolicyAction & "Count"
 
 // +enum
+// +k8s:validation-gen-nolint
 #PodFailurePolicyOnExitCodesOperator: string // #enumPodFailurePolicyOnExitCodesOperator
 
 #enumPodFailurePolicyOnExitCodesOperator:
 	#PodFailurePolicyOnExitCodesOpIn |
-	#PodFailurePolicyOnExitCodesOpNotIn
+		#PodFailurePolicyOnExitCodesOpNotIn
 
 #PodFailurePolicyOnExitCodesOpIn:    #PodFailurePolicyOnExitCodesOperator & "In"
 #PodFailurePolicyOnExitCodesOpNotIn: #PodFailurePolicyOnExitCodesOperator & "NotIn"
 
 // PodReplacementPolicy specifies the policy for creating pod replacements.
 // +enum
+// +k8s:validation-gen-nolint
 #PodReplacementPolicy: string // #enumPodReplacementPolicy
 
 #enumPodReplacementPolicy:
 	#TerminatingOrFailed |
-	#Failed
+		#Failed
 
 // TerminatingOrFailed means that we recreate pods
 // when they are terminating (has a metadata.deletionTimestamp) or failed.
@@ -166,14 +172,15 @@ _#labelPrefix: "batch.kubernetes.io/"
 // fields in the Pod status, respectively. Containers completed with success
 // (exit code 0) are excluded from the requirement check.
 #PodFailurePolicyOnExitCodesRequirement: {
-	// Restricts the check for exit codes to the container with the
+
+	// containerName restricts the check for exit codes to the container with the
 	// specified name. When null, the rule applies to all containers.
 	// When specified, it should match one the container or initContainer
 	// names in the pod template.
 	// +optional
-	containerName?: null | string @go(ContainerName,*string) @protobuf(1,bytes,opt)
+	containerName?: string @go(ContainerName,*string) @protobuf(1,bytes,opt)
 
-	// Represents the relationship between the container exit code(s) and the
+	// operator represents the relationship between the container exit code(s) and the
 	// specified values. Containers completed with success (exit code 0) are
 	// excluded from the requirement check. Possible values are:
 	//
@@ -185,34 +192,40 @@ _#labelPrefix: "batch.kubernetes.io/"
 	//   by the 'containerName' field) is not in the set of specified values.
 	// Additional values are considered to be added in the future. Clients should
 	// react to an unknown operator by assuming the requirement is not satisfied.
+	// +required
 	operator: #PodFailurePolicyOnExitCodesOperator @go(Operator) @protobuf(2,bytes,req)
 
-	// Specifies the set of values. Each returned container exit code (might be
+	// values specifies the set of values. Each returned container exit code (might be
 	// multiple in case of multiple containers) is checked against this set of
 	// values with respect to the operator. The list of values must be ordered
 	// and must not contain duplicates. Value '0' cannot be used for the In operator.
 	// At least one element is required. At most 255 elements are allowed.
 	// +listType=set
+	// +required
 	values: [...int32] @go(Values,[]int32) @protobuf(3,varint,rep)
 }
 
 // PodFailurePolicyOnPodConditionsPattern describes a pattern for matching
 // an actual pod condition type.
 #PodFailurePolicyOnPodConditionsPattern: {
-	// Specifies the required Pod condition type. To match a pod condition
+
+	// type specifies the required Pod condition type. To match a pod condition
 	// it is required that specified type equals the pod condition type.
+	// +required
 	type: corev1.#PodConditionType @go(Type) @protobuf(1,bytes,req)
 
-	// Specifies the required Pod condition status. To match a pod condition
+	// status specifies the required Pod condition status. To match a pod condition
 	// it is required that the specified status equals the pod condition status.
 	// Defaults to True.
-	status: corev1.#ConditionStatus @go(Status) @protobuf(2,bytes,req)
+	// +optional
+	status?: corev1.#ConditionStatus @go(Status) @protobuf(2,bytes,req)
 }
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met.
 // One of onExitCodes and onPodConditions, but not both, can be used in each rule.
 #PodFailurePolicyRule: {
-	// Specifies the action taken on a pod failure when the requirements are satisfied.
+
+	// action specifies the action taken on a pod failure when the requirements are satisfied.
 	// Possible values are:
 	//
 	// - FailJob: indicates that the pod's job is marked as Failed and all
@@ -225,46 +238,68 @@ _#labelPrefix: "batch.kubernetes.io/"
 	//   counter towards the .backoffLimit is incremented.
 	// Additional values are considered to be added in the future. Clients should
 	// react to an unknown action by skipping the rule.
+	// +required
 	action: #PodFailurePolicyAction @go(Action) @protobuf(1,bytes,req)
 
-	// Represents the requirement on the container exit codes.
+	// onExitCodes represents the requirement on the container exit codes.
 	// +optional
-	onExitCodes?: null | #PodFailurePolicyOnExitCodesRequirement @go(OnExitCodes,*PodFailurePolicyOnExitCodesRequirement) @protobuf(2,bytes,opt)
+	onExitCodes?: #PodFailurePolicyOnExitCodesRequirement @go(OnExitCodes,*PodFailurePolicyOnExitCodesRequirement) @protobuf(2,bytes,opt)
 
-	// Represents the requirement on the pod conditions. The requirement is represented
+	// onPodConditions represents the requirement on the pod conditions. The requirement is represented
 	// as a list of pod condition patterns. The requirement is satisfied if at
 	// least one pattern matches an actual pod condition. At most 20 elements are allowed.
 	// +listType=atomic
 	// +optional
 	onPodConditions?: [...#PodFailurePolicyOnPodConditionsPattern] @go(OnPodConditions,[]PodFailurePolicyOnPodConditionsPattern) @protobuf(3,bytes,opt)
+
+	// name of the pod failure policy rule. When a rule with the FailJob action
+	// fails the Job, its name is included in the Job failure condition message.
+	// The condition reason remains PodFailurePolicy. Unnamed rules are identified
+	// by their zero-based index in the message.
+	// The name must be a non-empty DNS label of at most 63 characters, containing
+	// only lowercase alphanumeric characters or hyphens, starting and ending with
+	// an alphanumeric character, and must be unique within the Job.
+	// This field is alpha-level and is only honored by servers that enable the
+	// PodFailurePolicyName feature gate.
+	// +featureGate=PodFailurePolicyName
+	// +optional
+	// +k8s:optional
+	// +k8s:format=k8s-short-name
+	name?: string @go(Name,*string) @protobuf(4,bytes,opt)
 }
 
 // PodFailurePolicy describes how failed pods influence the backoffLimit.
 #PodFailurePolicy: {
-	// A list of pod failure policy rules. The rules are evaluated in order.
+
+	// rules is a list of pod failure policy rules. The rules are evaluated in order.
 	// Once a rule matches a Pod failure, the remaining of the rules are ignored.
 	// When no rule matches the Pod failure, the default handling applies - the
 	// counter of pod failures is incremented and it is checked against
 	// the backoffLimit. At most 20 elements are allowed.
 	// +listType=atomic
-	rules: [...#PodFailurePolicyRule] @go(Rules,[]PodFailurePolicyRule) @protobuf(1,bytes,opt)
+	// +optional
+	// +k8s:optional
+	rules?: [...#PodFailurePolicyRule] @go(Rules,[]PodFailurePolicyRule) @protobuf(1,bytes,opt)
 }
 
 // SuccessPolicy describes when a Job can be declared as succeeded based on the success of some indexes.
 #SuccessPolicy: {
+
 	// rules represents the list of alternative rules for the declaring the Jobs
 	// as successful before `.status.succeeded >= .spec.completions`. Once any of the rules are met,
-	// the "SucceededCriteriaMet" condition is added, and the lingering pods are removed.
+	// the "SuccessCriteriaMet" condition is added, and the lingering pods are removed.
 	// The terminal state for such a Job has the "Complete" condition.
 	// Additionally, these rules are evaluated in order; Once the Job meets one of the rules,
 	// other rules are ignored. At most 20 elements are allowed.
 	// +listType=atomic
+	// +required
 	rules: [...#SuccessPolicyRule] @go(Rules,[]SuccessPolicyRule) @protobuf(1,bytes,opt)
 }
 
 // SuccessPolicyRule describes rule for declaring a Job as succeeded.
 // Each rule must have at least one of the "succeededIndexes" or "succeededCount" specified.
 #SuccessPolicyRule: {
+
 	// succeededIndexes specifies the set of indexes
 	// which need to be contained in the actual set of the succeeded indexes for the Job.
 	// The list of indexes must be within 0 to ".spec.completions-1" and
@@ -279,7 +314,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// and is never evaluated at any time.
 	//
 	// +optional
-	succeededIndexes?: null | string @go(SucceededIndexes,*string) @protobuf(1,bytes,opt)
+	succeededIndexes?: string @go(SucceededIndexes,*string) @protobuf(1,bytes,opt)
 
 	// succeededCount specifies the minimal required size of the actual set of the succeeded indexes
 	// for the Job. When succeededCount is used along with succeededIndexes, the check is
@@ -292,37 +327,44 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// When specified it needs to be a positive integer.
 	//
 	// +optional
-	succeededCount?: null | int32 @go(SucceededCount,*int32) @protobuf(2,varint,opt)
+	succeededCount?: int32 @go(SucceededCount,*int32) @protobuf(2,varint,opt)
 }
 
 // JobSpec describes how the job execution will look like.
 #JobSpec: {
-	// Specifies the maximum desired number of pods the job should
+
+	// parallelism specifies the maximum desired number of pods the job should
 	// run at any given time. The actual number of pods running in steady state will
 	// be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism),
 	// i.e. when the work left to do is less than max parallelism.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	// +optional
-	parallelism?: null | int32 @go(Parallelism,*int32) @protobuf(1,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	parallelism?: int32 @go(Parallelism,*int32) @protobuf(1,varint,opt)
 
-	// Specifies the desired number of successfully finished pods the
+	// completions specifies the desired number of successfully finished pods the
 	// job should be run with.  Setting to null means that the success of any
 	// pod signals the success of all pods, and allows parallelism to have any positive
 	// value.  Setting to 1 means that parallelism is limited to 1 and the success of that
 	// pod signals the success of the job.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
 	// +optional
-	completions?: null | int32 @go(Completions,*int32) @protobuf(2,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	completions?: int32 @go(Completions,*int32) @protobuf(2,varint,opt)
 
-	// Specifies the duration in seconds relative to the startTime that the job
+	// activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job
 	// may be continuously active before the system tries to terminate it; value
 	// must be positive integer. If a Job is suspended (at creation or through an
 	// update), this timer will effectively be stopped and reset when the Job is
 	// resumed again.
 	// +optional
-	activeDeadlineSeconds?: null | int64 @go(ActiveDeadlineSeconds,*int64) @protobuf(3,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	activeDeadlineSeconds?: int64 @go(ActiveDeadlineSeconds,*int64) @protobuf(3,varint,opt)
 
-	// Specifies the policy of handling failed pods. In particular, it allows to
+	// podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to
 	// specify the set of actions and conditions which need to be
 	// satisfied to take the associated action.
 	// If empty, the default behaviour applies - the counter of failed pods,
@@ -331,7 +373,8 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// with restartPolicy=OnFailure.
 	//
 	// +optional
-	podFailurePolicy?: null | #PodFailurePolicy @go(PodFailurePolicy,*PodFailurePolicy) @protobuf(11,bytes,opt)
+	// +k8s:optional
+	podFailurePolicy?: #PodFailurePolicy @go(PodFailurePolicy,*PodFailurePolicy) @protobuf(11,bytes,opt)
 
 	// successPolicy specifies the policy when the Job can be declared as succeeded.
 	// If empty, the default behavior applies - the Job is declared as succeeded
@@ -340,23 +383,28 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// Once the Job meets the SuccessPolicy, the lingering pods are terminated.
 	//
 	// +optional
-	successPolicy?: null | #SuccessPolicy @go(SuccessPolicy,*SuccessPolicy) @protobuf(16,bytes,opt)
+	successPolicy?: #SuccessPolicy @go(SuccessPolicy,*SuccessPolicy) @protobuf(16,bytes,opt)
 
-	// Specifies the number of retries before marking this job failed.
-	// Defaults to 6
+	// backoffLimit specifies the number of retries before marking this job failed.
+	// Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified.
+	// When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
 	// +optional
-	backoffLimit?: null | int32 @go(BackoffLimit,*int32) @protobuf(7,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	backoffLimit?: int32 @go(BackoffLimit,*int32) @protobuf(7,varint,opt)
 
-	// Specifies the limit for the number of retries within an
+	// backoffLimitPerIndex specifies the limit for the number of retries within an
 	// index before marking this index as failed. When enabled the number of
 	// failures per index is kept in the pod's
 	// batch.kubernetes.io/job-index-failure-count annotation. It can only
 	// be set when Job's completionMode=Indexed, and the Pod's restart
 	// policy is Never. The field is immutable.
 	// +optional
-	backoffLimitPerIndex?: null | int32 @go(BackoffLimitPerIndex,*int32) @protobuf(12,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	backoffLimitPerIndex?: int32 @go(BackoffLimitPerIndex,*int32) @protobuf(12,varint,opt)
 
-	// Specifies the maximal number of failed indexes before marking the Job as
+	// maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as
 	// failed, when backoffLimitPerIndex is set. Once the number of failed
 	// indexes exceeds this number the entire Job is marked as Failed and its
 	// execution is terminated. When left as null the job continues execution of
@@ -365,13 +413,16 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// It can be null or up to completions. It is required and must be
 	// less than or equal to 10^4 when is completions greater than 10^5.
 	// +optional
-	maxFailedIndexes?: null | int32 @go(MaxFailedIndexes,*int32) @protobuf(13,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	// +k8s:beta(since: "1.38")=+k8s:dependentRequired("backoffLimitPerIndex")
+	maxFailedIndexes?: int32 @go(MaxFailedIndexes,*int32) @protobuf(13,varint,opt)
 
-	// A label query over pods that should match the pod count.
+	// selector is a label query over pods that should match the pod count.
 	// Normally, the system sets this field for you.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
 	// +optional
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
+	selector?: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
 
 	// manualSelector controls generation of pod labels and pod selectors.
 	// Leave `manualSelector` unset unless you are certain what you are doing.
@@ -384,11 +435,12 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// API.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/#specifying-your-own-pod-selector
 	// +optional
-	manualSelector?: null | bool @go(ManualSelector,*bool) @protobuf(5,varint,opt)
+	manualSelector?: bool @go(ManualSelector,*bool) @protobuf(5,varint,opt)
 
-	// Describes the pod that will be created when executing a job.
+	// template describes the pod that will be created when executing a job.
 	// The only allowed template.spec.restartPolicy values are "Never" or "OnFailure".
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+	// +required
 	template: corev1.#PodTemplateSpec @go(Template) @protobuf(6,bytes,opt)
 
 	// ttlSecondsAfterFinished limits the lifetime of a Job that has finished
@@ -399,7 +451,9 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// the Job won't be automatically deleted. If this field is set to zero,
 	// the Job becomes eligible to be deleted immediately after it finishes.
 	// +optional
-	ttlSecondsAfterFinished?: null | int32 @go(TTLSecondsAfterFinished,*int32) @protobuf(8,varint,opt)
+	// +k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=0
+	ttlSecondsAfterFinished?: int32 @go(TTLSecondsAfterFinished,*int32) @protobuf(8,varint,opt)
 
 	// completionMode specifies how Pod completions are tracked. It can be
 	// `NonIndexed` (default) or `Indexed`.
@@ -424,7 +478,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// is possible during upgrades due to version skew, the controller
 	// skips updates for the Job.
 	// +optional
-	completionMode?: null | #CompletionMode @go(CompletionMode,*CompletionMode) @protobuf(9,bytes,opt,casttype=CompletionMode)
+	completionMode?: #CompletionMode @go(CompletionMode,*CompletionMode) @protobuf(9,bytes,opt,casttype=CompletionMode)
 
 	// suspend specifies whether the Job controller should create Pods or not. If
 	// a Job is created with suspend set to true, no Pods are created by the Job
@@ -435,7 +489,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// resetting the ActiveDeadlineSeconds timer too. Defaults to false.
 	//
 	// +optional
-	suspend?: null | bool @go(Suspend,*bool) @protobuf(10,varint,opt)
+	suspend?: bool @go(Suspend,*bool) @protobuf(10,varint,opt)
 
 	// podReplacementPolicy specifies when to create replacement Pods.
 	// Possible values are:
@@ -446,12 +500,10 @@ _#labelPrefix: "batch.kubernetes.io/"
 	//
 	// When using podFailurePolicy, Failed is the the only allowed value.
 	// TerminatingOrFailed and Failed are allowed values when podFailurePolicy is not in use.
-	// This is an beta field. To use this, enable the JobPodReplacementPolicy feature toggle.
-	// This is on by default.
 	// +optional
-	podReplacementPolicy?: null | #PodReplacementPolicy @go(PodReplacementPolicy,*PodReplacementPolicy) @protobuf(14,bytes,opt,casttype=podReplacementPolicy)
+	podReplacementPolicy?: #PodReplacementPolicy @go(PodReplacementPolicy,*PodReplacementPolicy) @protobuf(14,bytes,opt,casttype=podReplacementPolicy)
 
-	// ManagedBy field indicates the controller that manages a Job. The k8s Job
+	// managedBy field indicates the controller that manages a Job. The k8s Job
 	// controller reconciles jobs which don't have this field at all or the field
 	// value is the reserved string `kubernetes.io/job-controller`, but skips
 	// reconciling Jobs with a custom value for this field.
@@ -460,15 +512,88 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// by RFC 1123. All characters trailing the first "/" must be valid HTTP Path
 	// characters as defined by RFC 3986. The value cannot exceed 63 characters.
 	// This field is immutable.
-	//
-	// This field is beta-level. The job controller accepts setting the field
-	// when the feature gate JobManagedBy is enabled (enabled by default).
 	// +optional
-	managedBy?: null | string @go(ManagedBy,*string) @protobuf(15,bytes,opt)
+	managedBy?: string @go(ManagedBy,*string) @protobuf(15,bytes,opt)
+
+	// scheduling defines the Workload-aware Scheduling configuration for this Job.
+	// When set, it specifies the scheduling policy (basic or gang), topology
+	// constraints, disruption mode, and shared resource claims.
+	// When omitted, the Job defaults to the basic scheduling policy, which behaves
+	// as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob
+	// feature gate.
+	//
+	// This field is immutable, including whether it is set at all, only
+	// policy.gang.minCount may be changed after creation.
+	//
+	// +featureGate=WorkloadWithJob
+	// +optional
+	// +k8s:ifDisabled(WorkloadWithJob)=+k8s:forbidden
+	// +k8s:optional
+	// +k8s:update=NoSet
+	// +k8s:update=NoUnset
+	scheduling?: #JobSchedulingConfiguration @go(Scheduling,*JobSchedulingConfiguration) @protobuf(17,bytes,opt)
+}
+
+// JobSchedulingConfiguration composes the reusable workload-aware
+// scheduling building blocks.
+#JobSchedulingConfiguration: {
+
+	// schedulingPolicy defines the scheduling policy for this Job.
+	// Exactly one of Basic or Gang must be set.
+	// This field is immutable after creation: the policy may not be added or
+	// removed. The policy variant (basic/gang) is frozen by hand-written
+	// validation; only schedulingPolicy.gang.minCount may be changed.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:update=NoSet
+	// +k8s:update=NoUnset
+	schedulingPolicy?: schedulingv1.#WorkloadPodGroupSchedulingPolicy @go(SchedulingPolicy,*schedulingv1.WorkloadPodGroupSchedulingPolicy) @protobuf(1,bytes,opt)
+
+	// schedulingConstraints defines scheduling constraints (e.g. topology)
+	// for the Job's pods.
+	// This field is immutable after creation.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:immutable
+	schedulingConstraints?: schedulingv1.#WorkloadPodGroupSchedulingConstraints @go(SchedulingConstraints,*schedulingv1.WorkloadPodGroupSchedulingConstraints) @protobuf(2,bytes,opt)
+
+	// disruptionMode defines the mode in which the Job's pods can be disrupted.
+	// One of Single, All.
+	// This field is immutable after creation: it may not be added or removed,
+	// and the selected mode may not be changed.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:immutable
+	disruptionMode?: schedulingv1.#WorkloadPodGroupDisruptionMode @go(DisruptionMode,*schedulingv1.WorkloadPodGroupDisruptionMode) @protobuf(3,bytes,opt)
+
+	// resourceClaims defines which ResourceClaims may be shared among Pods in
+	// the Job. Pods consume the devices allocated to a PodGroup's claim by
+	// defining a claim in its own Spec.ResourceClaims that matches the
+	// PodGroup's claim exactly. The claim must have the same name and refer to
+	// the same ResourceClaim or ResourceClaimTemplate.
+	// At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	// This list is immutable after creation: entries may neither be added,
+	// removed, nor modified.
+	//
+	// +optional
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +listType=map
+	// +listMapKey=name
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=name
+	// +k8s:maxItems=4
+	// +k8s:immutable
+	resourceClaims?: [...schedulingv1.#WorkloadPodGroupResourceClaim] @go(ResourceClaims,[]schedulingv1.WorkloadPodGroupResourceClaim) @protobuf(4,bytes,rep)
 }
 
 // JobStatus represents the current state of a Job.
 #JobStatus: {
+
 	// The latest available observations of an object's current state. When a Job
 	// fails, one of the conditions will have type "Failed" and status true. When
 	// a Job is suspended, one of the conditions will have type "Suspended" and
@@ -497,7 +622,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// The field cannot be modified while the job is unsuspended or finished.
 	//
 	// +optional
-	startTime?: null | metav1.#Time @go(StartTime,*metav1.Time) @protobuf(2,bytes,opt)
+	startTime?: metav1.#Time @go(StartTime,*metav1.Time) @protobuf(2,bytes,opt)
 
 	// Represents time when the job was completed. It is not guaranteed to
 	// be set in happens-before order across separate operations.
@@ -506,7 +631,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// The value cannot be updated or removed. The value indicates the same or
 	// later point in time as the startTime field.
 	// +optional
-	completionTime?: null | metav1.#Time @go(CompletionTime,*metav1.Time) @protobuf(3,bytes,opt)
+	completionTime?: metav1.#Time @go(CompletionTime,*metav1.Time) @protobuf(3,bytes,opt)
 
 	// The number of pending and running pods which are not terminating (without
 	// a deletionTimestamp).
@@ -527,11 +652,8 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 	// The number of pods which are terminating (in phase Pending or Running
 	// and have a deletionTimestamp).
-	//
-	// This field is beta-level. The job controller populates the field when
-	// the feature gate JobPodReplacementPolicy is enabled (enabled by default).
 	// +optional
-	terminating?: null | int32 @go(Terminating,*int32) @protobuf(11,varint,opt)
+	terminating?: int32 @go(Terminating,*int32) @protobuf(11,varint,opt)
 
 	// completedIndexes holds the completed indexes when .spec.completionMode =
 	// "Indexed" in a text format. The indexes are represented as decimal integers
@@ -554,7 +676,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// The set of failed indexes cannot overlap with the set of completed indexes.
 	//
 	// +optional
-	failedIndexes?: null | string @go(FailedIndexes,*string) @protobuf(10,bytes,opt)
+	failedIndexes?: string @go(FailedIndexes,*string) @protobuf(10,bytes,opt)
 
 	// uncountedTerminatedPods holds the UIDs of Pods that have terminated but
 	// the job controller hasn't yet accounted for in the status counters.
@@ -572,16 +694,17 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// remains null.
 	// The structure is empty for finished jobs.
 	// +optional
-	uncountedTerminatedPods?: null | #UncountedTerminatedPods @go(UncountedTerminatedPods,*UncountedTerminatedPods) @protobuf(8,bytes,opt)
+	uncountedTerminatedPods?: #UncountedTerminatedPods @go(UncountedTerminatedPods,*UncountedTerminatedPods) @protobuf(8,bytes,opt)
 
 	// The number of active pods which have a Ready condition and are not
 	// terminating (without a deletionTimestamp).
-	ready?: null | int32 @go(Ready,*int32) @protobuf(9,varint,opt)
+	ready?: int32 @go(Ready,*int32) @protobuf(9,varint,opt)
 }
 
 // UncountedTerminatedPods holds UIDs of Pods that have terminated but haven't
 // been accounted in Job status counters.
 #UncountedTerminatedPods: {
+
 	// succeeded holds UIDs of succeeded Pods.
 	// +listType=set
 	// +optional
@@ -597,10 +720,11 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 #enumJobConditionType:
 	#JobSuspended |
-	#JobComplete |
-	#JobFailed |
-	#JobFailureTarget |
-	#JobSuccessCriteriaMet
+		#JobComplete |
+		#JobFailed |
+		#JobFailureTarget |
+		#JobSuccessCriteriaMet |
+		#JobSchedulingBlocked
 
 // JobSuspended means the job has been suspended.
 #JobSuspended: #JobConditionType & "Suspended"
@@ -617,6 +741,11 @@ _#labelPrefix: "batch.kubernetes.io/"
 // JobSuccessCriteriaMet means the Job has been succeeded.
 #JobSuccessCriteriaMet: #JobConditionType & "SuccessCriteriaMet"
 
+// JobSchedulingBlocked means the controller cannot safely create pods because
+// the scheduling objects for the Job are missing or have an unsupported
+// structure.
+#JobSchedulingBlocked: #JobConditionType & "SchedulingBlocked"
+
 // JobReasonPodFailurePolicy reason indicates a job failure condition is added due to
 // a failed pod matching a pod failure policy rule
 // https://kep.k8s.io/3329
@@ -630,11 +759,9 @@ _#labelPrefix: "batch.kubernetes.io/"
 #JobReasonDeadlineExceeded: "DeadlineExceeded"
 
 // JobReasonMaxFailedIndexesExceeded indicates that an indexed of a job failed
-// This const is used in beta-level feature: https://kep.k8s.io/3850.
 #JobReasonMaxFailedIndexesExceeded: "MaxFailedIndexesExceeded"
 
 // JobReasonFailedIndexes means Job has failed indexes.
-// This const is used in beta-level feature: https://kep.k8s.io/3850.
 #JobReasonFailedIndexes: "FailedIndexes"
 
 // JobReasonSuccessPolicy reason indicates a SuccessCriteriaMet condition is added due to
@@ -647,57 +774,63 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 // JobCondition describes current state of a job.
 #JobCondition: {
-	// Type of job condition, Complete or Failed.
-	type: #JobConditionType @go(Type) @protobuf(1,bytes,opt,casttype=JobConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
-	status: corev1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+	// type is the type of job condition, Complete or Failed.
+	// +optional
+	type?: #JobConditionType @go(Type) @protobuf(1,bytes,opt,casttype=JobConditionType)
 
-	// Last time the condition was checked.
+	// status is the status of the condition, one of True, False, Unknown.
+	// +optional
+	status?: corev1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+
+	// lastProbeTime is the last time the condition was checked.
 	// +optional
 	lastProbeTime?: metav1.#Time @go(LastProbeTime) @protobuf(3,bytes,opt)
 
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(4,bytes,opt)
 
-	// (brief) reason for the condition's last transition.
+	// reason is the brief reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(5,bytes,opt)
 
-	// Human readable message indicating details about last transition.
+	// message is human readable message indicating details about last transition.
 	// +optional
 	message?: string @go(Message) @protobuf(6,bytes,opt)
 }
 
 // JobTemplateSpec describes the data a Job should have when created from a template
 #JobTemplateSpec: {
-	// Standard object's metadata of the jobs created from this template.
+
+	// metadata is the standard object's metadata of the jobs created from this template.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of the job.
+	// spec is the specification of the desired behavior of the job.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #JobSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #JobSpec @go(Spec) @protobuf(2,bytes,opt)
 }
 
 // CronJob represents the configuration of a single cron job.
+// +k8s:supportsSubresource="/status"
 #CronJob: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of a cron job, including the schedule.
+	// spec is the specification of the desired behavior of a cron job, including the schedule.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #CronJobSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #CronJobSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Current status of a cron job.
+	// status is the current status of a cron job.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #CronJobStatus @go(Status) @protobuf(3,bytes,opt)
@@ -718,10 +851,13 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 // CronJobSpec describes how the job execution will look like and when it will actually run.
 #CronJobSpec: {
-	// The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+
+	// schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+	// +required
+	// +k8s:required
 	schedule: string @go(Schedule) @protobuf(1,bytes,opt)
 
-	// The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
+	// timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
 	// If not specified, this will default to the time zone of the kube-controller-manager process.
 	// The set of valid time zone names and the time zone offset is loaded from the system-wide time zone
 	// database by the API server during CronJob validation and the controller manager during execution.
@@ -731,14 +867,14 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// reason UnknownTimeZone.
 	// More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
 	// +optional
-	timeZone?: null | string @go(TimeZone,*string) @protobuf(8,bytes,opt)
+	timeZone?: string @go(TimeZone,*string) @protobuf(8,bytes,opt)
 
-	// Optional deadline in seconds for starting the job if it misses scheduled
+	// startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled
 	// time for any reason.  Missed jobs executions will be counted as failed ones.
 	// +optional
-	startingDeadlineSeconds?: null | int64 @go(StartingDeadlineSeconds,*int64) @protobuf(2,varint,opt)
+	startingDeadlineSeconds?: int64 @go(StartingDeadlineSeconds,*int64) @protobuf(2,varint,opt)
 
-	// Specifies how to treat concurrent executions of a Job.
+	// concurrencyPolicy specifies how to treat concurrent executions of a Job.
 	// Valid values are:
 	//
 	// - "Allow" (default): allows CronJobs to run concurrently;
@@ -747,23 +883,24 @@ _#labelPrefix: "batch.kubernetes.io/"
 	// +optional
 	concurrencyPolicy?: #ConcurrencyPolicy @go(ConcurrencyPolicy) @protobuf(3,bytes,opt,casttype=ConcurrencyPolicy)
 
-	// This flag tells the controller to suspend subsequent executions, it does
+	// suspend is a flag that tells the controller to suspend subsequent executions, it does
 	// not apply to already started executions.  Defaults to false.
 	// +optional
-	suspend?: null | bool @go(Suspend,*bool) @protobuf(4,varint,opt)
+	suspend?: bool @go(Suspend,*bool) @protobuf(4,varint,opt)
 
-	// Specifies the job that will be created when executing a CronJob.
+	// jobTemplate specifies the job that will be created when executing a CronJob.
+	// +required
 	jobTemplate: #JobTemplateSpec @go(JobTemplate) @protobuf(5,bytes,opt)
 
-	// The number of successful finished jobs to retain. Value must be non-negative integer.
+	// successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer.
 	// Defaults to 3.
 	// +optional
-	successfulJobsHistoryLimit?: null | int32 @go(SuccessfulJobsHistoryLimit,*int32) @protobuf(6,varint,opt)
+	successfulJobsHistoryLimit?: int32 @go(SuccessfulJobsHistoryLimit,*int32) @protobuf(6,varint,opt)
 
-	// The number of failed finished jobs to retain. Value must be non-negative integer.
+	// failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer.
 	// Defaults to 1.
 	// +optional
-	failedJobsHistoryLimit?: null | int32 @go(FailedJobsHistoryLimit,*int32) @protobuf(7,varint,opt)
+	failedJobsHistoryLimit?: int32 @go(FailedJobsHistoryLimit,*int32) @protobuf(7,varint,opt)
 }
 
 // ConcurrencyPolicy describes how the job will be handled.
@@ -771,12 +908,13 @@ _#labelPrefix: "batch.kubernetes.io/"
 // If none of the following policies is specified, the default one
 // is AllowConcurrent.
 // +enum
+// +k8s:validation-gen-nolint
 #ConcurrencyPolicy: string // #enumConcurrencyPolicy
 
 #enumConcurrencyPolicy:
 	#AllowConcurrent |
-	#ForbidConcurrent |
-	#ReplaceConcurrent
+		#ForbidConcurrent |
+		#ReplaceConcurrent
 
 // AllowConcurrent allows CronJobs to run concurrently.
 #AllowConcurrent: #ConcurrencyPolicy & "Allow"
@@ -790,6 +928,7 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 // CronJobStatus represents the current state of a cron job.
 #CronJobStatus: {
+
 	// A list of pointers to currently running jobs.
 	// +optional
 	// +listType=atomic
@@ -797,9 +936,9 @@ _#labelPrefix: "batch.kubernetes.io/"
 
 	// Information when was the last time the job was successfully scheduled.
 	// +optional
-	lastScheduleTime?: null | metav1.#Time @go(LastScheduleTime,*metav1.Time) @protobuf(4,bytes,opt)
+	lastScheduleTime?: metav1.#Time @go(LastScheduleTime,*metav1.Time) @protobuf(4,bytes,opt)
 
 	// Information when was the last time the job successfully completed.
 	// +optional
-	lastSuccessfulTime?: null | metav1.#Time @go(LastSuccessfulTime,*metav1.Time) @protobuf(5,bytes,opt)
+	lastSuccessfulTime?: metav1.#Time @go(LastSuccessfulTime,*metav1.Time) @protobuf(5,bytes,opt)
 }

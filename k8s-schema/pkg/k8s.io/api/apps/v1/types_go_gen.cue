@@ -8,6 +8,7 @@ import (
 	metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/apis/meta/v1"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/util/intstr"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/core/v1"
+	schedulingv1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/scheduling/v1"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -25,19 +26,21 @@ import (
 //
 // The StatefulSet guarantees that a given network identity will always
 // map to the same storage identity.
+// +k8s:supportsSubresource="/scale"
+// +k8s:supportsSubresource="/status"
 #StatefulSet: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the desired identities of pods in this set.
-	// +optional
-	spec?: #StatefulSetSpec @go(Spec) @protobuf(2,bytes,opt)
+	// spec defines the desired identities of pods in this set.
+	// +required
+	spec: #StatefulSetSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is the current status of Pods in this StatefulSet. This data
+	// status is the current status of Pods in this StatefulSet. This data
 	// may be out of date by some window of time.
 	// +optional
 	status?: #StatefulSetStatus @go(Status) @protobuf(3,bytes,opt)
@@ -45,11 +48,12 @@ import (
 
 // PodManagementPolicyType defines the policy for creating pods under a stateful set.
 // +enum
+// +k8s:validation-gen-nolint
 #PodManagementPolicyType: string // #enumPodManagementPolicyType
 
 #enumPodManagementPolicyType:
 	#OrderedReadyPodManagement |
-	#ParallelPodManagement
+		#ParallelPodManagement
 
 // OrderedReadyPodManagement will create pods in strictly increasing order on
 // scale up and strictly decreasing order on scale down, progressing only when
@@ -66,24 +70,27 @@ import (
 // controller will use to perform updates. It includes any additional parameters
 // necessary to perform the update for the indicated strategy.
 #StatefulSetUpdateStrategy: {
-	// Type indicates the type of the StatefulSetUpdateStrategy.
+
+	// type indicates the type of the StatefulSetUpdateStrategy.
 	// Default is RollingUpdate.
 	// +optional
 	type?: #StatefulSetUpdateStrategyType @go(Type) @protobuf(1,bytes,opt,casttype=StatefulSetStrategyType)
 
-	// RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+	// rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
 	// +optional
-	rollingUpdate?: null | #RollingUpdateStatefulSetStrategy @go(RollingUpdate,*RollingUpdateStatefulSetStrategy) @protobuf(2,bytes,opt)
+	rollingUpdate?: #RollingUpdateStatefulSetStrategy @go(RollingUpdate,*RollingUpdateStatefulSetStrategy) @protobuf(2,bytes,opt)
 }
 
 // StatefulSetUpdateStrategyType is a string enumeration type that enumerates
 // all possible update strategies for the StatefulSet controller.
 // +enum
+// +k8s:validation-gen-nolint
 #StatefulSetUpdateStrategyType: string // #enumStatefulSetUpdateStrategyType
 
 #enumStatefulSetUpdateStrategyType:
 	#RollingUpdateStatefulSetStrategyType |
-	#OnDeleteStatefulSetStrategyType
+		#OnDeleteStatefulSetStrategyType |
+		#RecreateStatefulSetStrategyType
 
 // RollingUpdateStatefulSetStrategyType indicates that update will be
 // applied to all Pods in the StatefulSet with respect to the StatefulSet
@@ -92,31 +99,47 @@ import (
 // by the StatefulSet's updateRevision.
 #RollingUpdateStatefulSetStrategyType: #StatefulSetUpdateStrategyType & "RollingUpdate"
 
-// OnDeleteStatefulSetStrategyType triggers the legacy behavior. Version
-// tracking and ordered rolling restarts are disabled. Pods are recreated
-// from the StatefulSetSpec when they are manually deleted. When a scale
-// operation is performed with this strategy,specification version indicated
-// by the StatefulSet's currentRevision.
+// OnDeleteStatefulSetStrategyType disables ordered rolling restarts. Version
+// tracking is done on a best-effort basis - the controller will try to
+// eventually converge StatefulSet's currentRevision with updateRevision.
+// Pods are recreated from the StatefulSetSpec when they are manually deleted.
+// When a scale operation is performed with this strategy, new Pods will be
+// created from the specification version indicated by the StatefulSet's updateRevision.
 #OnDeleteStatefulSetStrategyType: #StatefulSetUpdateStrategyType & "OnDelete"
+
+// RecreateStatefulSetStrategyType indicates that all existing pods will be
+// deleted and fully terminated before any new-revision pods are created.
+// This ensures that old and new revision Pods never run at the same time.
+// This is a beta type and requires enabling StatefulSetRecreateStrategy feature gate.
+// Switching to the Recreate strategy is allowed when the feature gate is enabled,
+// and switching away from it to a different update strategy is also allowed.
+//
+// +featureGate=StatefulSetRecreateStrategy
+#RecreateStatefulSetStrategyType: #StatefulSetUpdateStrategyType & "Recreate"
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 #RollingUpdateStatefulSetStrategy: {
-	// Partition indicates the ordinal at which the StatefulSet should be partitioned
+
+	// partition indicates the ordinal at which the StatefulSet should be partitioned
 	// for updates. During a rolling update, all pods from ordinal Replicas-1 to
 	// Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched.
 	// This is helpful in being able to do a canary based deployment. The default value is 0.
 	// +optional
-	partition?: null | int32 @go(Partition,*int32) @protobuf(1,varint,opt)
+	partition?: int32 @go(Partition,*int32) @protobuf(1,varint,opt)
 
-	// The maximum number of pods that can be unavailable during the update.
-	// Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
-	// Absolute number is calculated from percentage by rounding up. This can not be 0.
-	// Defaults to 1. This field is alpha-level and is only honored by servers that enable the
-	// MaxUnavailableStatefulSet feature. The field applies to all pods in the range 0 to
-	// Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it
-	// will be counted towards MaxUnavailable.
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update.
+	// Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%).
+	// Absolute number is calculated from percentage by rounding down. This can not be 0.
+	// Defaults to 1. This field is beta-level and is enabled by default.
+	// The field applies only to pods in the update range (ordinals greater than or equal to
+	// Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards
+	// MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of
+	// pods in that update range (Replicas - Partition), not from all replicas.
+	// This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+	//
+	// +featureGate=MaxUnavailableStatefulSet
 	// +optional
-	maxUnavailable?: null | intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(2,varint,opt)
+	maxUnavailable?: intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(2,varint,opt)
 }
 
 // PersistentVolumeClaimRetentionPolicyType is a string enumeration of the policies that will determine
@@ -126,7 +149,7 @@ import (
 
 #enumPersistentVolumeClaimRetentionPolicyType:
 	#RetainPersistentVolumeClaimRetentionPolicyType |
-	#DeletePersistentVolumeClaimRetentionPolicyType
+		#DeletePersistentVolumeClaimRetentionPolicyType
 
 // RetainPersistentVolumeClaimRetentionPolicyType is the default
 // PersistentVolumeClaimRetentionPolicy and specifies that
@@ -143,23 +166,27 @@ import (
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs
 // created from the StatefulSet VolumeClaimTemplates.
 #StatefulSetPersistentVolumeClaimRetentionPolicy: {
-	// WhenDeleted specifies what happens to PVCs created from StatefulSet
+
+	// whenDeleted specifies what happens to PVCs created from StatefulSet
 	// VolumeClaimTemplates when the StatefulSet is deleted. The default policy
 	// of `Retain` causes PVCs to not be affected by StatefulSet deletion. The
 	// `Delete` policy causes those PVCs to be deleted.
+	// +optional
 	whenDeleted?: #PersistentVolumeClaimRetentionPolicyType @go(WhenDeleted) @protobuf(1,bytes,opt,casttype=PersistentVolumeClaimRetentionPolicyType)
 
-	// WhenScaled specifies what happens to PVCs created from StatefulSet
+	// whenScaled specifies what happens to PVCs created from StatefulSet
 	// VolumeClaimTemplates when the StatefulSet is scaled down. The default
 	// policy of `Retain` causes PVCs to not be affected by a scaledown. The
 	// `Delete` policy causes the associated PVCs for any excess pods above
 	// the replica count to be deleted.
+	// +optional
 	whenScaled?: #PersistentVolumeClaimRetentionPolicyType @go(WhenScaled) @protobuf(2,bytes,opt,casttype=PersistentVolumeClaimRetentionPolicyType)
 }
 
 // StatefulSetOrdinals describes the policy used for replica ordinal assignment
 // in this StatefulSet.
 #StatefulSetOrdinals: {
+
 	// start is the number representing the first replica's index. It may be used
 	// to number replicas from an alternate index (eg: 1-indexed) over the default
 	// 0-indexed names, or to orchestrate progressive movement of replicas from
@@ -174,18 +201,22 @@ import (
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 #StatefulSetSpec: {
+
 	// replicas is the desired number of replicas of the given Template.
 	// These are replicas in the sense that they are instantiations of the
 	// same Template, but individual replicas also have a consistent identity.
 	// If unspecified, defaults to 1.
 	// TODO: Consider a rename of this field.
 	// +optional
-	replicas?: null | int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
+	replicas?: int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
 
 	// selector is a label query over pods that should match the replica count.
 	// It must match the pod template's labels.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	// +required
+	// +k8s:beta(since: "1.38")=+k8s:required
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	selector: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
 	// template is the object that describes the pod that will be created if
 	// insufficient replicas are detected. Each pod stamped out by the StatefulSet
@@ -194,6 +225,8 @@ import (
 	// <statefulsetname>-<podindex>. For example, a pod in a StatefulSet named
 	// "web" with index number "3" would be named "web-3".
 	// The only allowed template.spec.restartPolicy value is "Always".
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:subfield(spec)=+k8s:subfield(restartPolicy)=+k8s:eq="Always"
 	template: v1.#PodTemplateSpec @go(Template) @protobuf(3,bytes,opt)
 
 	// volumeClaimTemplates is a list of claims that pods are allowed to reference.
@@ -204,6 +237,9 @@ import (
 	// any volumes in the template, with the same name.
 	// TODO: Define the behavior if a claim already exists with the same name.
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:eachVal=+k8s:opaqueType
 	// +listType=atomic
 	volumeClaimTemplates?: [...v1.#PersistentVolumeClaim] @go(VolumeClaimTemplates,[]v1.PersistentVolumeClaim) @protobuf(4,bytes,rep)
 
@@ -213,6 +249,8 @@ import (
 	// pattern: pod-specific-string.serviceName.default.svc.cluster.local
 	// where "pod-specific-string" is managed by the StatefulSet controller.
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	// +k8s:beta(since: "1.38")=+k8s:optional
 	serviceName?: string @go(ServiceName) @protobuf(5,bytes,opt)
 
 	// podManagementPolicy controls how pods are created during initial scale up,
@@ -224,21 +262,25 @@ import (
 	// to match the desired scale without waiting, and on scale down will delete
 	// all pods at once.
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
+	// +k8s:beta(since: "1.38")=+k8s:optional
 	podManagementPolicy?: #PodManagementPolicyType @go(PodManagementPolicy) @protobuf(6,bytes,opt,casttype=PodManagementPolicyType)
 
 	// updateStrategy indicates the StatefulSetUpdateStrategy that will be
 	// employed to update Pods in the StatefulSet when a revision is made to
 	// Template.
+	// +optional
 	updateStrategy?: #StatefulSetUpdateStrategy @go(UpdateStrategy) @protobuf(7,bytes,opt)
 
 	// revisionHistoryLimit is the maximum number of revisions that will
 	// be maintained in the StatefulSet's revision history. The revision history
 	// consists of all revisions not represented by a currently applied
 	// StatefulSetSpec version. The default value is 10.
-	revisionHistoryLimit?: null | int32 @go(RevisionHistoryLimit,*int32) @protobuf(8,varint,opt)
+	// +optional
+	revisionHistoryLimit?: int32 @go(RevisionHistoryLimit,*int32) @protobuf(8,varint,opt)
 
-	// Minimum number of seconds for which a newly created pod should be ready
-	// without any of its container crashing for it to be considered available.
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should
+	// be ready without any of its container crashing for it to be considered available.
 	// Defaults to 0 (pod will be considered available as soon as it is ready)
 	// +optional
 	minReadySeconds?: int32 @go(MinReadySeconds) @protobuf(9,varint,opt)
@@ -250,17 +292,18 @@ import (
 	// volume claims when their stateful set is deleted, or when their pod is scaled
 	// down.
 	// +optional
-	persistentVolumeClaimRetentionPolicy?: null | #StatefulSetPersistentVolumeClaimRetentionPolicy @go(PersistentVolumeClaimRetentionPolicy,*StatefulSetPersistentVolumeClaimRetentionPolicy) @protobuf(10,bytes,opt)
+	persistentVolumeClaimRetentionPolicy?: #StatefulSetPersistentVolumeClaimRetentionPolicy @go(PersistentVolumeClaimRetentionPolicy,*StatefulSetPersistentVolumeClaimRetentionPolicy) @protobuf(10,bytes,opt)
 
 	// ordinals controls the numbering of replica indices in a StatefulSet. The
 	// default ordinals behavior assigns a "0" index to the first replica and
 	// increments the index by one for each additional replica requested.
 	// +optional
-	ordinals?: null | #StatefulSetOrdinals @go(Ordinals,*StatefulSetOrdinals) @protobuf(11,bytes,opt)
+	ordinals?: #StatefulSetOrdinals @go(Ordinals,*StatefulSetOrdinals) @protobuf(11,bytes,opt)
 }
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 #StatefulSetStatus: {
+
 	// observedGeneration is the most recent generation observed for this StatefulSet. It corresponds to the
 	// StatefulSet's generation, which is updated on mutation by the API Server.
 	// +optional
@@ -284,7 +327,7 @@ import (
 	// sequence [0,currentReplicas).
 	currentRevision?: string @go(CurrentRevision) @protobuf(6,bytes,opt)
 
-	// updateRevision, if not empty, indicates the version of the StatefulSet used to generate Pods in the sequence
+	// updateRevision indicates the version of the StatefulSet used to generate Pods in the sequence
 	// [replicas-updatedReplicas,replicas)
 	updateRevision?: string @go(UpdateRevision) @protobuf(7,bytes,opt)
 
@@ -292,9 +335,9 @@ import (
 	// uses this field as a collision avoidance mechanism when it needs to create the name for the
 	// newest ControllerRevision.
 	// +optional
-	collisionCount?: null | int32 @go(CollisionCount,*int32) @protobuf(9,varint,opt)
+	collisionCount?: int32 @go(CollisionCount,*int32) @protobuf(9,varint,opt)
 
-	// Represents the latest available observations of a statefulset's current state.
+	// conditions lists the latest available observations of a StatefulSet's current state.
 	// +optional
 	// +patchMergeKey=type
 	// +patchStrategy=merge
@@ -302,30 +345,41 @@ import (
 	// +listMapKey=type
 	conditions?: [...#StatefulSetCondition] @go(Conditions,[]StatefulSetCondition) @protobuf(10,bytes,rep)
 
-	// Total number of available pods (ready for at least minReadySeconds) targeted by this statefulset.
+	// availableReplicas is the number of available non-terminating pods (ready for at
+	// least minReadySeconds) targeted by this StatefulSet.
 	// +optional
 	availableReplicas?: int32 @go(AvailableReplicas) @protobuf(11,varint,opt)
 }
 
-#StatefulSetConditionType: string
+#StatefulSetConditionType: string // #enumStatefulSetConditionType
+
+#enumStatefulSetConditionType:
+	#StatefulSetProgressing
+
+// StatefulSetProgressing means the StatefulSet is progressing through an update.
+// This condition is a beta type and requires enabling StatefulSetRecreateStrategy feature gate.
+#StatefulSetProgressing: #StatefulSetConditionType & "Progressing"
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 #StatefulSetCondition: {
-	// Type of statefulset condition.
-	type: #StatefulSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=StatefulSetConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
-	status: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+	// type of statefulset condition.
+	// +optional
+	type?: #StatefulSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=StatefulSetConditionType)
 
-	// Last time the condition transitioned from one status to another.
+	// status of the condition, one of True, False, Unknown.
+	// +optional
+	status?: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
@@ -344,66 +398,94 @@ import (
 }
 
 // Deployment enables declarative updates for Pods and ReplicaSets.
+// +k8s:supportsSubresource="/scale"
+// +k8s:supportsSubresource="/status"
 #Deployment: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of the Deployment.
-	// +optional
-	spec?: #DeploymentSpec @go(Spec) @protobuf(2,bytes,opt)
+	// spec defines the desired behavior of the Deployment.
+	// +required
+	spec: #DeploymentSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Most recently observed status of the Deployment.
+	// status is the most recently observed status of the Deployment.
 	// +optional
 	status?: #DeploymentStatus @go(Status) @protobuf(3,bytes,opt)
 }
 
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 #DeploymentSpec: {
-	// Number of desired pods. This is a pointer to distinguish between explicit
-	// zero and not specified. Defaults to 1.
-	// +optional
-	replicas?: null | int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
 
-	// Label selector for pods. Existing ReplicaSets whose pods are
+	// replicas is the desired number of pods. This is a pointer to distinguish
+	// between explicit zero and not specified. Defaults to 1.
+	// +optional
+	replicas?: int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
+
+	// selector is a label selector for pods. Existing ReplicaSets whose pods are
 	// selected by this will be the ones affected by this deployment.
 	// It must match the pod template's labels.
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	// +required
+	selector: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
-	// Template describes the pods that will be created.
+	// template describes the pods that will be created.
 	// The only allowed template.spec.restartPolicy value is "Always".
+	// +required
 	template: v1.#PodTemplateSpec @go(Template) @protobuf(3,bytes,opt)
 
-	// The deployment strategy to use to replace existing pods with new ones.
+	// strategy to use to replace existing Deployment pods with new ones.
 	// +optional
 	// +patchStrategy=retainKeys
 	strategy?: #DeploymentStrategy @go(Strategy) @protobuf(4,bytes,opt)
 
-	// Minimum number of seconds for which a newly created pod should be ready
-	// without any of its container crashing, for it to be considered available.
-	// Defaults to 0 (pod will be considered available as soon as it is ready)
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should
+	// be ready without any of its container crashing, for it to be considered available.
+	// Defaults to 0 (pod will be considered available as soon as it is ready).
 	// +optional
 	minReadySeconds?: int32 @go(MinReadySeconds) @protobuf(5,varint,opt)
 
-	// The number of old ReplicaSets to retain to allow rollback.
+	// revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback.
 	// This is a pointer to distinguish between explicit zero and not specified.
 	// Defaults to 10.
 	// +optional
-	revisionHistoryLimit?: null | int32 @go(RevisionHistoryLimit,*int32) @protobuf(6,varint,opt)
+	revisionHistoryLimit?: int32 @go(RevisionHistoryLimit,*int32) @protobuf(6,varint,opt)
 
-	// Indicates that the deployment is paused.
+	// paused indicates that the deployment is paused.
 	// +optional
 	paused?: bool @go(Paused) @protobuf(7,varint,opt)
 
-	// The maximum time in seconds for a deployment to make progress before it
-	// is considered to be failed. The deployment controller will continue to
-	// process failed deployments and a condition with a ProgressDeadlineExceeded
-	// reason will be surfaced in the deployment status. Note that progress will
-	// not be estimated during the time a deployment is paused. Defaults to 600s.
-	progressDeadlineSeconds?: null | int32 @go(ProgressDeadlineSeconds,*int32) @protobuf(9,varint,opt)
+	// progressDeadlineSeconds is the maximum time in seconds for a deployment to
+	// make progress before it is considered to be failed. The deployment controller
+	// will continue to process failed deployments and a condition with a
+	// ProgressDeadlineExceeded reason will be surfaced in the deployment status.
+	// Note that progress will not be estimated during the time a deployment is paused.
+	// Defaults to 600s.
+	// +optional
+	progressDeadlineSeconds?: int32 @go(ProgressDeadlineSeconds,*int32) @protobuf(9,varint,opt)
+
+	// scheduling defines the Workload-aware Scheduling configuration for this Deployment.
+	// When set, it specifies the scheduling policy (basic or gang), topology
+	// constraints, disruption mode, and shared resource claims.
+	// When spec.scheduling is omitted, no Workload or PodGroup is created and the
+	// Deployment uses standard pod-by-pod scheduling.
+	// This field is gated by the WorkloadWithDeployment feature gate.
+	// Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+	//
+	// - The scheduling field can only be set when the Deployment is created.
+	// - A gang schedulingPolicy requires strategy.type Recreate.
+	// - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount.
+	// - template.spec.schedulingGroup must be unset.
+	//
+	// +featureGate=WorkloadWithDeployment
+	// +optional
+	// +k8s:ifDisabled(WorkloadWithDeployment)=+k8s:forbidden
+	// +k8s:optional
+	// +k8s:update=NoSet
+	// +k8s:update=NoUnset
+	scheduling?: #DeploymentSchedulingConfiguration @go(Scheduling,*DeploymentSchedulingConfiguration) @protobuf(10,bytes,opt)
 }
 
 // DefaultDeploymentUniqueLabelKey is the default key of the selector that is added
@@ -413,25 +495,25 @@ import (
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 #DeploymentStrategy: {
-	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+
+	// type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	// +optional
 	type?: #DeploymentStrategyType @go(Type) @protobuf(1,bytes,opt,casttype=DeploymentStrategyType)
 
-	// Rolling update config params. Present only if DeploymentStrategyType =
-	// RollingUpdate.
+	// rollingUpdate config params. Present only if type = RollingUpdate.
 	//---
-	// TODO: Update this to follow our convention for oneOf, whatever we decide it
-	// to be.
+	// TODO: Update this to follow our convention for oneOf, whatever we decide it to be.
 	// +optional
-	rollingUpdate?: null | #RollingUpdateDeployment @go(RollingUpdate,*RollingUpdateDeployment) @protobuf(2,bytes,opt)
+	rollingUpdate?: #RollingUpdateDeployment @go(RollingUpdate,*RollingUpdateDeployment) @protobuf(2,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #DeploymentStrategyType: string // #enumDeploymentStrategyType
 
 #enumDeploymentStrategyType:
 	#RecreateDeploymentStrategyType |
-	#RollingUpdateDeploymentStrategyType
+		#RollingUpdateDeploymentStrategyType
 
 // Kill all existing pods before creating new ones.
 #RecreateDeploymentStrategyType: #DeploymentStrategyType & "Recreate"
@@ -441,7 +523,8 @@ import (
 
 // Spec to control the desired behavior of rolling update.
 #RollingUpdateDeployment: {
-	// The maximum number of pods that can be unavailable during the update.
+
+	// maxUnavailable is the maximum number of pods that can be unavailable during the update.
 	// Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
 	// Absolute number is calculated from percentage by rounding down.
 	// This can not be 0 if MaxSurge is 0.
@@ -452,10 +535,9 @@ import (
 	// that the total number of pods available at all times during the update is at
 	// least 70% of desired pods.
 	// +optional
-	maxUnavailable?: null | intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
+	maxUnavailable?: intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
 
-	// The maximum number of pods that can be scheduled above the desired number of
-	// pods.
+	// maxSurge is the maximum number of pods that can be scheduled above the desired number of pods.
 	// Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
 	// This can not be 0 if MaxUnavailable is 0.
 	// Absolute number is calculated from percentage by rounding up.
@@ -466,64 +548,123 @@ import (
 	// new ReplicaSet can be scaled up further, ensuring that total number of pods running
 	// at any time during the update is at most 130% of desired pods.
 	// +optional
-	maxSurge?: null | intstr.#IntOrString @go(MaxSurge,*intstr.IntOrString) @protobuf(2,bytes,opt)
+	maxSurge?: intstr.#IntOrString @go(MaxSurge,*intstr.IntOrString) @protobuf(2,bytes,opt)
+}
+
+// DeploymentSchedulingConfiguration composes the reusable scheduling building blocks
+// from scheduling.k8s.io for use on a Deployment.
+#DeploymentSchedulingConfiguration: {
+
+	// schedulingPolicy defines the scheduling policy for this Deployment. If
+	// spec.scheduling.schedulingPolicy is omitted, the Basic policy is used.
+	// Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may
+	// be omitted to derive it from replicas.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:update=NoSet
+	// +k8s:update=NoUnset
+	schedulingPolicy?: schedulingv1.#WorkloadPodGroupSchedulingPolicy @go(SchedulingPolicy,*schedulingv1.WorkloadPodGroupSchedulingPolicy) @protobuf(1,bytes,opt)
+
+	// schedulingConstraints defines optional scheduling constraints (e.g. topology)
+	// for the Deployment's pods.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:immutable
+	schedulingConstraints?: schedulingv1.#WorkloadPodGroupSchedulingConstraints @go(SchedulingConstraints,*schedulingv1.WorkloadPodGroupSchedulingConstraints) @protobuf(2,bytes,opt)
+
+	// disruptionMode defines the mode in which the Deployment's pods can be disrupted.
+	// One of Single or All.
+	// If omitted, standard per-pod disruption behavior is used.
+	// The All mode requires a gang schedulingPolicy.
+	// disruptionMode affects scheduler preemption only. It does not affect
+	// eviction or PodDisruptionBudgets.
+	//
+	// +optional
+	// +k8s:optional
+	// +k8s:immutable
+	disruptionMode?: schedulingv1.#WorkloadPodGroupDisruptionMode @go(DisruptionMode,*schedulingv1.WorkloadPodGroupDisruptionMode) @protobuf(3,bytes,opt)
+
+	// resourceClaims defines which ResourceClaims may be shared among Pods in
+	// the Deployment. Pods consume the devices allocated to a PodGroup's claim by
+	// defining a claim in its own Spec.ResourceClaims that matches the
+	// PodGroup's claim exactly. The claim must have the same name and refer to
+	// the same ResourceClaim or ResourceClaimTemplate.
+	// At most 4 claims may be set, matching the limit on the resulting PodGroup.
+	//
+	// +optional
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +listType=map
+	// +listMapKey=name
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=name
+	// +k8s:maxItems=4
+	// +k8s:immutable
+	resourceClaims?: [...schedulingv1.#WorkloadPodGroupResourceClaim] @go(ResourceClaims,[]schedulingv1.WorkloadPodGroupResourceClaim) @protobuf(4,bytes,rep)
 }
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 #DeploymentStatus: {
-	// The generation observed by the deployment controller.
+
+	// observedGeneration is the generation observed by the deployment controller.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(1,varint,opt)
 
-	// Total number of non-terminating pods targeted by this deployment (their labels match the selector).
+	// replicas is the total number of non-terminating pods targeted
+	// by this deployment (their labels match the selector).
 	// +optional
 	replicas?: int32 @go(Replicas) @protobuf(2,varint,opt)
 
-	// Total number of non-terminating pods targeted by this deployment that have the desired template spec.
+	// updatedReplicas is total number of non-terminating pods targeted
+	// by this deployment that have the desired template spec.
 	// +optional
 	updatedReplicas?: int32 @go(UpdatedReplicas) @protobuf(3,varint,opt)
 
-	// Total number of non-terminating pods targeted by this Deployment with a Ready Condition.
+	// readyReplicas is the total number of non-terminating pods targeted by this Deployment with a Ready Condition.
 	// +optional
 	readyReplicas?: int32 @go(ReadyReplicas) @protobuf(7,varint,opt)
 
-	// Total number of available non-terminating pods (ready for at least minReadySeconds) targeted by this deployment.
+	// availableReplicas is the total number of available non-terminating pods
+	// (ready for at least minReadySeconds) targeted by this deployment.
 	// +optional
 	availableReplicas?: int32 @go(AvailableReplicas) @protobuf(4,varint,opt)
 
-	// Total number of unavailable pods targeted by this deployment. This is the total number of
-	// pods that are still required for the deployment to have 100% available capacity. They may
-	// either be pods that are running but not yet available or pods that still have not been created.
+	// unavailableReplicas is the total number of unavailable pods targeted by this deployment.
+	// This is the total number of pods that are still required for the deployment to have 100%
+	// available capacity. They may either be pods that are running but not yet available or
+	// pods that still have not been created.
 	// +optional
 	unavailableReplicas?: int32 @go(UnavailableReplicas) @protobuf(5,varint,opt)
 
-	// Total number of terminating pods targeted by this deployment. Terminating pods have a non-null
-	// .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods targeted by this deployment.
+	// Terminating pods have a non-null .metadata.deletionTimestamp and have not yet
+	// reached the Failed or Succeeded .status.phase.
 	//
-	// This is an alpha field. Enable DeploymentReplicaSetTerminatingReplicas to be able to use this field.
-	// +optional
-	terminatingReplicas?: null | int32 @go(TerminatingReplicas,*int32) @protobuf(9,varint,opt)
+	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
+	terminatingReplicas?: int32 @go(TerminatingReplicas,*int32) @protobuf(9,varint,opt)
 
-	// Represents the latest available observations of a deployment's current state.
+	// conditions lists the latest available observations of a deployment's current state.
 	// +patchMergeKey=type
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=type
 	conditions?: [...#DeploymentCondition] @go(Conditions,[]DeploymentCondition) @protobuf(6,bytes,rep)
 
-	// Count of hash collisions for the Deployment. The Deployment controller uses this
-	// field as a collision avoidance mechanism when it needs to create the name for the
-	// newest ReplicaSet.
+	// collisionCount is the number of hash collisions for the Deployment. The Deployment controller uses this
+	// field as a collision avoidance mechanism when it needs to create the name for the newest ReplicaSet.
 	// +optional
-	collisionCount?: null | int32 @go(CollisionCount,*int32) @protobuf(8,varint,opt)
+	collisionCount?: int32 @go(CollisionCount,*int32) @protobuf(8,varint,opt)
 }
 
 #DeploymentConditionType: string // #enumDeploymentConditionType
 
 #enumDeploymentConditionType:
 	#DeploymentAvailable |
-	#DeploymentProgressing |
-	#DeploymentReplicaFailure
+		#DeploymentProgressing |
+		#DeploymentReplicaFailure
 
 // Available means the deployment is available, ie. at least the minimum available
 // replicas required are up and running for at least minReadySeconds.
@@ -541,22 +682,29 @@ import (
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 #DeploymentCondition: {
-	// Type of deployment condition.
-	type: #DeploymentConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DeploymentConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
-	status: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+	// type of deployment condition.
+	// +optional
+	type?: #DeploymentConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DeploymentConditionType)
 
-	// The last time this condition was updated.
+	// status of the condition, one of True, False, Unknown.
+	// +optional
+	status?: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+
+	// lastUpdateTime is the last time this condition was updated.
+	// +optional
 	lastUpdateTime?: metav1.#Time @go(LastUpdateTime) @protobuf(6,bytes,opt)
 
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
+	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(7,bytes,opt)
 
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
+	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
+	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
 
@@ -564,35 +712,37 @@ import (
 #DeploymentList: {
 	metav1.#TypeMeta
 
-	// Standard list metadata.
+	// metadata is the standard list metadata.
 	// +optional
 	metadata?: metav1.#ListMeta @go(ListMeta) @protobuf(1,bytes,opt)
 
-	// Items is the list of Deployments.
+	// items is the list of Deployments.
 	items: [...#Deployment] @go(Items,[]Deployment) @protobuf(2,bytes,rep)
 }
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 #DaemonSetUpdateStrategy: {
-	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+
+	// type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	// +optional
 	type?: #DaemonSetUpdateStrategyType @go(Type) @protobuf(1,bytes,opt)
 
-	// Rolling update config params. Present only if type = "RollingUpdate".
+	// rollingUpdate config params. Present only if type = "RollingUpdate".
 	//---
-	// TODO: Update this to follow our convention for oneOf, whatever we decide it
-	// to be. Same as Deployment `strategy.rollingUpdate`.
+	// TODO: Update this to follow our convention for oneOf, whatever we decide it to be.
+	// Same as Deployment `strategy.rollingUpdate`.
 	// See https://github.com/kubernetes/kubernetes/issues/35345
 	// +optional
-	rollingUpdate?: null | #RollingUpdateDaemonSet @go(RollingUpdate,*RollingUpdateDaemonSet) @protobuf(2,bytes,opt)
+	rollingUpdate?: #RollingUpdateDaemonSet @go(RollingUpdate,*RollingUpdateDaemonSet) @protobuf(2,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #DaemonSetUpdateStrategyType: string // #enumDaemonSetUpdateStrategyType
 
 #enumDaemonSetUpdateStrategyType:
 	#RollingUpdateDaemonSetStrategyType |
-	#OnDeleteDaemonSetStrategyType
+		#OnDeleteDaemonSetStrategyType
 
 // Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other.
 #RollingUpdateDaemonSetStrategyType: #DaemonSetUpdateStrategyType & "RollingUpdate"
@@ -602,9 +752,10 @@ import (
 
 // Spec to control the desired behavior of daemon set rolling update.
 #RollingUpdateDaemonSet: {
-	// The maximum number of DaemonSet pods that can be unavailable during the
-	// update. Value can be an absolute number (ex: 5) or a percentage of total
-	// number of DaemonSet pods at the start of the update (ex: 10%). Absolute
+
+	// maxUnavailable is the maximum number of DaemonSet pods that can be unavailable
+	// during the update. Value can be an absolute number (ex: 5) or a percentage of
+	// total number of DaemonSet pods at the start of the update (ex: 10%). Absolute
 	// number is calculated from percentage by rounding up.
 	// This cannot be 0 if MaxSurge is 0
 	// Default value is 1.
@@ -617,10 +768,10 @@ import (
 	// 70% of original number of DaemonSet pods are available at all times during
 	// the update.
 	// +optional
-	maxUnavailable?: null | intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
+	maxUnavailable?: intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
 
-	// The maximum number of nodes with an existing available DaemonSet pod that
-	// can have an updated DaemonSet pod during during an update.
+	// maxSurge is the maximum number of nodes with an existing available DaemonSet pod that
+	// can have an updated DaemonSet pod during an update.
 	// Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
 	// This can not be 0 if MaxUnavailable is 0.
 	// Absolute number is calculated from percentage by rounding up to a minimum of 1.
@@ -632,63 +783,67 @@ import (
 	// pod is available (Ready for at least minReadySeconds) the old DaemonSet pod
 	// on that node is marked deleted. If the old pod becomes unavailable for any
 	// reason (Ready transitions to false, is evicted, or is drained) an updated
-	// pod is immediatedly created on that node without considering surge limits.
+	// pod is immediately created on that node without considering surge limits.
 	// Allowing surge implies the possibility that the resources consumed by the
 	// daemonset on any given node can double if the readiness check fails, and
 	// so resource intensive daemonsets should take into account that they may
 	// cause evictions during disruption.
 	// +optional
-	maxSurge?: null | intstr.#IntOrString @go(MaxSurge,*intstr.IntOrString) @protobuf(2,bytes,opt)
+	maxSurge?: intstr.#IntOrString @go(MaxSurge,*intstr.IntOrString) @protobuf(2,bytes,opt)
 }
 
 // DaemonSetSpec is the specification of a daemon set.
 #DaemonSetSpec: {
-	// A label query over pods that are managed by the daemon set.
+
+	// selector is the label query to identify pods that are managed by the daemon set.
 	// Must match in order to be controlled.
 	// It must match the pod template's labels.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
+	// +required
+	selector: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
 
-	// An object that describes the pod that will be created.
+	// template describes the pod that will be created.
 	// The DaemonSet will create exactly one copy of this pod on every node
 	// that matches the template's node selector (or on every node if no node
 	// selector is specified).
 	// The only allowed template.spec.restartPolicy value is "Always".
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:subfield(spec)=+k8s:subfield(restartPolicy)=+k8s:eq="Always"
 	template: v1.#PodTemplateSpec @go(Template) @protobuf(2,bytes,opt)
 
-	// An update strategy to replace existing DaemonSet pods with new pods.
+	// updateStrategy to replace existing DaemonSet pods with new pods.
 	// +optional
 	updateStrategy?: #DaemonSetUpdateStrategy @go(UpdateStrategy) @protobuf(3,bytes,opt)
 
-	// The minimum number of seconds for which a newly created DaemonSet pod should
-	// be ready without any of its container crashing, for it to be considered
-	// available. Defaults to 0 (pod will be considered available as soon as it
-	// is ready).
+	// minReadySeconds is the minimum number of seconds for which a newly created DaemonSet
+	// pod should be ready without any of its container crashing, for it to be considered
+	// available. Defaults to 0 (pod will be considered available as soon as it is ready).
 	// +optional
 	minReadySeconds?: int32 @go(MinReadySeconds) @protobuf(4,varint,opt)
 
-	// The number of old history to retain to allow rollback.
+	// revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback.
 	// This is a pointer to distinguish between explicit zero and not specified.
 	// Defaults to 10.
 	// +optional
-	revisionHistoryLimit?: null | int32 @go(RevisionHistoryLimit,*int32) @protobuf(6,varint,opt)
+	revisionHistoryLimit?: int32 @go(RevisionHistoryLimit,*int32) @protobuf(6,varint,opt)
 }
 
 // DaemonSetStatus represents the current status of a daemon set.
 #DaemonSetStatus: {
-	// The number of nodes that are running at least 1
-	// daemon pod and are supposed to run the daemon pod.
+
+	// currentNumberScheduled is the number of nodes that are running
+	// at least 1 daemon pod and are supposed to run the daemon pod.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	currentNumberScheduled: int32 @go(CurrentNumberScheduled) @protobuf(1,varint,opt)
 
-	// The number of nodes that are running the daemon pod, but are
-	// not supposed to run the daemon pod.
+	// numberMisscheduled is the number of nodes that are running
+	// the daemon pod, but are not supposed to run the daemon pod.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	numberMisscheduled: int32 @go(NumberMisscheduled) @protobuf(2,varint,opt)
 
-	// The total number of nodes that should be running the daemon
-	// pod (including nodes correctly running the daemon pod).
+	// desiredNumberScheduled is the total number of nodes that should be running
+	// the daemon pod (including nodes correctly running the daemon pod).
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 	desiredNumberScheduled: int32 @go(DesiredNumberScheduled) @protobuf(3,varint,opt)
 
@@ -696,33 +851,33 @@ import (
 	// or more of the daemon pod running with a Ready Condition.
 	numberReady: int32 @go(NumberReady) @protobuf(4,varint,opt)
 
-	// The most recent generation observed by the daemon set controller.
+	// observedGeneration is the most recent generation observed by the daemon set controller.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(5,varint,opt)
 
-	// The total number of nodes that are running updated daemon pod
+	// updatedNumberScheduled is the total number of nodes that are running updated daemon pod.
 	// +optional
 	updatedNumberScheduled?: int32 @go(UpdatedNumberScheduled) @protobuf(6,varint,opt)
 
-	// The number of nodes that should be running the
-	// daemon pod and have one or more of the daemon pod running and
-	// available (ready for at least spec.minReadySeconds)
+	// numberAvailable is the number of nodes that should be running
+	// the daemon pod and have one or more of the daemon pod running
+	// and available (ready for at least spec.minReadySeconds).
 	// +optional
 	numberAvailable?: int32 @go(NumberAvailable) @protobuf(7,varint,opt)
 
-	// The number of nodes that should be running the
+	// numberUnavailable is the number of nodes that should be running the
 	// daemon pod and have none of the daemon pod running and available
-	// (ready for at least spec.minReadySeconds)
+	// (ready for at least spec.minReadySeconds).
 	// +optional
 	numberUnavailable?: int32 @go(NumberUnavailable) @protobuf(8,varint,opt)
 
-	// Count of hash collisions for the DaemonSet. The DaemonSet controller
-	// uses this field as a collision avoidance mechanism when it needs to
-	// create the name for the newest ControllerRevision.
+	// collisionCount is the number of hash collisions for the DaemonSet. The DaemonSet controller
+	// uses this field as a collision avoidance mechanism when it needs to create the name for
+	// the newest ControllerRevision.
 	// +optional
-	collisionCount?: null | int32 @go(CollisionCount,*int32) @protobuf(9,varint,opt)
+	collisionCount?: int32 @go(CollisionCount,*int32) @protobuf(9,varint,opt)
 
-	// Represents the latest available observations of a DaemonSet's current state.
+	// conditions lists the latest available observations of a DaemonSet's current state.
 	// +optional
 	// +patchMergeKey=type
 	// +patchStrategy=merge
@@ -735,41 +890,45 @@ import (
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 #DaemonSetCondition: {
-	// Type of DaemonSet condition.
-	type: #DaemonSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DaemonSetConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
-	status: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+	// type of DaemonSet condition.
+	// +optional
+	type?: #DaemonSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DaemonSetConditionType)
 
-	// Last time the condition transitioned from one status to another.
+	// status of the condition, one of True, False, Unknown.
+	// +optional
+	status?: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
 
 // DaemonSet represents the configuration of a daemon set.
+// +k8s:supportsSubresource="/status"
 #DaemonSet: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// The desired behavior of this daemon set.
+	// spec defines the desired behavior of this daemon set.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #DaemonSetSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #DaemonSetSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// The current status of this daemon set. This data may be
-	// out of date by some window of time.
+	// status is the current status of this daemon set.
+	// This data may be out of date by some window of time.
 	// Populated by the system.
 	// Read-only.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
@@ -796,22 +955,24 @@ import (
 }
 
 // ReplicaSet ensures that a specified number of pod replicas are running at any given time.
+// +k8s:supportsSubresource="/scale"
+// +k8s:supportsSubresource="/status"
 #ReplicaSet: {
 	metav1.#TypeMeta
 
+	// metadata is the standard object metadata.
 	// If the Labels of a ReplicaSet are empty, they are defaulted to
 	// be the same as the Pod(s) that the ReplicaSet manages.
-	// Standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the specification of the desired behavior of the ReplicaSet.
+	// spec defines the specification of the desired behavior of the ReplicaSet.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #ReplicaSetSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #ReplicaSetSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is the most recently observed status of the ReplicaSet.
+	// status is the most recently observed status of the ReplicaSet.
 	// This data may be out of date by some window of time.
 	// Populated by the system.
 	// Read-only.
@@ -836,26 +997,28 @@ import (
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 #ReplicaSetSpec: {
-	// Replicas is the number of desired pods.
+
+	// replicas is the number of desired pods.
 	// This is a pointer to distinguish between explicit zero and unspecified.
 	// Defaults to 1.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	// +optional
-	replicas?: null | int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
+	replicas?: int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
 
-	// Minimum number of seconds for which a newly created pod should be ready
-	// without any of its container crashing, for it to be considered available.
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should
+	// be ready without any of its container crashing, for it to be considered available.
 	// Defaults to 0 (pod will be considered available as soon as it is ready)
 	// +optional
 	minReadySeconds?: int32 @go(MinReadySeconds) @protobuf(4,varint,opt)
 
-	// Selector is a label query over pods that should match the replica count.
+	// selector is a label query over pods that should match the replica count.
 	// Label keys and values that must match in order to be controlled by this replica set.
 	// It must match the pod template's labels.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	// +required
+	selector: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
-	// Template is the object that describes the pod that will be created if
+	// template is the object that describes the pod that will be created if
 	// insufficient replicas are detected.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
 	// +optional
@@ -864,34 +1027,37 @@ import (
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 #ReplicaSetStatus: {
-	// Replicas is the most recently observed number of non-terminating pods.
+
+	// replicas is the most recently observed number of non-terminating pods.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	replicas: int32 @go(Replicas) @protobuf(1,varint,opt)
 
-	// The number of non-terminating pods that have labels matching the labels of the pod template of the replicaset.
+	// fullyLabeledReplicas is the number of non-terminating pods that have labels matching
+	// the labels of the pod template of the ReplicaSet.
 	// +optional
 	fullyLabeledReplicas?: int32 @go(FullyLabeledReplicas) @protobuf(2,varint,opt)
 
-	// The number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
+	// readyReplicas is the number of non-terminating pods targeted by this ReplicaSet with a Ready Condition.
 	// +optional
 	readyReplicas?: int32 @go(ReadyReplicas) @protobuf(4,varint,opt)
 
-	// The number of available non-terminating pods (ready for at least minReadySeconds) for this replica set.
+	// availableReplicas is the number of available non-terminating pods
+	// (ready for at least minReadySeconds) for this ReplicaSet.
 	// +optional
 	availableReplicas?: int32 @go(AvailableReplicas) @protobuf(5,varint,opt)
 
-	// The number of terminating pods for this replica set. Terminating pods have a non-null .metadata.deletionTimestamp
-	// and have not yet reached the Failed or Succeeded .status.phase.
+	// terminatingReplicas is the number of terminating pods for this ReplicaSet. Terminating pods have a
+	// non-null .metadata.deletionTimestamp and have not yet reached the Failed or Succeeded .status.phase.
 	//
-	// This is an alpha field. Enable DeploymentReplicaSetTerminatingReplicas to be able to use this field.
+	// This is a beta field and requires enabling DeploymentReplicaSetTerminatingReplicas feature (enabled by default).
 	// +optional
-	terminatingReplicas?: null | int32 @go(TerminatingReplicas,*int32) @protobuf(7,varint,opt)
+	terminatingReplicas?: int32 @go(TerminatingReplicas,*int32) @protobuf(7,varint,opt)
 
-	// ObservedGeneration reflects the generation of the most recently observed ReplicaSet.
+	// observedGeneration reflects the generation of the most recently observed ReplicaSet.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(3,varint,opt)
 
-	// Represents the latest available observations of a replica set's current state.
+	// conditions lists the latest available observations of a ReplicaSet's current state.
 	// +optional
 	// +patchMergeKey=type
 	// +patchStrategy=merge
@@ -912,21 +1078,24 @@ import (
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 #ReplicaSetCondition: {
-	// Type of replica set condition.
-	type: #ReplicaSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ReplicaSetConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
-	status: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+	// type of replica set condition.
+	// +optional
+	type?: #ReplicaSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ReplicaSetConditionType)
 
-	// The last time the condition transitioned from one status to another.
+	// status of the condition, one of True, False, Unknown.
+	// +optional
+	status?: v1.#ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=k8s.io/api/core/v1.ConditionStatus)
+
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// The reason for the condition's last transition.
+	// reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// A human readable message indicating details about the transition.
+	// message is a human readable string indicating details about the transition.
 	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
@@ -943,16 +1112,18 @@ import (
 #ControllerRevision: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Data is the serialized representation of the state.
-	data?: runtime.#RawExtension @go(Data) @protobuf(2,bytes,opt)
+	// data is the serialized representation of the state.
+	// +required
+	data: runtime.#RawExtension @go(Data) @protobuf(2,bytes,opt)
 
-	// Revision indicates the revision of the state represented by Data.
-	revision: int64 @go(Revision) @protobuf(3,varint,opt)
+	// revision indicates the revision of the state represented by Data.
+	// +optional
+	revision?: int64 @go(Revision) @protobuf(3,varint,opt)
 }
 
 // ControllerRevisionList is a resource containing a list of ControllerRevision objects.

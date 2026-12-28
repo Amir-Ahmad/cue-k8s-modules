@@ -7,7 +7,7 @@ package v1
 import (
 	metav1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/apis/meta/v1"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/api/resource"
-	resource_9 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/api/resource"
+	resource_1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/api/resource"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/util/intstr"
 	"github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/apimachinery/pkg/types"
 )
@@ -23,9 +23,11 @@ import (
 
 // Volume represents a named volume in a pod that may be accessed by any container in the pod.
 #Volume: {
+
 	// name of the volume.
 	// Must be a DNS_LABEL and unique within the pod.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
 	#VolumeSource
@@ -34,6 +36,7 @@ import (
 // Represents the source of a volume to mount.
 // Only one of its members may be specified.
 #VolumeSource: {
+
 	// hostPath represents a pre-existing file or directory on the host
 	// machine that is directly exposed to the container. This is generally
 	// used for system agents or other privileged things that are allowed
@@ -43,155 +46,171 @@ import (
 	// TODO(jonesdl) We need to restrict who can use host directory mounts and who can/can not
 	// mount host directories as read/write.
 	// +optional
-	hostPath?: null | #HostPathVolumeSource @go(HostPath,*HostPathVolumeSource) @protobuf(1,bytes,opt)
+	hostPath?: #HostPathVolumeSource @go(HostPath,*HostPathVolumeSource) @protobuf(1,bytes,opt)
 
 	// emptyDir represents a temporary directory that shares a pod's lifetime.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
 	// +optional
-	emptyDir?: null | #EmptyDirVolumeSource @go(EmptyDir,*EmptyDirVolumeSource) @protobuf(2,bytes,opt)
+	emptyDir?: #EmptyDirVolumeSource @go(EmptyDir,*EmptyDirVolumeSource) @protobuf(2,bytes,opt)
 
 	// gcePersistentDisk represents a GCE Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod.
+	//
 	// Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree
 	// gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
 	// +optional
-	gcePersistentDisk?: null | #GCEPersistentDiskVolumeSource @go(GCEPersistentDisk,*GCEPersistentDiskVolumeSource) @protobuf(3,bytes,opt)
+	gcePersistentDisk?: #GCEPersistentDiskVolumeSource @go(GCEPersistentDisk,*GCEPersistentDiskVolumeSource) @protobuf(3,bytes,opt)
 
 	// awsElasticBlockStore represents an AWS Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod.
+	//
 	// Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree
 	// awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
 	// +optional
-	awsElasticBlockStore?: null | #AWSElasticBlockStoreVolumeSource @go(AWSElasticBlockStore,*AWSElasticBlockStoreVolumeSource) @protobuf(4,bytes,opt)
+	awsElasticBlockStore?: #AWSElasticBlockStoreVolumeSource @go(AWSElasticBlockStore,*AWSElasticBlockStoreVolumeSource) @protobuf(4,bytes,opt)
 
 	// gitRepo represents a git repository at a particular revision.
+	//
 	// Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an
 	// EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir
 	// into the Pod's container.
 	// +optional
-	gitRepo?: null | #GitRepoVolumeSource @go(GitRepo,*GitRepoVolumeSource) @protobuf(5,bytes,opt)
+	gitRepo?: #GitRepoVolumeSource @go(GitRepo,*GitRepoVolumeSource) @protobuf(5,bytes,opt)
 
 	// secret represents a secret that should populate this volume.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#secret
 	// +optional
-	secret?: null | #SecretVolumeSource @go(Secret,*SecretVolumeSource) @protobuf(6,bytes,opt)
+	secret?: #SecretVolumeSource @go(Secret,*SecretVolumeSource) @protobuf(6,bytes,opt)
 
 	// nfs represents an NFS mount on the host that shares a pod's lifetime
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
 	// +optional
-	nfs?: null | #NFSVolumeSource @go(NFS,*NFSVolumeSource) @protobuf(7,bytes,opt)
+	nfs?: #NFSVolumeSource @go(NFS,*NFSVolumeSource) @protobuf(7,bytes,opt)
 
 	// iscsi represents an ISCSI Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod.
-	// More info: https://examples.k8s.io/volumes/iscsi/README.md
+	// More info: https://kubernetes.io/docs/concepts/storage/volumes/#iscsi
 	// +optional
-	iscsi?: null | #ISCSIVolumeSource @go(ISCSI,*ISCSIVolumeSource) @protobuf(8,bytes,opt)
+	iscsi?: #ISCSIVolumeSource @go(ISCSI,*ISCSIVolumeSource) @protobuf(8,bytes,opt)
 
 	// glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
-	// More info: https://examples.k8s.io/volumes/glusterfs/README.md
 	// +optional
-	glusterfs?: null | #GlusterfsVolumeSource @go(Glusterfs,*GlusterfsVolumeSource) @protobuf(9,bytes,opt)
+	glusterfs?: #GlusterfsVolumeSource @go(Glusterfs,*GlusterfsVolumeSource) @protobuf(9,bytes,opt)
 
-	// persistentVolumeClaimVolumeSource represents a reference to a
+	// persistentVolumeClaim represents a reference to a
 	// PersistentVolumeClaim in the same namespace.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
 	// +optional
-	persistentVolumeClaim?: null | #PersistentVolumeClaimVolumeSource @go(PersistentVolumeClaim,*PersistentVolumeClaimVolumeSource) @protobuf(10,bytes,opt)
+	persistentVolumeClaim?: #PersistentVolumeClaimVolumeSource @go(PersistentVolumeClaim,*PersistentVolumeClaimVolumeSource) @protobuf(10,bytes,opt)
 
 	// rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
-	// More info: https://examples.k8s.io/volumes/rbd/README.md
 	// +optional
-	rbd?: null | #RBDVolumeSource @go(RBD,*RBDVolumeSource) @protobuf(11,bytes,opt)
+	rbd?: #RBDVolumeSource @go(RBD,*RBDVolumeSource) @protobuf(11,bytes,opt)
 
 	// flexVolume represents a generic volume resource that is
 	// provisioned/attached using an exec based plugin.
+	//
 	// Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
 	// +optional
-	flexVolume?: null | #FlexVolumeSource @go(FlexVolume,*FlexVolumeSource) @protobuf(12,bytes,opt)
+	flexVolume?: #FlexVolumeSource @go(FlexVolume,*FlexVolumeSource) @protobuf(12,bytes,opt)
 
 	// cinder represents a cinder volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: Cinder is deprecated. All operations for the in-tree cinder type
 	// are redirected to the cinder.csi.openstack.org CSI driver.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
 	// +optional
-	cinder?: null | #CinderVolumeSource @go(Cinder,*CinderVolumeSource) @protobuf(13,bytes,opt)
+	cinder?: #CinderVolumeSource @go(Cinder,*CinderVolumeSource) @protobuf(13,bytes,opt)
 
-	// cephFS represents a Ceph FS mount on the host that shares a pod's lifetime.
+	// cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
 	// +optional
-	cephfs?: null | #CephFSVolumeSource @go(CephFS,*CephFSVolumeSource) @protobuf(14,bytes,opt)
+	cephfs?: #CephFSVolumeSource @go(CephFS,*CephFSVolumeSource) @protobuf(14,bytes,opt)
 
 	// flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.
+	//
 	// Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
 	// +optional
-	flocker?: null | #FlockerVolumeSource @go(Flocker,*FlockerVolumeSource) @protobuf(15,bytes,opt)
+	flocker?: #FlockerVolumeSource @go(Flocker,*FlockerVolumeSource) @protobuf(15,bytes,opt)
 
 	// downwardAPI represents downward API about the pod that should populate this volume
 	// +optional
-	downwardAPI?: null | #DownwardAPIVolumeSource @go(DownwardAPI,*DownwardAPIVolumeSource) @protobuf(16,bytes,opt)
+	downwardAPI?: #DownwardAPIVolumeSource @go(DownwardAPI,*DownwardAPIVolumeSource) @protobuf(16,bytes,opt)
 
 	// fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod.
 	// +optional
-	fc?: null | #FCVolumeSource @go(FC,*FCVolumeSource) @protobuf(17,bytes,opt)
+	fc?: #FCVolumeSource @go(FC,*FCVolumeSource) @protobuf(17,bytes,opt)
 
 	// azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+	//
 	// Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type
 	// are redirected to the file.csi.azure.com CSI driver.
 	// +optional
-	azureFile?: null | #AzureFileVolumeSource @go(AzureFile,*AzureFileVolumeSource) @protobuf(18,bytes,opt)
+	azureFile?: #AzureFileVolumeSource @go(AzureFile,*AzureFileVolumeSource) @protobuf(18,bytes,opt)
 
 	// configMap represents a configMap that should populate this volume
 	// +optional
-	configMap?: null | #ConfigMapVolumeSource @go(ConfigMap,*ConfigMapVolumeSource) @protobuf(19,bytes,opt)
+	configMap?: #ConfigMapVolumeSource @go(ConfigMap,*ConfigMapVolumeSource) @protobuf(19,bytes,opt)
 
 	// vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type
 	// are redirected to the csi.vsphere.vmware.com CSI driver.
 	// +optional
-	vsphereVolume?: null | #VsphereVirtualDiskVolumeSource @go(VsphereVolume,*VsphereVirtualDiskVolumeSource) @protobuf(20,bytes,opt)
+	vsphereVolume?: #VsphereVirtualDiskVolumeSource @go(VsphereVolume,*VsphereVirtualDiskVolumeSource) @protobuf(20,bytes,opt)
 
 	// quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
 	// +optional
-	quobyte?: null | #QuobyteVolumeSource @go(Quobyte,*QuobyteVolumeSource) @protobuf(21,bytes,opt)
+	quobyte?: #QuobyteVolumeSource @go(Quobyte,*QuobyteVolumeSource) @protobuf(21,bytes,opt)
 
 	// azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+	//
 	// Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type
 	// are redirected to the disk.csi.azure.com CSI driver.
 	// +optional
-	azureDisk?: null | #AzureDiskVolumeSource @go(AzureDisk,*AzureDiskVolumeSource) @protobuf(22,bytes,opt)
+	azureDisk?: #AzureDiskVolumeSource @go(AzureDisk,*AzureDiskVolumeSource) @protobuf(22,bytes,opt)
 
 	// photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+	//
 	// Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
-	photonPersistentDisk?: null | #PhotonPersistentDiskVolumeSource @go(PhotonPersistentDisk,*PhotonPersistentDiskVolumeSource) @protobuf(23,bytes,opt)
+	// +optional
+	photonPersistentDisk?: #PhotonPersistentDiskVolumeSource @go(PhotonPersistentDisk,*PhotonPersistentDiskVolumeSource) @protobuf(23,bytes,opt)
 
 	// projected items for all in one resources secrets, configmaps, and downward API
-	projected?: null | #ProjectedVolumeSource @go(Projected,*ProjectedVolumeSource) @protobuf(26,bytes,opt)
+	// +optional
+	projected?: #ProjectedVolumeSource @go(Projected,*ProjectedVolumeSource) @protobuf(26,bytes,opt)
 
 	// portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type
-	// are redirected to the pxd.portworx.com CSI driver when the CSIMigrationPortworx feature-gate
-	// is on.
+	// are redirected to the pxd.portworx.com CSI driver.
 	// +optional
-	portworxVolume?: null | #PortworxVolumeSource @go(PortworxVolume,*PortworxVolumeSource) @protobuf(24,bytes,opt)
+	portworxVolume?: #PortworxVolumeSource @go(PortworxVolume,*PortworxVolumeSource) @protobuf(24,bytes,opt)
 
 	// scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+	//
 	// Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
 	// +optional
-	scaleIO?: null | #ScaleIOVolumeSource @go(ScaleIO,*ScaleIOVolumeSource) @protobuf(25,bytes,opt)
+	scaleIO?: #ScaleIOVolumeSource @go(ScaleIO,*ScaleIOVolumeSource) @protobuf(25,bytes,opt)
 
-	// storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes.
+	// storageos represents a StorageOS volume attached and mounted on Kubernetes nodes.
+	//
 	// Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
 	// +optional
-	storageos?: null | #StorageOSVolumeSource @go(StorageOS,*StorageOSVolumeSource) @protobuf(27,bytes,opt)
+	storageos?: #StorageOSVolumeSource @go(StorageOS,*StorageOSVolumeSource) @protobuf(27,bytes,opt)
 
 	// csi (Container Storage Interface) represents ephemeral storage that is handled by certain external CSI drivers.
 	// +optional
-	csi?: null | #CSIVolumeSource @go(CSI,*CSIVolumeSource) @protobuf(28,bytes,opt)
+	csi?: #CSIVolumeSource @go(CSI,*CSIVolumeSource) @protobuf(28,bytes,opt)
 
 	// ephemeral represents a volume that is handled by a cluster storage driver.
 	// The volume's lifecycle is tied to the pod that defines it - it will be created before the pod starts,
@@ -219,7 +238,7 @@ import (
 	// persistent volumes at the same time.
 	//
 	// +optional
-	ephemeral?: null | #EphemeralVolumeSource @go(Ephemeral,*EphemeralVolumeSource) @protobuf(29,bytes,opt)
+	ephemeral?: #EphemeralVolumeSource @go(Ephemeral,*EphemeralVolumeSource) @protobuf(29,bytes,opt)
 
 	// image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.
 	// The volume is resolved at pod startup depending on which PullPolicy value is provided:
@@ -232,12 +251,12 @@ import (
 	// A failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message.
 	// The types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field.
 	// The OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images.
-	// The volume will be mounted read-only (ro) and non-executable files (noexec).
+	// The volume will be mounted read-only (ro).
 	// Sub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33.
 	// The field spec.securityContext.fsGroupChangePolicy has no effect on this volume type.
 	// +featureGate=ImageVolume
 	// +optional
-	image?: null | #ImageVolumeSource @go(Image,*ImageVolumeSource) @protobuf(30,bytes,opt)
+	image?: #ImageVolumeSource @go(Image,*ImageVolumeSource) @protobuf(30,bytes,opt)
 }
 
 // PersistentVolumeClaimVolumeSource references the user's PVC in the same namespace.
@@ -245,8 +264,10 @@ import (
 // PersistentVolumeClaimVolumeSource is, essentially, a wrapper around another
 // type of volume that is owned by someone else (the system).
 #PersistentVolumeClaimVolumeSource: {
+
 	// claimName is the name of a PersistentVolumeClaim in the same namespace as the pod using this volume.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
+	// +required
 	claimName: string @go(ClaimName) @protobuf(1,bytes,opt)
 
 	// readOnly Will force the ReadOnly setting in VolumeMounts.
@@ -258,21 +279,24 @@ import (
 // PersistentVolumeSource is similar to VolumeSource but meant for the
 // administrator who creates PVs. Exactly one of its members must be set.
 #PersistentVolumeSource: {
+
 	// gcePersistentDisk represents a GCE Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod. Provisioned by an admin.
+	//
 	// Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree
 	// gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
 	// +optional
-	gcePersistentDisk?: null | #GCEPersistentDiskVolumeSource @go(GCEPersistentDisk,*GCEPersistentDiskVolumeSource) @protobuf(1,bytes,opt)
+	gcePersistentDisk?: #GCEPersistentDiskVolumeSource @go(GCEPersistentDisk,*GCEPersistentDiskVolumeSource) @protobuf(1,bytes,opt)
 
 	// awsElasticBlockStore represents an AWS Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod.
+	//
 	// Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree
 	// awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
 	// +optional
-	awsElasticBlockStore?: null | #AWSElasticBlockStoreVolumeSource @go(AWSElasticBlockStore,*AWSElasticBlockStoreVolumeSource) @protobuf(2,bytes,opt)
+	awsElasticBlockStore?: #AWSElasticBlockStoreVolumeSource @go(AWSElasticBlockStore,*AWSElasticBlockStoreVolumeSource) @protobuf(2,bytes,opt)
 
 	// hostPath represents a directory on the host.
 	// Provisioned by a developer or tester.
@@ -280,110 +304,124 @@ import (
 	// On-host storage is not supported in any way and WILL NOT WORK in a multi-node cluster.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath
 	// +optional
-	hostPath?: null | #HostPathVolumeSource @go(HostPath,*HostPathVolumeSource) @protobuf(3,bytes,opt)
+	hostPath?: #HostPathVolumeSource @go(HostPath,*HostPathVolumeSource) @protobuf(3,bytes,opt)
 
 	// glusterfs represents a Glusterfs volume that is attached to a host and
 	// exposed to the pod. Provisioned by an admin.
+	//
 	// Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md
 	// +optional
-	glusterfs?: null | #GlusterfsPersistentVolumeSource @go(Glusterfs,*GlusterfsPersistentVolumeSource) @protobuf(4,bytes,opt)
+	glusterfs?: #GlusterfsPersistentVolumeSource @go(Glusterfs,*GlusterfsPersistentVolumeSource) @protobuf(4,bytes,opt)
 
 	// nfs represents an NFS mount on the host. Provisioned by an admin.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
 	// +optional
-	nfs?: null | #NFSVolumeSource @go(NFS,*NFSVolumeSource) @protobuf(5,bytes,opt)
+	nfs?: #NFSVolumeSource @go(NFS,*NFSVolumeSource) @protobuf(5,bytes,opt)
 
 	// rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md
 	// +optional
-	rbd?: null | #RBDPersistentVolumeSource @go(RBD,*RBDPersistentVolumeSource) @protobuf(6,bytes,opt)
+	rbd?: #RBDPersistentVolumeSource @go(RBD,*RBDPersistentVolumeSource) @protobuf(6,bytes,opt)
 
 	// iscsi represents an ISCSI Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod. Provisioned by an admin.
 	// +optional
-	iscsi?: null | #ISCSIPersistentVolumeSource @go(ISCSI,*ISCSIPersistentVolumeSource) @protobuf(7,bytes,opt)
+	iscsi?: #ISCSIPersistentVolumeSource @go(ISCSI,*ISCSIPersistentVolumeSource) @protobuf(7,bytes,opt)
 
 	// cinder represents a cinder volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: Cinder is deprecated. All operations for the in-tree cinder type
 	// are redirected to the cinder.csi.openstack.org CSI driver.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
 	// +optional
-	cinder?: null | #CinderPersistentVolumeSource @go(Cinder,*CinderPersistentVolumeSource) @protobuf(8,bytes,opt)
+	cinder?: #CinderPersistentVolumeSource @go(Cinder,*CinderPersistentVolumeSource) @protobuf(8,bytes,opt)
 
-	// cephFS represents a Ceph FS mount on the host that shares a pod's lifetime.
+	// cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
 	// +optional
-	cephfs?: null | #CephFSPersistentVolumeSource @go(CephFS,*CephFSPersistentVolumeSource) @protobuf(9,bytes,opt)
+	cephfs?: #CephFSPersistentVolumeSource @go(CephFS,*CephFSPersistentVolumeSource) @protobuf(9,bytes,opt)
 
 	// fc represents a Fibre Channel resource that is attached to a kubelet's host machine and then exposed to the pod.
 	// +optional
-	fc?: null | #FCVolumeSource @go(FC,*FCVolumeSource) @protobuf(10,bytes,opt)
+	fc?: #FCVolumeSource @go(FC,*FCVolumeSource) @protobuf(10,bytes,opt)
 
 	// flocker represents a Flocker volume attached to a kubelet's host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+	//
 	// Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
 	// +optional
-	flocker?: null | #FlockerVolumeSource @go(Flocker,*FlockerVolumeSource) @protobuf(11,bytes,opt)
+	flocker?: #FlockerVolumeSource @go(Flocker,*FlockerVolumeSource) @protobuf(11,bytes,opt)
 
 	// flexVolume represents a generic volume resource that is
 	// provisioned/attached using an exec based plugin.
+	//
 	// Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
 	// +optional
-	flexVolume?: null | #FlexPersistentVolumeSource @go(FlexVolume,*FlexPersistentVolumeSource) @protobuf(12,bytes,opt)
+	flexVolume?: #FlexPersistentVolumeSource @go(FlexVolume,*FlexPersistentVolumeSource) @protobuf(12,bytes,opt)
 
 	// azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+	//
 	// Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type
 	// are redirected to the file.csi.azure.com CSI driver.
 	// +optional
-	azureFile?: null | #AzureFilePersistentVolumeSource @go(AzureFile,*AzureFilePersistentVolumeSource) @protobuf(13,bytes,opt)
+	azureFile?: #AzureFilePersistentVolumeSource @go(AzureFile,*AzureFilePersistentVolumeSource) @protobuf(13,bytes,opt)
 
 	// vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type
 	// are redirected to the csi.vsphere.vmware.com CSI driver.
 	// +optional
-	vsphereVolume?: null | #VsphereVirtualDiskVolumeSource @go(VsphereVolume,*VsphereVirtualDiskVolumeSource) @protobuf(14,bytes,opt)
+	vsphereVolume?: #VsphereVirtualDiskVolumeSource @go(VsphereVolume,*VsphereVirtualDiskVolumeSource) @protobuf(14,bytes,opt)
 
 	// quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+	//
 	// Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
 	// +optional
-	quobyte?: null | #QuobyteVolumeSource @go(Quobyte,*QuobyteVolumeSource) @protobuf(15,bytes,opt)
+	quobyte?: #QuobyteVolumeSource @go(Quobyte,*QuobyteVolumeSource) @protobuf(15,bytes,opt)
 
 	// azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+	//
 	// Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type
 	// are redirected to the disk.csi.azure.com CSI driver.
 	// +optional
-	azureDisk?: null | #AzureDiskVolumeSource @go(AzureDisk,*AzureDiskVolumeSource) @protobuf(16,bytes,opt)
+	azureDisk?: #AzureDiskVolumeSource @go(AzureDisk,*AzureDiskVolumeSource) @protobuf(16,bytes,opt)
 
 	// photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+	//
 	// Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
-	photonPersistentDisk?: null | #PhotonPersistentDiskVolumeSource @go(PhotonPersistentDisk,*PhotonPersistentDiskVolumeSource) @protobuf(17,bytes,opt)
+	// +optional
+	photonPersistentDisk?: #PhotonPersistentDiskVolumeSource @go(PhotonPersistentDisk,*PhotonPersistentDiskVolumeSource) @protobuf(17,bytes,opt)
 
 	// portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+	//
 	// Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type
-	// are redirected to the pxd.portworx.com CSI driver when the CSIMigrationPortworx feature-gate
-	// is on.
+	// are redirected to the pxd.portworx.com CSI driver.
 	// +optional
-	portworxVolume?: null | #PortworxVolumeSource @go(PortworxVolume,*PortworxVolumeSource) @protobuf(18,bytes,opt)
+	portworxVolume?: #PortworxVolumeSource @go(PortworxVolume,*PortworxVolumeSource) @protobuf(18,bytes,opt)
 
 	// scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+	//
 	// Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
 	// +optional
-	scaleIO?: null | #ScaleIOPersistentVolumeSource @go(ScaleIO,*ScaleIOPersistentVolumeSource) @protobuf(19,bytes,opt)
+	scaleIO?: #ScaleIOPersistentVolumeSource @go(ScaleIO,*ScaleIOPersistentVolumeSource) @protobuf(19,bytes,opt)
 
 	// local represents directly-attached storage with node affinity
 	// +optional
-	local?: null | #LocalVolumeSource @go(Local,*LocalVolumeSource) @protobuf(20,bytes,opt)
+	local?: #LocalVolumeSource @go(Local,*LocalVolumeSource) @protobuf(20,bytes,opt)
 
-	// storageOS represents a StorageOS volume that is attached to the kubelet's host machine and mounted into the pod.
+	// storageos represents a StorageOS volume that is attached to the kubelet's host machine and mounted into the pod.
+	//
 	// Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
 	// More info: https://examples.k8s.io/volumes/storageos/README.md
 	// +optional
-	storageos?: null | #StorageOSPersistentVolumeSource @go(StorageOS,*StorageOSPersistentVolumeSource) @protobuf(21,bytes,opt)
+	storageos?: #StorageOSPersistentVolumeSource @go(StorageOS,*StorageOSPersistentVolumeSource) @protobuf(21,bytes,opt)
 
 	// csi represents storage that is handled by an external CSI driver.
 	// +optional
-	csi?: null | #CSIPersistentVolumeSource @go(CSI,*CSIPersistentVolumeSource) @protobuf(22,bytes,opt)
+	csi?: #CSIPersistentVolumeSource @go(CSI,*CSIPersistentVolumeSource) @protobuf(22,bytes,opt)
 }
 
 // BetaStorageClassAnnotation represents the beta/previous StorageClass annotation.
@@ -396,10 +434,11 @@ import (
 // PersistentVolume (PV) is a storage resource provisioned by an administrator.
 // It is analogous to a node.
 // More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes
+// +k8s:supportsSubresource="/status"
 #PersistentVolume: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -420,6 +459,7 @@ import (
 
 // PersistentVolumeSpec is the specification of a persistent volume.
 #PersistentVolumeSpec: {
+
 	// capacity is the description of the persistent volume's resources and capacity.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#capacity
 	// +optional
@@ -439,7 +479,7 @@ import (
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#binding
 	// +optional
 	// +structType=granular
-	claimRef?: null | #ObjectReference @go(ClaimRef,*ObjectReference) @protobuf(4,bytes,opt)
+	claimRef?: #ObjectReference @go(ClaimRef,*ObjectReference) @protobuf(4,bytes,opt)
 
 	// persistentVolumeReclaimPolicy defines what happens to a persistent volume when released from its claim.
 	// Valid options are Retain (default for manually created PersistentVolumes), Delete (default
@@ -464,39 +504,42 @@ import (
 	// volumeMode defines if a volume is intended to be used with a formatted filesystem
 	// or to remain in raw block state. Value of Filesystem is implied when not included in spec.
 	// +optional
-	volumeMode?: null | #PersistentVolumeMode @go(VolumeMode,*PersistentVolumeMode) @protobuf(8,bytes,opt,casttype=PersistentVolumeMode)
+	volumeMode?: #PersistentVolumeMode @go(VolumeMode,*PersistentVolumeMode) @protobuf(8,bytes,opt,casttype=PersistentVolumeMode)
 
 	// nodeAffinity defines constraints that limit what nodes this volume can be accessed from.
 	// This field influences the scheduling of pods that use this volume.
+	// This field is mutable if MutablePVNodeAffinity feature gate is enabled.
 	// +optional
-	nodeAffinity?: null | #VolumeNodeAffinity @go(NodeAffinity,*VolumeNodeAffinity) @protobuf(9,bytes,opt)
+	nodeAffinity?: #VolumeNodeAffinity @go(NodeAffinity,*VolumeNodeAffinity) @protobuf(9,bytes,opt)
 
-	// Name of VolumeAttributesClass to which this persistent volume belongs. Empty value
+	// volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value
 	// is not allowed. When this field is not set, it indicates that this volume does not belong to any
 	// VolumeAttributesClass. This field is mutable and can be changed by the CSI driver
 	// after a volume has been updated successfully to a new class.
 	// For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound
 	// PersistentVolumeClaims during the binding process.
-	// This is a beta field and requires enabling VolumeAttributesClass feature (off by default).
 	// +featureGate=VolumeAttributesClass
 	// +optional
-	volumeAttributesClassName?: null | string @go(VolumeAttributesClassName,*string) @protobuf(10,bytes,opt)
+	volumeAttributesClassName?: string @go(VolumeAttributesClassName,*string) @protobuf(10,bytes,opt)
 }
 
 // VolumeNodeAffinity defines constraints that limit what nodes this volume can be accessed from.
 #VolumeNodeAffinity: {
+
 	// required specifies hard node constraints that must be met.
-	required?: null | #NodeSelector @go(Required,*NodeSelector) @protobuf(1,bytes,opt)
+	// +required
+	required: #NodeSelector @go(Required,*NodeSelector) @protobuf(1,bytes,opt)
 }
 
 // PersistentVolumeReclaimPolicy describes a policy for end-of-life maintenance of persistent volumes.
 // +enum
+// +k8s:validation-gen-nolint
 #PersistentVolumeReclaimPolicy: string // #enumPersistentVolumeReclaimPolicy
 
 #enumPersistentVolumeReclaimPolicy:
 	#PersistentVolumeReclaimRecycle |
-	#PersistentVolumeReclaimDelete |
-	#PersistentVolumeReclaimRetain
+		#PersistentVolumeReclaimDelete |
+		#PersistentVolumeReclaimRetain
 
 // PersistentVolumeReclaimRecycle means the volume will be recycled back into the pool of unbound persistent volumes on release from its claim.
 // The volume plugin must support Recycling.
@@ -512,11 +555,12 @@ import (
 
 // PersistentVolumeMode describes how a volume is intended to be consumed, either Block or Filesystem.
 // +enum
+// +k8s:validation-gen-nolint
 #PersistentVolumeMode: string // #enumPersistentVolumeMode
 
 #enumPersistentVolumeMode:
 	#PersistentVolumeBlock |
-	#PersistentVolumeFilesystem
+		#PersistentVolumeFilesystem
 
 // PersistentVolumeBlock means the volume will not be formatted with a filesystem and will remain a raw block device.
 #PersistentVolumeBlock: #PersistentVolumeMode & "Block"
@@ -526,6 +570,7 @@ import (
 
 // PersistentVolumeStatus is the current status of a persistent volume.
 #PersistentVolumeStatus: {
+
 	// phase indicates if a volume is available, bound to a claim, or released by a claim.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#phase
 	// +optional
@@ -543,7 +588,7 @@ import (
 	// lastPhaseTransitionTime is the time the phase transitioned from one to another
 	// and automatically resets to current time everytime a volume phase transitions.
 	// +optional
-	lastPhaseTransitionTime?: null | metav1.#Time @go(LastPhaseTransitionTime,*metav1.Time) @protobuf(4,bytes,opt)
+	lastPhaseTransitionTime?: metav1.#Time @go(LastPhaseTransitionTime,*metav1.Time) @protobuf(4,bytes,opt)
 }
 
 // PersistentVolumeList is a list of PersistentVolume items.
@@ -561,10 +606,11 @@ import (
 }
 
 // PersistentVolumeClaim is a user's request for and claim to a persistent volume
+// +k8s:supportsSubresource="/status"
 #PersistentVolumeClaim: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -598,6 +644,7 @@ import (
 // PersistentVolumeClaimSpec describes the common attributes of storage devices
 // and allows a Source for provider-specific attributes
 #PersistentVolumeClaimSpec: {
+
 	// accessModes contains the desired access modes the volume should have.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
 	// +optional
@@ -606,10 +653,10 @@ import (
 
 	// selector is a label query over volumes to consider for binding.
 	// +optional
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
+	selector?: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
 
 	// resources represents the minimum resources the volume should have.
-	// If RecoverVolumeExpansionFailure feature is enabled users are allowed to specify resource requirements
+	// Users are allowed to specify resource requirements
 	// that are lower than previous value but must still be higher than capacity recorded in the
 	// status field of the claim.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources
@@ -623,23 +670,23 @@ import (
 	// storageClassName is the name of the StorageClass required by the claim.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#class-1
 	// +optional
-	storageClassName?: null | string @go(StorageClassName,*string) @protobuf(5,bytes,opt)
+	storageClassName?: string @go(StorageClassName,*string) @protobuf(5,bytes,opt)
 
 	// volumeMode defines what type of volume is required by the claim.
 	// Value of Filesystem is implied when not included in claim spec.
 	// +optional
-	volumeMode?: null | #PersistentVolumeMode @go(VolumeMode,*PersistentVolumeMode) @protobuf(6,bytes,opt,casttype=PersistentVolumeMode)
+	volumeMode?: #PersistentVolumeMode @go(VolumeMode,*PersistentVolumeMode) @protobuf(6,bytes,opt,casttype=PersistentVolumeMode)
 
 	// dataSource field can be used to specify either:
 	// * An existing VolumeSnapshot object (snapshot.storage.k8s.io/VolumeSnapshot)
 	// * An existing PVC (PersistentVolumeClaim)
 	// If the provisioner or an external controller can support the specified data source,
 	// it will create a new volume based on the contents of the specified data source.
-	// When the AnyVolumeDataSource feature gate is enabled, dataSource contents will be copied to dataSourceRef,
-	// and dataSourceRef contents will be copied to dataSource when dataSourceRef.namespace is not specified.
+	// dataSource contents will be copied to dataSourceRef, and dataSourceRef contents will be
+	// copied to dataSource when dataSourceRef.namespace is not specified.
 	// If the namespace is specified, then dataSourceRef will not be copied to dataSource.
 	// +optional
-	dataSource?: null | #TypedLocalObjectReference @go(DataSource,*TypedLocalObjectReference) @protobuf(7,bytes,opt)
+	dataSource?: #TypedLocalObjectReference @go(DataSource,*TypedLocalObjectReference) @protobuf(7,bytes,opt)
 
 	// dataSourceRef specifies the object from which to populate the volume with data, if a non-empty
 	// volume is desired. This may be any object from a non-empty API group (non
@@ -662,55 +709,55 @@ import (
 	//   specified.
 	// * While dataSource only allows local objects, dataSourceRef allows objects
 	//   in any namespaces.
-	// (Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.
 	// (Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
 	// +optional
-	dataSourceRef?: null | #TypedObjectReference @go(DataSourceRef,*TypedObjectReference) @protobuf(8,bytes,opt)
+	dataSourceRef?: #TypedObjectReference @go(DataSourceRef,*TypedObjectReference) @protobuf(8,bytes,opt)
 
 	// volumeAttributesClassName may be used to set the VolumeAttributesClass used by this claim.
 	// If specified, the CSI driver will create or update the volume with the attributes defined
 	// in the corresponding VolumeAttributesClass. This has a different purpose than storageClassName,
-	// it can be changed after the claim is created. An empty string value means that no VolumeAttributesClass
-	// will be applied to the claim but it's not allowed to reset this field to empty string once it is set.
-	// If unspecified and the PersistentVolumeClaim is unbound, the default VolumeAttributesClass
-	// will be set by the persistentvolume controller if it exists.
+	// it can be changed after the claim is created. An empty string or nil value indicates that no
+	// VolumeAttributesClass will be applied to the claim. If the claim enters an Infeasible error state,
+	// this field can be reset to its previous value (including nil) to cancel the modification.
 	// If the resource referred to by volumeAttributesClass does not exist, this PersistentVolumeClaim will be
 	// set to a Pending state, as reflected by the modifyVolumeStatus field, until such as a resource
 	// exists.
 	// More info: https://kubernetes.io/docs/concepts/storage/volume-attributes-classes/
-	// (Beta) Using this field requires the VolumeAttributesClass feature gate to be enabled (off by default).
 	// +featureGate=VolumeAttributesClass
 	// +optional
-	volumeAttributesClassName?: null | string @go(VolumeAttributesClassName,*string) @protobuf(9,bytes,opt)
+	volumeAttributesClassName?: string @go(VolumeAttributesClassName,*string) @protobuf(9,bytes,opt)
 }
 
 // TypedObjectReference contains enough information to let you locate the typed referenced object
 #TypedObjectReference: {
-	// APIGroup is the group for the resource being referenced.
+
+	// apiGroup is the group for the resource being referenced.
 	// If APIGroup is not specified, the specified Kind must be in the core API group.
 	// For any other third-party types, APIGroup is required.
 	// +optional
-	apiGroup?: null | string @go(APIGroup,*string) @protobuf(1,bytes,opt)
+	apiGroup?: string @go(APIGroup,*string) @protobuf(1,bytes,opt)
 
-	// Kind is the type of resource being referenced
+	// kind is the type of resource being referenced
+	// +required
 	kind: string @go(Kind) @protobuf(2,bytes,opt)
 
-	// Name is the name of resource being referenced
+	// name is the name of resource being referenced
+	// +required
 	name: string @go(Name) @protobuf(3,bytes,opt)
 
-	// Namespace is the namespace of resource being referenced
+	// namespace is the namespace of resource being referenced
 	// Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.
 	// (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
 	// +featureGate=CrossNamespaceVolumeDataSource
 	// +optional
-	namespace?: null | string @go(Namespace,*string) @protobuf(4,bytes,opt)
+	namespace?: string @go(Namespace,*string) @protobuf(4,bytes,opt)
 }
 
 // PersistentVolumeClaimConditionType defines the condition of PV claim.
 // Valid values are:
 //   - "Resizing", "FileSystemResizePending"
 //
-// If RecoverVolumeExpansionFailure feature gate is enabled, then following additional values can be expected:
+// The following additional values can be expected:
 //   - "ControllerResizeError", "NodeResizeError"
 //
 // If VolumeAttributesClass feature gate is enabled, then following additional values can be expected:
@@ -719,11 +766,12 @@ import (
 
 #enumPersistentVolumeClaimConditionType:
 	#PersistentVolumeClaimResizing |
-	#PersistentVolumeClaimFileSystemResizePending |
-	#PersistentVolumeClaimControllerResizeError |
-	#PersistentVolumeClaimNodeResizeError |
-	#PersistentVolumeClaimVolumeModifyVolumeError |
-	#PersistentVolumeClaimVolumeModifyingVolume
+		#PersistentVolumeClaimFileSystemResizePending |
+		#PersistentVolumeClaimControllerResizeError |
+		#PersistentVolumeClaimNodeResizeError |
+		#PersistentVolumeClaimVolumeModifyVolumeError |
+		#PersistentVolumeClaimVolumeModifyingVolume |
+		#PersistentVolumeClaimUnused
 
 // PersistentVolumeClaimResizing - a user trigger resize of pvc has been started
 #PersistentVolumeClaimResizing: #PersistentVolumeClaimConditionType & "Resizing"
@@ -743,7 +791,19 @@ import (
 // Volume is being modified
 #PersistentVolumeClaimVolumeModifyingVolume: #PersistentVolumeClaimConditionType & "ModifyingVolume"
 
+// PersistentVolumeClaimUnused indicates whether the PVC is currently not in use by any Pod.
+// When status is True, the PVC is not referenced by any non-terminal Pod.
+// The lastTransitionTime indicates when the PVC last transitioned to being unused.
+//
+// Both in-use time and unused time duration indicated by this condition may be shorter or
+// slightly longer than actual in-use time or unused time because of processing delays or
+// when this feature was enabled in the cluster.
+//
+// Requires PersistentVolumeClaimUnusedSinceTime beta featuregate
+#PersistentVolumeClaimUnused: #PersistentVolumeClaimConditionType & "Unused"
+
 // +enum
+// +k8s:validation-gen-nolint
 // When a controller receives persistentvolume claim update with ClaimResourceStatus for a resource
 // that it does not recognizes, then it should ignore that update and let other controllers
 // handle it.
@@ -751,10 +811,10 @@ import (
 
 #enumClaimResourceStatus:
 	#PersistentVolumeClaimControllerResizeInProgress |
-	#PersistentVolumeClaimControllerResizeInfeasible |
-	#PersistentVolumeClaimNodeResizePending |
-	#PersistentVolumeClaimNodeResizeInProgress |
-	#PersistentVolumeClaimNodeResizeInfeasible
+		#PersistentVolumeClaimControllerResizeInfeasible |
+		#PersistentVolumeClaimNodeResizePending |
+		#PersistentVolumeClaimNodeResizeInProgress |
+		#PersistentVolumeClaimNodeResizeInfeasible
 
 // State set when resize controller starts resizing the volume in control-plane.
 #PersistentVolumeClaimControllerResizeInProgress: #ClaimResourceStatus & "ControllerResizeInProgress"
@@ -776,13 +836,14 @@ import (
 #PersistentVolumeClaimNodeResizeInfeasible: #ClaimResourceStatus & "NodeResizeInfeasible"
 
 // +enum
+// +k8s:validation-gen-nolint
 // New statuses can be added in the future. Consumers should check for unknown statuses and fail appropriately
 #PersistentVolumeClaimModifyVolumeStatus: string // #enumPersistentVolumeClaimModifyVolumeStatus
 
 #enumPersistentVolumeClaimModifyVolumeStatus:
 	#PersistentVolumeClaimModifyVolumePending |
-	#PersistentVolumeClaimModifyVolumeInProgress |
-	#PersistentVolumeClaimModifyVolumeInfeasible
+		#PersistentVolumeClaimModifyVolumeInProgress |
+		#PersistentVolumeClaimModifyVolumeInfeasible
 
 // Pending indicates that the PersistentVolumeClaim cannot be modified due to unmet requirements, such as
 // the specified VolumeAttributesClass not existing
@@ -797,7 +858,9 @@ import (
 
 // ModifyVolumeStatus represents the status object of ControllerModifyVolume operation
 #ModifyVolumeStatus: {
+
 	// targetVolumeAttributesClassName is the name of the VolumeAttributesClass the PVC currently being reconciled
+	// +optional
 	targetVolumeAttributesClassName?: string @go(TargetVolumeAttributesClassName) @protobuf(1,bytes,opt)
 
 	// status is the status of the ControllerModifyVolume operation. It can be in any of following states:
@@ -810,16 +873,18 @@ import (
 	//   Infeasible indicates that the request has been rejected as invalid by the CSI driver. To
 	// 	  resolve the error, a valid VolumeAttributesClass needs to be specified.
 	// Note: New statuses can be added in the future. Consumers should check for unknown statuses and fail appropriately.
-	status: #PersistentVolumeClaimModifyVolumeStatus @go(Status) @protobuf(2,bytes,opt,casttype=PersistentVolumeClaimModifyVolumeStatus)
+	// +optional
+	status?: #PersistentVolumeClaimModifyVolumeStatus @go(Status) @protobuf(2,bytes,opt,casttype=PersistentVolumeClaimModifyVolumeStatus)
 }
 
 // PersistentVolumeClaimCondition contains details about state of pvc
 #PersistentVolumeClaimCondition: {
-	// Type is the type of the condition.
+
+	// type is the type of the condition.
 	// More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=set%20to%20%27ResizeStarted%27.-,PersistentVolumeClaimCondition,-contains%20details%20about
 	type: #PersistentVolumeClaimConditionType @go(Type) @protobuf(1,bytes,opt,casttype=PersistentVolumeClaimConditionType)
 
-	// Status is the status of the condition.
+	// status is the status of the condition.
 	// Can be True, False, Unknown.
 	// More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=state%20of%20pvc-,conditions.status,-(string)%2C%20required
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
@@ -843,8 +908,103 @@ import (
 	message?: string @go(Message) @protobuf(6,bytes,opt)
 }
 
+// VolumeHealthStatusType describes the health status category of a volume.
+// +enum
+// +k8s:enum
+#VolumeHealthStatusType: string // #enumVolumeHealthStatusType
+
+#enumVolumeHealthStatusType:
+	#VolumeHealthUnknown |
+		#VolumeHealthInaccessible |
+		#VolumeHealthDataLoss |
+		#VolumeHealthDegraded |
+		#VolumeHealthHealthy
+
+// VolumeHealthUnknown indicates that the driver reported an unknown health status, or a status
+// Kubernetes does not recognize. The volume must not be considered healthy.
+#VolumeHealthUnknown: #VolumeHealthStatusType & "Unknown"
+
+// VolumeHealthInaccessible indicates the volume cannot be accessed.
+#VolumeHealthInaccessible: #VolumeHealthStatusType & "Inaccessible"
+
+// VolumeHealthDataLoss indicates data loss has been detected on the volume.
+#VolumeHealthDataLoss: #VolumeHealthStatusType & "DataLoss"
+
+// VolumeHealthDegraded indicates the volume is functioning but with reduced capability.
+#VolumeHealthDegraded: #VolumeHealthStatusType & "Degraded"
+
+// VolumeHealthHealthy indicates the volume is healthy and there are no issues with it.
+#VolumeHealthHealthy: #VolumeHealthStatusType & "Healthy"
+
+// VolumeHealthCondition represents a health condition reported for a volume.
+// Both pod and PVC reuse this type to report volume health in their status fields.
+#VolumeHealthCondition: {
+
+	// status is the machine-parseable health category.
+	// Possible values are:
+	// - "Unknown": the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy.
+	// - "Inaccessible": the volume cannot be accessed.
+	// - "DataLoss": data loss has been detected on the volume.
+	// - "Degraded": the volume is functioning with reduced capability.
+	// - "Healthy": the volume is healthy.
+	//
+	// This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change.
+	// A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+	//
+	// A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status
+	// as unknown.
+	//
+	// A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting
+	// purposes.
+	// +required
+	// +k8s:required
+	status: #VolumeHealthStatusType @go(Status) @protobuf(1,bytes,opt,casttype=VolumeHealthStatusType)
+
+	// reason is a brief CamelCase machine-parseable reason.
+	// Together with status it forms the unique identity of a condition entry.
+	// Maximum permitted length of a reason is 256 bytes.
+	// +required
+	// +k8s:required
+	// +k8s:maxBytes=256
+	reason: string @go(Reason) @protobuf(2,bytes,opt)
+
+	// message is a human-readable description.
+	// Maximum permitted length of a message is 1024 bytes.
+	// +optional
+	// +k8s:optional
+	// +k8s:maxBytes=1024
+	message?: string @go(Message) @protobuf(3,bytes,opt)
+}
+
+// VolumeHealthStatus contains health information for a volume reported
+// by a CSI controller or node plugin.
+#VolumeHealthStatus: {
+
+	// healthConditions is the set of health conditions reported by
+	// a CSI plugin. At most 16 conditions may be reported.
+	// An empty list means the CSI driver either does not support volume health
+	// or has not reported it yet. If the driver supports volume health and the
+	// volume is healthy, a Healthy condition is reported.
+	// +optional
+	// +listType=map
+	// +listMapKey=status
+	// +listMapKey=reason
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=status
+	// +k8s:listMapKey=reason
+	// +k8s:maxItems=16
+	healthConditions?: [...#VolumeHealthCondition] @go(HealthConditions,[]VolumeHealthCondition) @protobuf(1,bytes,rep)
+
+	// lastTransitionTime is when the current set of (status, reason) pairs first appeared.
+	// lastTransitionTime remains unchanged when only message associated with healthConditions change.
+	// +optional
+	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(2,bytes,opt)
+}
+
 // PersistentVolumeClaimStatus is the current status of a persistent volume claim.
 #PersistentVolumeClaimStatus: {
+
 	// phase represents the current phase of PersistentVolumeClaim.
 	// +optional
 	phase?: #PersistentVolumeClaimPhase @go(Phase) @protobuf(1,bytes,opt,casttype=PersistentVolumeClaimPhase)
@@ -888,9 +1048,6 @@ import (
 	// should ignore the update for the purpose it was designed. For example - a controller that
 	// only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid
 	// resources associated with PVC.
-	//
-	// This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.
-	// +featureGate=RecoverVolumeExpansionFailure
 	// +optional
 	allocatedResources?: #ResourceList @go(AllocatedResources) @protobuf(5,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
@@ -927,36 +1084,40 @@ import (
 	// should ignore the update for the purpose it was designed. For example - a controller that
 	// only is responsible for resizing capacity of the volume, should ignore PVC updates that change other valid
 	// resources associated with PVC.
-	//
-	// This is an alpha field and requires enabling RecoverVolumeExpansionFailure feature.
-	// +featureGate=RecoverVolumeExpansionFailure
 	// +mapType=granular
 	// +optional
 	allocatedResourceStatuses?: {[string]: #ClaimResourceStatus} @go(AllocatedResourceStatuses,map[ResourceName]ClaimResourceStatus) @protobuf(7,bytes,rep)
 
 	// currentVolumeAttributesClassName is the current name of the VolumeAttributesClass the PVC is using.
 	// When unset, there is no VolumeAttributeClass applied to this PersistentVolumeClaim
-	// This is a beta field and requires enabling VolumeAttributesClass feature (off by default).
 	// +featureGate=VolumeAttributesClass
 	// +optional
-	currentVolumeAttributesClassName?: null | string @go(CurrentVolumeAttributesClassName,*string) @protobuf(8,bytes,opt)
+	currentVolumeAttributesClassName?: string @go(CurrentVolumeAttributesClassName,*string) @protobuf(8,bytes,opt)
 
 	// ModifyVolumeStatus represents the status object of ControllerModifyVolume operation.
 	// When this is unset, there is no ModifyVolume operation being attempted.
-	// This is a beta field and requires enabling VolumeAttributesClass feature (off by default).
 	// +featureGate=VolumeAttributesClass
 	// +optional
-	modifyVolumeStatus?: null | #ModifyVolumeStatus @go(ModifyVolumeStatus,*ModifyVolumeStatus) @protobuf(9,bytes,opt)
+	modifyVolumeStatus?: #ModifyVolumeStatus @go(ModifyVolumeStatus,*ModifyVolumeStatus) @protobuf(9,bytes,opt)
+
+	// healthStatus contains the latest controller-reported health information
+	// for the volume bound to this claim.
+	// This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
+	// +featureGate=CSIVolumeHealth
+	// +optional
+	// +k8s:optional
+	healthStatus?: #VolumeHealthStatus @go(HealthStatus,*VolumeHealthStatus) @protobuf(10,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #PersistentVolumeAccessMode: string // #enumPersistentVolumeAccessMode
 
 #enumPersistentVolumeAccessMode:
 	#ReadWriteOnce |
-	#ReadOnlyMany |
-	#ReadWriteMany |
-	#ReadWriteOncePod
+		#ReadOnlyMany |
+		#ReadWriteMany |
+		#ReadWriteOncePod
 
 // can be mounted in read/write mode to exactly 1 host
 #ReadWriteOnce: #PersistentVolumeAccessMode & "ReadWriteOnce"
@@ -972,14 +1133,15 @@ import (
 #ReadWriteOncePod: #PersistentVolumeAccessMode & "ReadWriteOncePod"
 
 // +enum
+// +k8s:validation-gen-nolint
 #PersistentVolumePhase: string // #enumPersistentVolumePhase
 
 #enumPersistentVolumePhase:
 	#VolumePending |
-	#VolumeAvailable |
-	#VolumeBound |
-	#VolumeReleased |
-	#VolumeFailed
+		#VolumeAvailable |
+		#VolumeBound |
+		#VolumeReleased |
+		#VolumeFailed
 
 // used for PersistentVolumes that are not available
 #VolumePending: #PersistentVolumePhase & "Pending"
@@ -1000,12 +1162,13 @@ import (
 #VolumeFailed: #PersistentVolumePhase & "Failed"
 
 // +enum
+// +k8s:validation-gen-nolint
 #PersistentVolumeClaimPhase: string // #enumPersistentVolumeClaimPhase
 
 #enumPersistentVolumeClaimPhase:
 	#ClaimPending |
-	#ClaimBound |
-	#ClaimLost
+		#ClaimBound |
+		#ClaimLost
 
 // used for PersistentVolumeClaims that are not yet bound
 #ClaimPending: #PersistentVolumeClaimPhase & "Pending"
@@ -1019,17 +1182,18 @@ import (
 #ClaimLost: #PersistentVolumeClaimPhase & "Lost"
 
 // +enum
+// +k8s:validation-gen-nolint
 #HostPathType: string // #enumHostPathType
 
 #enumHostPathType:
 	#HostPathUnset |
-	#HostPathDirectoryOrCreate |
-	#HostPathDirectory |
-	#HostPathFileOrCreate |
-	#HostPathFile |
-	#HostPathSocket |
-	#HostPathCharDev |
-	#HostPathBlockDev
+		#HostPathDirectoryOrCreate |
+		#HostPathDirectory |
+		#HostPathFileOrCreate |
+		#HostPathFile |
+		#HostPathSocket |
+		#HostPathCharDev |
+		#HostPathBlockDev
 
 // For backwards compatible, leave it empty if unset
 #HostPathUnset: #HostPathType & ""
@@ -1060,21 +1224,24 @@ import (
 // Represents a host path mapped into a pod.
 // Host path volumes do not support ownership management or SELinux relabeling.
 #HostPathVolumeSource: {
+
 	// path of the directory on the host.
 	// If the path is a symlink, it will follow the link to the real path.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath
+	// +required
 	path: string @go(Path) @protobuf(1,bytes,opt)
 
 	// type for HostPath Volume
 	// Defaults to ""
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath
 	// +optional
-	type?: null | #HostPathType @go(Type,*HostPathType) @protobuf(2,bytes,opt)
+	type?: #HostPathType @go(Type,*HostPathType) @protobuf(2,bytes,opt)
 }
 
 // Represents an empty directory for a pod.
 // Empty directory volumes support ownership management and SELinux relabeling.
 #EmptyDirVolumeSource: {
+
 	// medium represents what type of storage medium should back this directory.
 	// The default is "" which means to use the node's default medium.
 	// Must be an empty string (default) or Memory.
@@ -1089,18 +1256,32 @@ import (
 	// The default is nil which means that the limit is undefined.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
 	// +optional
-	sizeLimit?: null | resource.#Quantity @go(SizeLimit,*resource.Quantity) @protobuf(2,bytes,opt)
+	sizeLimit?: resource.#Quantity @go(SizeLimit,*resource.Quantity) @protobuf(2,bytes,opt)
+
+	// mode specifies the permission bits for the emptyDir directory, in numeric
+	// notation (e.g., 0755, 01777). Must be a value between 0000 and 01777.
+	// If not specified, defaults to 0777.
+	// This might be in conflict with other options that affect the file
+	// mode, like fsGroup. If fsGroup is specified, the fsGroup permissions
+	// will override the mode specified here.
+	// This field has no effect on Windows.
+	// This field is alpha and requires EmptyDirVolumeMode featuregate to be enabled.
+	// +featureGate=EmptyDirVolumeMode
+	// +optional
+	mode?: int32 @go(Mode,*int32) @protobuf(3,varint,opt)
 }
 
 // Represents a Glusterfs mount that lasts the lifetime of a pod.
 // Glusterfs volumes do not support ownership management or SELinux relabeling.
 #GlusterfsVolumeSource: {
+
 	// endpoints is the endpoint name that details Glusterfs topology.
-	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
+	// +required
 	endpoints: string @go(EndpointsName) @protobuf(1,bytes,opt)
 
 	// path is the Glusterfs volume path.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
+	// +required
 	path: string @go(Path) @protobuf(2,bytes,opt)
 
 	// readOnly here will force the Glusterfs volume to be mounted with read-only permissions.
@@ -1113,12 +1294,15 @@ import (
 // Represents a Glusterfs mount that lasts the lifetime of a pod.
 // Glusterfs volumes do not support ownership management or SELinux relabeling.
 #GlusterfsPersistentVolumeSource: {
+
 	// endpoints is the endpoint name that details Glusterfs topology.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
+	// +required
 	endpoints: string @go(EndpointsName) @protobuf(1,bytes,opt)
 
 	// path is the Glusterfs volume path.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
+	// +required
 	path: string @go(Path) @protobuf(2,bytes,opt)
 
 	// readOnly here will force the Glusterfs volume to be mounted with read-only permissions.
@@ -1131,19 +1315,22 @@ import (
 	// If this field is empty, the EndpointNamespace defaults to the same namespace as the bound PVC.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
 	// +optional
-	endpointsNamespace?: null | string @go(EndpointsNamespace,*string) @protobuf(4,bytes,opt)
+	endpointsNamespace?: string @go(EndpointsNamespace,*string) @protobuf(4,bytes,opt)
 }
 
 // Represents a Rados Block Device mount that lasts the lifetime of a pod.
 // RBD volumes support ownership management and SELinux relabeling.
 #RBDVolumeSource: {
+
 	// monitors is a collection of Ceph monitors.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +listType=atomic
+	// +required
 	monitors: [...string] @go(CephMonitors,[]string) @protobuf(1,bytes,rep)
 
 	// image is the rados image name.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
+	// +required
 	image: string @go(RBDImage) @protobuf(2,bytes,opt)
 
 	// fsType is the filesystem type of the volume that you want to mount.
@@ -1180,7 +1367,7 @@ import (
 	// Default is nil.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(7,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(7,bytes,opt)
 
 	// readOnly here will force the ReadOnly setting in VolumeMounts.
 	// Defaults to false.
@@ -1192,13 +1379,16 @@ import (
 // Represents a Rados Block Device mount that lasts the lifetime of a pod.
 // RBD volumes support ownership management and SELinux relabeling.
 #RBDPersistentVolumeSource: {
+
 	// monitors is a collection of Ceph monitors.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +listType=atomic
+	// +required
 	monitors: [...string] @go(CephMonitors,[]string) @protobuf(1,bytes,rep)
 
 	// image is the rados image name.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
+	// +required
 	image: string @go(RBDImage) @protobuf(2,bytes,opt)
 
 	// fsType is the filesystem type of the volume that you want to mount.
@@ -1235,7 +1425,7 @@ import (
 	// Default is nil.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +optional
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(7,bytes,opt)
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(7,bytes,opt)
 
 	// readOnly here will force the ReadOnly setting in VolumeMounts.
 	// Defaults to false.
@@ -1249,8 +1439,10 @@ import (
 // The volume must also be in the same region as the kubelet.
 // Cinder volumes support ownership management and SELinux relabeling.
 #CinderVolumeSource: {
+
 	// volumeID used to identify the volume in cinder.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+	// +required
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
 
 	// fsType is the filesystem type to mount.
@@ -1269,7 +1461,7 @@ import (
 	// secretRef is optional: points to a secret object containing parameters used to connect
 	// to OpenStack.
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(4,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(4,bytes,opt)
 }
 
 // Represents a cinder volume resource in Openstack.
@@ -1277,8 +1469,10 @@ import (
 // The volume must also be in the same region as the kubelet.
 // Cinder volumes support ownership management and SELinux relabeling.
 #CinderPersistentVolumeSource: {
+
 	// volumeID used to identify the volume in cinder.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+	// +required
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
 
 	// fsType Filesystem type to mount.
@@ -1297,15 +1491,17 @@ import (
 	// secretRef is Optional: points to a secret object containing parameters used to connect
 	// to OpenStack.
 	// +optional
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(4,bytes,opt)
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(4,bytes,opt)
 }
 
 // Represents a Ceph Filesystem mount that lasts the lifetime of a pod
 // Cephfs volumes do not support ownership management or SELinux relabeling.
 #CephFSVolumeSource: {
+
 	// monitors is Required: Monitors is a collection of Ceph monitors
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +listType=atomic
+	// +required
 	monitors: [...string] @go(Monitors,[]string) @protobuf(1,bytes,rep)
 
 	// path is Optional: Used as the mounted root, rather than the full Ceph tree, default is /
@@ -1325,7 +1521,7 @@ import (
 	// secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty.
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
 
 	// readOnly is Optional: Defaults to false (read/write). ReadOnly here will force
 	// the ReadOnly setting in VolumeMounts.
@@ -1338,6 +1534,7 @@ import (
 // in any namespace
 // +structType=atomic
 #SecretReference: {
+
 	// name is unique within a namespace to reference a secret resource.
 	// +optional
 	name?: string @go(Name) @protobuf(1,bytes,opt)
@@ -1350,9 +1547,11 @@ import (
 // Represents a Ceph Filesystem mount that lasts the lifetime of a pod
 // Cephfs volumes do not support ownership management or SELinux relabeling.
 #CephFSPersistentVolumeSource: {
+
 	// monitors is Required: Monitors is a collection of Ceph monitors
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +listType=atomic
+	// +required
 	monitors: [...string] @go(Monitors,[]string) @protobuf(1,bytes,rep)
 
 	// path is Optional: Used as the mounted root, rather than the full Ceph tree, default is /
@@ -1372,7 +1571,7 @@ import (
 	// secretRef is Optional: SecretRef is reference to the authentication secret for User, default is empty.
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +optional
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(5,bytes,opt)
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(5,bytes,opt)
 
 	// readOnly is Optional: Defaults to false (read/write). ReadOnly here will force
 	// the ReadOnly setting in VolumeMounts.
@@ -1385,6 +1584,7 @@ import (
 // One and only one of datasetName and datasetUUID should be set.
 // Flocker volumes do not support ownership management or SELinux relabeling.
 #FlockerVolumeSource: {
+
 	// datasetName is Name of the dataset stored as metadata -> name on the dataset for Flocker
 	// should be considered as deprecated
 	// +optional
@@ -1400,9 +1600,9 @@ import (
 
 #enumStorageMedium:
 	#StorageMediumDefault |
-	#StorageMediumMemory |
-	#StorageMediumHugePages |
-	#StorageMediumHugePagesPrefix
+		#StorageMediumMemory |
+		#StorageMediumHugePages |
+		#StorageMediumHugePagesPrefix
 
 #StorageMediumDefault:         #StorageMedium & ""
 #StorageMediumMemory:          #StorageMedium & "Memory"
@@ -1411,12 +1611,13 @@ import (
 
 // Protocol defines network protocols supported for things like container ports.
 // +enum
+// +k8s:validation-gen-nolint
 #Protocol: string // #enumProtocol
 
 #enumProtocol:
 	#ProtocolTCP |
-	#ProtocolUDP |
-	#ProtocolSCTP
+		#ProtocolUDP |
+		#ProtocolSCTP
 
 // ProtocolTCP is the TCP protocol.
 #ProtocolTCP: #Protocol & "TCP"
@@ -1434,8 +1635,10 @@ import (
 // can only be mounted as read/write once or read-only many times. GCE
 // PDs support ownership management and SELinux relabeling.
 #GCEPersistentDiskVolumeSource: {
+
 	// pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+	// +required
 	pdName: string @go(PDName) @protobuf(1,bytes,opt)
 
 	// fsType is filesystem type of the volume that you want to mount.
@@ -1464,12 +1667,15 @@ import (
 // Represents a Quobyte mount that lasts the lifetime of a pod.
 // Quobyte volumes do not support ownership management or SELinux relabeling.
 #QuobyteVolumeSource: {
+
 	// registry represents a single or multiple Quobyte Registry services
 	// specified as a string as host:port pair (multiple entries are separated with commas)
 	// which acts as the central registry for volumes
+	// +required
 	registry: string @go(Registry) @protobuf(1,bytes,opt)
 
 	// volume is a string that references an already created Quobyte volume by name.
+	// +required
 	volume: string @go(Volume) @protobuf(2,bytes,opt)
 
 	// readOnly here will force the Quobyte volume to be mounted with read-only permissions.
@@ -1496,7 +1702,9 @@ import (
 // FlexPersistentVolumeSource represents a generic persistent volume resource that is
 // provisioned/attached using an exec based plugin.
 #FlexPersistentVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
+	// +required
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
 	// fsType is the Filesystem type to mount.
@@ -1511,7 +1719,7 @@ import (
 	// contains more than one secret, all secrets are passed to the plugin
 	// scripts.
 	// +optional
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(3,bytes,opt)
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(3,bytes,opt)
 
 	// readOnly is Optional: defaults to false (read/write). ReadOnly here will force
 	// the ReadOnly setting in VolumeMounts.
@@ -1526,7 +1734,9 @@ import (
 // FlexVolume represents a generic volume resource that is
 // provisioned/attached using an exec based plugin.
 #FlexVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
+	// +required
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
 	// fsType is the filesystem type to mount.
@@ -1541,7 +1751,7 @@ import (
 	// contains more than one secret, all secrets are passed to the plugin
 	// scripts.
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(3,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(3,bytes,opt)
 
 	// readOnly is Optional: defaults to false (read/write). ReadOnly here will force
 	// the ReadOnly setting in VolumeMounts.
@@ -1560,8 +1770,10 @@ import (
 // can only be mounted as read/write once. AWS EBS volumes support
 // ownership management and SELinux relabeling.
 #AWSElasticBlockStoreVolumeSource: {
+
 	// volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume).
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+	// +required
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
 
 	// fsType is the filesystem type of the volume that you want to mount.
@@ -1589,11 +1801,13 @@ import (
 // Git repo volumes do not support ownership management.
 // Git repo volumes support SELinux relabeling.
 //
-// DEPRECATED: GitRepo is deprecated. To provision a container with a git repo, mount an
+// Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an
 // EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir
 // into the Pod's container.
 #GitRepoVolumeSource: {
+
 	// repository is the URL
+	// +required
 	repository: string @go(Repository) @protobuf(1,bytes,opt)
 
 	// revision is the commit hash for the specified revision.
@@ -1614,6 +1828,7 @@ import (
 // as files using the keys in the Data field as the file names.
 // Secret volumes support ownership management and SELinux relabeling.
 #SecretVolumeSource: {
+
 	// secretName is the name of the secret in the pod's namespace to use.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#secret
 	// +optional
@@ -1638,11 +1853,18 @@ import (
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	defaultMode?: null | int32 @go(DefaultMode,*int32) @protobuf(3,bytes,opt)
+	defaultMode?: int32 @go(DefaultMode,*int32) @protobuf(3,bytes,opt)
 
 	// optional field specify whether the Secret or its keys must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(4,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(4,varint,opt)
+
+	// defaultUser is Optional: The owner UID of the created files by default.
+	// The defaultUser field is only used as a fallback when the item-level user field is unset.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	defaultUser?: int64 @go(DefaultUser,*int64) @protobuf(5,varint,opt)
 }
 
 #SecretVolumeSourceDefaultMode: int32 & 0o644
@@ -1669,18 +1891,21 @@ import (
 
 	// optional field specify whether the Secret or its key must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(4,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(4,varint,opt)
 }
 
 // Represents an NFS mount that lasts the lifetime of a pod.
 // NFS volumes do not support ownership management or SELinux relabeling.
 #NFSVolumeSource: {
+
 	// server is the hostname or IP address of the NFS server.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
+	// +required
 	server: string @go(Server) @protobuf(1,bytes,opt)
 
 	// path that is exported by the NFS server.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
+	// +required
 	path: string @go(Path) @protobuf(2,bytes,opt)
 
 	// readOnly here will force the NFS export to be mounted with read-only permissions.
@@ -1694,15 +1919,19 @@ import (
 // ISCSI volumes can only be mounted as read/write once.
 // ISCSI volumes support ownership management and SELinux relabeling.
 #ISCSIVolumeSource: {
+
 	// targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port
 	// is other than default (typically TCP ports 860 and 3260).
+	// +required
 	targetPortal: string @go(TargetPortal) @protobuf(1,bytes,opt)
 
 	// iqn is the target iSCSI Qualified Name.
+	// +required
 	iqn: string @go(IQN) @protobuf(2,bytes,opt)
 
 	// lun represents iSCSI Target Lun number.
-	lun: int32 @go(Lun) @protobuf(3,varint,opt)
+	// +optional
+	lun?: int32 @go(Lun) @protobuf(3,varint,opt)
 
 	// iscsiInterface is the interface Name that uses an iSCSI transport.
 	// Defaults to 'default' (tcp).
@@ -1739,28 +1968,32 @@ import (
 
 	// secretRef is the CHAP Secret for iSCSI target and initiator authentication
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(10,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(10,bytes,opt)
 
 	// initiatorName is the custom iSCSI Initiator Name.
 	// If initiatorName is specified with iscsiInterface simultaneously, new iSCSI interface
 	// <target portal>:<volume name> will be created for the connection.
 	// +optional
-	initiatorName?: null | string @go(InitiatorName,*string) @protobuf(12,bytes,opt)
+	initiatorName?: string @go(InitiatorName,*string) @protobuf(12,bytes,opt)
 }
 
 // ISCSIPersistentVolumeSource represents an ISCSI disk.
 // ISCSI volumes can only be mounted as read/write once.
 // ISCSI volumes support ownership management and SELinux relabeling.
 #ISCSIPersistentVolumeSource: {
+
 	// targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port
 	// is other than default (typically TCP ports 860 and 3260).
+	// +required
 	targetPortal: string @go(TargetPortal) @protobuf(1,bytes,opt)
 
 	// iqn is Target iSCSI Qualified Name.
+	// +required
 	iqn: string @go(IQN) @protobuf(2,bytes,opt)
 
 	// lun is iSCSI Target Lun number.
-	lun: int32 @go(Lun) @protobuf(3,varint,opt)
+	// +optional
+	lun?: int32 @go(Lun) @protobuf(3,varint,opt)
 
 	// iscsiInterface is the interface Name that uses an iSCSI transport.
 	// Defaults to 'default' (tcp).
@@ -1797,19 +2030,20 @@ import (
 
 	// secretRef is the CHAP Secret for iSCSI target and initiator authentication
 	// +optional
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(10,bytes,opt)
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(10,bytes,opt)
 
 	// initiatorName is the custom iSCSI Initiator Name.
 	// If initiatorName is specified with iscsiInterface simultaneously, new iSCSI interface
 	// <target portal>:<volume name> will be created for the connection.
 	// +optional
-	initiatorName?: null | string @go(InitiatorName,*string) @protobuf(12,bytes,opt)
+	initiatorName?: string @go(InitiatorName,*string) @protobuf(12,bytes,opt)
 }
 
 // Represents a Fibre Channel volume.
 // Fibre Channel volumes can only be mounted as read/write once.
 // Fibre Channel volumes support ownership management and SELinux relabeling.
 #FCVolumeSource: {
+
 	// targetWWNs is Optional: FC target worldwide names (WWNs)
 	// +optional
 	// +listType=atomic
@@ -1817,7 +2051,7 @@ import (
 
 	// lun is Optional: FC target lun number
 	// +optional
-	lun?: null | int32 @go(Lun,*int32) @protobuf(2,varint,opt)
+	lun?: int32 @go(Lun,*int32) @protobuf(2,varint,opt)
 
 	// fsType is the filesystem type to mount.
 	// Must be a filesystem type supported by the host operating system.
@@ -1840,10 +2074,13 @@ import (
 
 // AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
 #AzureFileVolumeSource: {
+
 	// secretName is the  name of secret that contains Azure Storage Account Name and Key
+	// +required
 	secretName: string @go(SecretName) @protobuf(1,bytes,opt)
 
 	// shareName is the azure share Name
+	// +required
 	shareName: string @go(ShareName) @protobuf(2,bytes,opt)
 
 	// readOnly defaults to false (read/write). ReadOnly here will force
@@ -1854,10 +2091,13 @@ import (
 
 // AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
 #AzureFilePersistentVolumeSource: {
+
 	// secretName is the name of secret that contains Azure Storage Account Name and Key
+	// +required
 	secretName: string @go(SecretName) @protobuf(1,bytes,opt)
 
 	// shareName is the azure Share Name
+	// +required
 	shareName: string @go(ShareName) @protobuf(2,bytes,opt)
 
 	// readOnly defaults to false (read/write). ReadOnly here will force
@@ -1868,12 +2108,14 @@ import (
 	// secretNamespace is the namespace of the secret that contains Azure Storage Account Name and Key
 	// default is the same as the Pod
 	// +optional
-	secretNamespace?: null | string @go(SecretNamespace,*string) @protobuf(4,bytes,opt)
+	secretNamespace?: string @go(SecretNamespace,*string) @protobuf(4,bytes,opt)
 }
 
 // Represents a vSphere volume resource.
 #VsphereVirtualDiskVolumeSource: {
+
 	// volumePath is the path that identifies vSphere volume vmdk
+	// +required
 	volumePath: string @go(VolumePath) @protobuf(1,bytes,opt)
 
 	// fsType is filesystem type to mount.
@@ -1893,30 +2135,35 @@ import (
 
 // Represents a Photon Controller persistent disk resource.
 #PhotonPersistentDiskVolumeSource: {
+
 	// pdID is the ID that identifies Photon Controller persistent disk
+	// +required
 	pdID: string @go(PdID) @protobuf(1,bytes,opt)
 
 	// fsType is the filesystem type to mount.
 	// Must be a filesystem type supported by the host operating system.
 	// Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.
+	// +optional
 	fsType?: string @go(FSType) @protobuf(2,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #AzureDataDiskCachingMode: string // #enumAzureDataDiskCachingMode
 
 #enumAzureDataDiskCachingMode:
 	#AzureDataDiskCachingNone |
-	#AzureDataDiskCachingReadOnly |
-	#AzureDataDiskCachingReadWrite
+		#AzureDataDiskCachingReadOnly |
+		#AzureDataDiskCachingReadWrite
 
 // +enum
+// +k8s:validation-gen-nolint
 #AzureDataDiskKind: string // #enumAzureDataDiskKind
 
 #enumAzureDataDiskKind:
 	#AzureSharedBlobDisk |
-	#AzureDedicatedBlobDisk |
-	#AzureManagedDisk
+		#AzureDedicatedBlobDisk |
+		#AzureManagedDisk
 
 #AzureDataDiskCachingNone:      #AzureDataDiskCachingMode & "None"
 #AzureDataDiskCachingReadOnly:  #AzureDataDiskCachingMode & "ReadOnly"
@@ -1927,43 +2174,50 @@ import (
 
 // AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
 #AzureDiskVolumeSource: {
+
 	// diskName is the Name of the data disk in the blob storage
+	// +required
 	diskName: string @go(DiskName) @protobuf(1,bytes,opt)
 
 	// diskURI is the URI of data disk in the blob storage
+	// +required
 	diskURI: string @go(DataDiskURI) @protobuf(2,bytes,opt)
 
 	// cachingMode is the Host Caching mode: None, Read Only, Read Write.
 	// +optional
 	// +default=ref(AzureDataDiskCachingReadWrite)
-	cachingMode?: null | #AzureDataDiskCachingMode @go(CachingMode,*AzureDataDiskCachingMode) @protobuf(3,bytes,opt,casttype=AzureDataDiskCachingMode)
+	cachingMode?: #AzureDataDiskCachingMode @go(CachingMode,*AzureDataDiskCachingMode) @protobuf(3,bytes,opt,casttype=AzureDataDiskCachingMode)
 
 	// fsType is Filesystem type to mount.
 	// Must be a filesystem type supported by the host operating system.
 	// Ex. "ext4", "xfs", "ntfs". Implicitly inferred to be "ext4" if unspecified.
 	// +optional
 	// +default="ext4"
-	fsType?: null | string @go(FSType,*string) @protobuf(4,bytes,opt)
+	fsType?: string @go(FSType,*string) @protobuf(4,bytes,opt)
 
 	// readOnly Defaults to false (read/write). ReadOnly here will force
 	// the ReadOnly setting in VolumeMounts.
 	// +optional
 	// +default=false
-	readOnly?: null | bool @go(ReadOnly,*bool) @protobuf(5,varint,opt)
+	readOnly?: bool @go(ReadOnly,*bool) @protobuf(5,varint,opt)
 
 	// kind expected values are Shared: multiple blob disks per storage account  Dedicated: single blob disk per storage account  Managed: azure managed data disk (only in managed availability set). defaults to shared
 	// +default=ref(AzureSharedBlobDisk)
-	kind?: null | #AzureDataDiskKind @go(Kind,*AzureDataDiskKind) @protobuf(6,bytes,opt,casttype=AzureDataDiskKind)
+	// +optional
+	kind?: #AzureDataDiskKind @go(Kind,*AzureDataDiskKind) @protobuf(6,bytes,opt,casttype=AzureDataDiskKind)
 }
 
 // PortworxVolumeSource represents a Portworx volume resource.
 #PortworxVolumeSource: {
+
 	// volumeID uniquely identifies a Portworx volume
+	// +required
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
 
-	// fSType represents the filesystem type to mount
+	// fsType represents the filesystem type to mount
 	// Must be a filesystem type supported by the host operating system.
 	// Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
+	// +optional
 	fsType?: string @go(FSType) @protobuf(2,bytes,opt)
 
 	// readOnly defaults to false (read/write). ReadOnly here will force
@@ -1974,15 +2228,19 @@ import (
 
 // ScaleIOVolumeSource represents a persistent ScaleIO volume
 #ScaleIOVolumeSource: {
+
 	// gateway is the host address of the ScaleIO API Gateway.
+	// +required
 	gateway: string @go(Gateway) @protobuf(1,bytes,opt)
 
 	// system is the name of the storage system as configured in ScaleIO.
+	// +required
 	system: string @go(System) @protobuf(2,bytes,opt)
 
 	// secretRef references to the secret for ScaleIO user and other
 	// sensitive information. If this is not provided, Login operation will fail.
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(3,bytes,opt)
+	// +optional
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(3,bytes,opt)
 
 	// sslEnabled Flag enable/disable SSL communication with Gateway, default false
 	// +optional
@@ -2004,7 +2262,8 @@ import (
 
 	// volumeName is the name of a volume already created in the ScaleIO system
 	// that is associated with this volume source.
-	volumeName?: string @go(VolumeName) @protobuf(8,bytes,opt)
+	// +required
+	volumeName: string @go(VolumeName) @protobuf(8,bytes,opt)
 
 	// fsType is the filesystem type to mount.
 	// Must be a filesystem type supported by the host operating system.
@@ -2022,15 +2281,19 @@ import (
 
 // ScaleIOPersistentVolumeSource represents a persistent ScaleIO volume
 #ScaleIOPersistentVolumeSource: {
+
 	// gateway is the host address of the ScaleIO API Gateway.
+	// +required
 	gateway: string @go(Gateway) @protobuf(1,bytes,opt)
 
 	// system is the name of the storage system as configured in ScaleIO.
+	// +required
 	system: string @go(System) @protobuf(2,bytes,opt)
 
 	// secretRef references to the secret for ScaleIO user and other
 	// sensitive information. If this is not provided, Login operation will fail.
-	secretRef?: null | #SecretReference @go(SecretRef,*SecretReference) @protobuf(3,bytes,opt)
+	// +optional
+	secretRef?: #SecretReference @go(SecretRef,*SecretReference) @protobuf(3,bytes,opt)
 
 	// sslEnabled is the flag to enable/disable SSL communication with Gateway, default false
 	// +optional
@@ -2052,7 +2315,8 @@ import (
 
 	// volumeName is the name of a volume already created in the ScaleIO system
 	// that is associated with this volume source.
-	volumeName?: string @go(VolumeName) @protobuf(8,bytes,opt)
+	// +required
+	volumeName: string @go(VolumeName) @protobuf(8,bytes,opt)
 
 	// fsType is the filesystem type to mount.
 	// Must be a filesystem type supported by the host operating system.
@@ -2070,9 +2334,11 @@ import (
 
 // Represents a StorageOS persistent volume resource.
 #StorageOSVolumeSource: {
+
 	// volumeName is the human-readable name of the StorageOS volume.  Volume
 	// names are only unique within a namespace.
-	volumeName?: string @go(VolumeName) @protobuf(1,bytes,opt)
+	// +required
+	volumeName: string @go(VolumeName) @protobuf(1,bytes,opt)
 
 	// volumeNamespace specifies the scope of the volume within StorageOS.  If no
 	// namespace is specified then the Pod's namespace will be used.  This allows the
@@ -2097,14 +2363,16 @@ import (
 	// secretRef specifies the secret to use for obtaining the StorageOS API
 	// credentials.  If not specified, default values will be attempted.
 	// +optional
-	secretRef?: null | #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
+	secretRef?: #LocalObjectReference @go(SecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
 }
 
 // Represents a StorageOS persistent volume resource.
 #StorageOSPersistentVolumeSource: {
+
 	// volumeName is the human-readable name of the StorageOS volume.  Volume
 	// names are only unique within a namespace.
-	volumeName?: string @go(VolumeName) @protobuf(1,bytes,opt)
+	// +required
+	volumeName: string @go(VolumeName) @protobuf(1,bytes,opt)
 
 	// volumeNamespace specifies the scope of the volume within StorageOS.  If no
 	// namespace is specified then the Pod's namespace will be used.  This allows the
@@ -2129,7 +2397,7 @@ import (
 	// secretRef specifies the secret to use for obtaining the StorageOS API
 	// credentials.  If not specified, default values will be attempted.
 	// +optional
-	secretRef?: null | #ObjectReference @go(SecretRef,*ObjectReference) @protobuf(5,bytes,opt)
+	secretRef?: #ObjectReference @go(SecretRef,*ObjectReference) @protobuf(5,bytes,opt)
 }
 
 // Adapts a ConfigMap into a volume.
@@ -2160,11 +2428,18 @@ import (
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	defaultMode?: null | int32 @go(DefaultMode,*int32) @protobuf(3,varint,opt)
+	defaultMode?: int32 @go(DefaultMode,*int32) @protobuf(3,varint,opt)
 
 	// optional specify whether the ConfigMap or its keys must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(4,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(4,varint,opt)
+
+	// defaultUser is Optional: The owner UID of the created files by default.
+	// The defaultUser field is only used as a fallback when the item-level user field is unset.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	defaultUser?: int64 @go(DefaultUser,*int64) @protobuf(5,varint,opt)
 }
 
 #ConfigMapVolumeSourceDefaultMode: int32 & 0o644
@@ -2192,7 +2467,7 @@ import (
 
 	// optional specify whether the ConfigMap or its keys must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(4,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(4,varint,opt)
 }
 
 // ServiceAccountTokenProjection represents a projected service account token
@@ -2200,6 +2475,7 @@ import (
 // the pods runtime filesystem for use against APIs (Kubernetes API Server or
 // otherwise).
 #ServiceAccountTokenProjection: {
+
 	// audience is the intended audience of the token. A recipient of a token
 	// must identify itself with an identifier specified in the audience of the
 	// token, and otherwise should reject the token. The audience defaults to the
@@ -2214,49 +2490,166 @@ import (
 	// its time to live or if the token is older than 24 hours.Defaults to 1 hour
 	// and must be at least 10 minutes.
 	// +optional
-	expirationSeconds?: null | int64 @go(ExpirationSeconds,*int64) @protobuf(2,varint,opt)
+	expirationSeconds?: int64 @go(ExpirationSeconds,*int64) @protobuf(2,varint,opt)
 
 	// path is the path relative to the mount point of the file to project the
 	// token into.
+	// +required
 	path: string @go(Path) @protobuf(3,bytes,opt)
+
+	// user is Optional: The owner UID of the created file.
+	// If specified, the item-level user field takes precedence over defaultUser.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	user?: int64 @go(User,*int64) @protobuf(4,varint,opt)
 }
 
 // ClusterTrustBundleProjection describes how to select a set of
 // ClusterTrustBundle objects and project their contents into the pod
 // filesystem.
 #ClusterTrustBundleProjection: {
-	// Select a single ClusterTrustBundle by object name.  Mutually-exclusive
+
+	// name selects a single ClusterTrustBundle by object name.  Mutually-exclusive
 	// with signerName and labelSelector.
 	// +optional
-	name?: null | string @go(Name,*string) @protobuf(1,bytes,rep)
+	name?: string @go(Name,*string) @protobuf(1,bytes,rep)
 
-	// Select all ClusterTrustBundles that match this signer name.
+	// signerName selects all ClusterTrustBundles that match this signer name.
 	// Mutually-exclusive with name.  The contents of all selected
 	// ClusterTrustBundles will be unified and deduplicated.
 	// +optional
-	signerName?: null | string @go(SignerName,*string) @protobuf(2,bytes,rep)
+	signerName?: string @go(SignerName,*string) @protobuf(2,bytes,rep)
 
-	// Select all ClusterTrustBundles that match this label selector.  Only has
+	// labelSelector selects all ClusterTrustBundles that match this label selector.  Only has
 	// effect if signerName is set.  Mutually-exclusive with name.  If unset,
 	// interpreted as "match nothing".  If set but empty, interpreted as "match
 	// everything".
 	// +optional
-	labelSelector?: null | metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(3,bytes,rep)
+	labelSelector?: metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(3,bytes,rep)
 
-	// If true, don't block pod startup if the referenced ClusterTrustBundle(s)
+	// optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s)
 	// aren't available.  If using name, then the named ClusterTrustBundle is
 	// allowed not to exist.  If using signerName, then the combination of
 	// signerName and labelSelector is allowed to match zero
 	// ClusterTrustBundles.
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(5,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(5,varint,opt)
 
-	// Relative path from the volume root to write the bundle.
+	// path is the relative path from the volume root to write the bundle.
+	// +required
 	path: string @go(Path) @protobuf(4,bytes,rep)
+
+	// user is Optional: The owner UID of the created file.
+	// If specified, the item-level user field takes precedence over defaultUser.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	user?: int64 @go(User,*int64) @protobuf(6,varint,opt)
+}
+
+// PodCertificateProjection provides a private key and X.509 certificate in the
+// pod filesystem.
+#PodCertificateProjection: {
+
+	// signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
+	//
+	// +required
+	signerName: string @go(SignerName) @protobuf(1,bytes,rep)
+
+	// keyType is the type of keypair Kubelet will generate for the pod.
+	//
+	// Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384",
+	// "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".
+	//
+	// MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
+	//
+	// +required
+	keyType: string @go(KeyType) @protobuf(2,bytes,rep)
+
+	// maxExpirationSeconds is the maximum lifetime permitted for the
+	// certificate.
+	//
+	// Kubelet copies this value verbatim into the PodCertificateRequests it
+	// generates for this projection.
+	//
+	// If omitted, kube-apiserver will set it to 86400(24 hours). kube-apiserver
+	// will reject values shorter than 3600 (1 hour).  The maximum allowable
+	// value is 7862400 (91 days).
+	//
+	// The signer implementation is then free to issue a certificate with any
+	// lifetime *shorter* than MaxExpirationSeconds, but no shorter than 3600
+	// seconds (1 hour).  This constraint is enforced by kube-apiserver.
+	// `kubernetes.io` signers will never issue certificates with a lifetime
+	// longer than 24 hours.
+	//
+	// +optional
+	maxExpirationSeconds?: int32 @go(MaxExpirationSeconds,*int32) @protobuf(3,varint,opt)
+
+	// credentialBundlePath is the path to write the credential bundle at in the projected volume.
+	//
+	// The credential bundle is a single file that contains multiple PEM blocks.
+	// The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private
+	// key.
+	//
+	// The remaining blocks are CERTIFICATE blocks, containing the issued
+	// certificate chain from the signer (leaf and any intermediates).
+	//
+	// Using credentialBundlePath lets your Pod's application code make a single
+	// atomic read that retrieves a consistent key and certificate chain.  If you
+	// project them to separate files, your application code will need to
+	// additionally check that the leaf certificate was issued to the key.
+	//
+	// +optional
+	credentialBundlePath?: string @go(CredentialBundlePath) @protobuf(4,bytes,rep)
+
+	// keyPath is the path to write the key at in the projected volume.
+	//
+	// Most applications should use credentialBundlePath.  When using keyPath
+	// and certificateChainPath, your application needs to check that the key
+	// and leaf certificate are consistent, because it is possible to read the
+	// files mid-rotation.
+	//
+	// +optional
+	keyPath?: string @go(KeyPath) @protobuf(5,bytes,rep)
+
+	// certificateChainPath is the path to write the certificate chain at this path in the projected volume.
+	//
+	// Most applications should use credentialBundlePath.  When using keyPath
+	// and certificateChainPath, your application needs to check that the key
+	// and leaf certificate are consistent, because it is possible to read the
+	// files mid-rotation.
+	//
+	// +optional
+	certificateChainPath?: string @go(CertificateChainPath) @protobuf(6,bytes,rep)
+
+	// userAnnotations allow pod authors to pass additional information to
+	// the signer implementation.  Kubernetes does not restrict or validate this
+	// metadata in any way.
+	//
+	// These values are copied verbatim into the `spec.unverifiedUserAnnotations` field of
+	// the PodCertificateRequest objects that Kubelet creates.
+	//
+	// Entries are subject to the same validation as object metadata annotations,
+	// with the addition that all keys must be domain-prefixed. No restrictions
+	// are placed on values, except an overall size limitation on the entire field.
+	//
+	// Signers should document the keys and values they support. Signers should
+	// deny requests that contain keys they do not recognize.
+	// +optional
+	userAnnotations?: {[string]: string} @go(UserAnnotations,map[string]string) @protobuf(7,bytes,rep)
+
+	// user is Optional: The owner UID of the created file.
+	// If specified, the item-level user field takes precedence over defaultUser.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	user?: int64 @go(User,*int64) @protobuf(8,varint,opt)
 }
 
 // Represents a projected volume source
 #ProjectedVolumeSource: {
+
 	// sources is the list of volume projections. Each entry in this list
 	// handles one source.
 	// +optional
@@ -2270,29 +2663,37 @@ import (
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	defaultMode?: null | int32 @go(DefaultMode,*int32) @protobuf(2,varint,opt)
+	defaultMode?: int32 @go(DefaultMode,*int32) @protobuf(2,varint,opt)
+
+	// defaultUser is Optional: The owner UID of the created files by default.
+	// The defaultUser field is only used as a fallback when the item-level user field is unset.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	defaultUser?: int64 @go(DefaultUser,*int64) @protobuf(3,varint,opt)
 }
 
 // Projection that may be projected along with other supported volume types.
 // Exactly one of these fields must be set.
 #VolumeProjection: {
+
 	// secret information about the secret data to project
 	// +optional
-	secret?: null | #SecretProjection @go(Secret,*SecretProjection) @protobuf(1,bytes,opt)
+	secret?: #SecretProjection @go(Secret,*SecretProjection) @protobuf(1,bytes,opt)
 
 	// downwardAPI information about the downwardAPI data to project
 	// +optional
-	downwardAPI?: null | #DownwardAPIProjection @go(DownwardAPI,*DownwardAPIProjection) @protobuf(2,bytes,opt)
+	downwardAPI?: #DownwardAPIProjection @go(DownwardAPI,*DownwardAPIProjection) @protobuf(2,bytes,opt)
 
 	// configMap information about the configMap data to project
 	// +optional
-	configMap?: null | #ConfigMapProjection @go(ConfigMap,*ConfigMapProjection) @protobuf(3,bytes,opt)
+	configMap?: #ConfigMapProjection @go(ConfigMap,*ConfigMapProjection) @protobuf(3,bytes,opt)
 
 	// serviceAccountToken is information about the serviceAccountToken data to project
 	// +optional
-	serviceAccountToken?: null | #ServiceAccountTokenProjection @go(ServiceAccountToken,*ServiceAccountTokenProjection) @protobuf(4,bytes,opt)
+	serviceAccountToken?: #ServiceAccountTokenProjection @go(ServiceAccountToken,*ServiceAccountTokenProjection) @protobuf(4,bytes,opt)
 
-	// ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field
+	// clusterTrustBundle allows a pod to access the `.spec.trustBundle` field
 	// of ClusterTrustBundle objects in an auto-updating file.
 	//
 	// Alpha, gated by the ClusterTrustBundleProjection feature gate.
@@ -2308,20 +2709,62 @@ import (
 	//
 	// +featureGate=ClusterTrustBundleProjection
 	// +optional
-	clusterTrustBundle?: null | #ClusterTrustBundleProjection @go(ClusterTrustBundle,*ClusterTrustBundleProjection) @protobuf(5,bytes,opt)
+	clusterTrustBundle?: #ClusterTrustBundleProjection @go(ClusterTrustBundle,*ClusterTrustBundleProjection) @protobuf(5,bytes,opt)
+
+	// podCertificate projects an auto-rotating credential bundle (private key and certificate
+	// chain) that the pod can use either as a TLS client or server.
+	//
+	// Kubelet generates a private key and uses it to send a
+	// PodCertificateRequest to the named signer.  Once the signer approves the
+	// request and issues a certificate chain, Kubelet writes the key and
+	// certificate chain to the pod filesystem.  The pod does not start until
+	// certificates have been issued for each podCertificate projected volume
+	// source in its spec.
+	//
+	// Kubelet will begin trying to rotate the certificate at the time indicated
+	// by the signer using the PodCertificateRequest.Status.BeginRefreshAt
+	// timestamp.
+	//
+	// Kubelet can write a single file, indicated by the credentialBundlePath
+	// field, or separate files, indicated by the keyPath and
+	// certificateChainPath fields.
+	//
+	// The credential bundle is a single file in PEM format.  The first PEM
+	// entry is the private key (in PKCS#8 format), and the remaining PEM
+	// entries are the certificate chain issued by the signer (typically,
+	// signers will return their certificate chain in leaf-to-root order).
+	//
+	// Prefer using the credential bundle format, since your application code
+	// can read it atomically.  If you use keyPath and certificateChainPath,
+	// your application must make two separate file reads. If these coincide
+	// with a certificate rotation, it is possible that the private key and leaf
+	// certificate you read may not correspond to each other.  Your application
+	// will need to check for this condition, and re-read until they are
+	// consistent.
+	//
+	// The named signer controls chooses the format of the certificate it
+	// issues; consult the signer implementation's documentation to learn how to
+	// use the certificates it issues.
+	//
+	// +featureGate=PodCertificateProjection
+	// +optional
+	podCertificate?: #PodCertificateProjection @go(PodCertificate,*PodCertificateProjection) @protobuf(6,bytes,opt)
 }
 
 #ProjectedVolumeSourceDefaultMode: int32 & 0o644
 
 // Maps a string key to a path within a volume.
 #KeyToPath: {
+
 	// key is the key to project.
+	// +required
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
 	// path is the relative path of the file to map the key to.
 	// May not be an absolute path.
 	// May not contain the path element '..'.
 	// May not start with the string '..'.
+	// +required
 	path: string @go(Path) @protobuf(2,bytes,opt)
 
 	// mode is Optional: mode bits used to set permissions on this file.
@@ -2331,13 +2774,22 @@ import (
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	mode?: null | int32 @go(Mode,*int32) @protobuf(3,varint,opt)
+	mode?: int32 @go(Mode,*int32) @protobuf(3,varint,opt)
+
+	// user is Optional: The owner UID of the created file.
+	// If specified, the item-level user field takes precedence over defaultUser.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	user?: int64 @go(User,*int64) @protobuf(4,varint,opt)
 }
 
 // Local represents directly-attached storage with node affinity
 #LocalVolumeSource: {
+
 	// path of the full path to the volume on the node.
 	// It can be either a directory or block device (disk, partition, ...).
+	// +required
 	path: string @go(Path) @protobuf(1,bytes,opt)
 
 	// fsType is the filesystem type to mount.
@@ -2345,18 +2797,21 @@ import (
 	// Must be a filesystem type supported by the host operating system.
 	// Ex. "ext4", "xfs", "ntfs". The default value is to auto-select a filesystem if unspecified.
 	// +optional
-	fsType?: null | string @go(FSType,*string) @protobuf(2,bytes,opt)
+	fsType?: string @go(FSType,*string) @protobuf(2,bytes,opt)
 }
 
 // Represents storage that is managed by an external CSI volume driver
 #CSIPersistentVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
 	// Required.
+	// +required
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
 	// volumeHandle is the unique volume name returned by the CSI volume
 	// plugin’s CreateVolume to refer to the volume on all subsequent calls.
 	// Required.
+	// +required
 	volumeHandle: string @go(VolumeHandle) @protobuf(2,bytes,opt)
 
 	// readOnly value to pass to ControllerPublishVolumeRequest.
@@ -2379,7 +2834,7 @@ import (
 	// This field is optional, and may be empty if no secret is required. If the
 	// secret object contains more than one secret, all secrets are passed.
 	// +optional
-	controllerPublishSecretRef?: null | #SecretReference @go(ControllerPublishSecretRef,*SecretReference) @protobuf(6,bytes,opt)
+	controllerPublishSecretRef?: #SecretReference @go(ControllerPublishSecretRef,*SecretReference) @protobuf(6,bytes,opt)
 
 	// nodeStageSecretRef is a reference to the secret object containing sensitive
 	// information to pass to the CSI driver to complete the CSI NodeStageVolume
@@ -2387,7 +2842,7 @@ import (
 	// This field is optional, and may be empty if no secret is required. If the
 	// secret object contains more than one secret, all secrets are passed.
 	// +optional
-	nodeStageSecretRef?: null | #SecretReference @go(NodeStageSecretRef,*SecretReference) @protobuf(7,bytes,opt)
+	nodeStageSecretRef?: #SecretReference @go(NodeStageSecretRef,*SecretReference) @protobuf(7,bytes,opt)
 
 	// nodePublishSecretRef is a reference to the secret object containing
 	// sensitive information to pass to the CSI driver to complete the CSI
@@ -2395,7 +2850,7 @@ import (
 	// This field is optional, and may be empty if no secret is required. If the
 	// secret object contains more than one secret, all secrets are passed.
 	// +optional
-	nodePublishSecretRef?: null | #SecretReference @go(NodePublishSecretRef,*SecretReference) @protobuf(8,bytes,opt)
+	nodePublishSecretRef?: #SecretReference @go(NodePublishSecretRef,*SecretReference) @protobuf(8,bytes,opt)
 
 	// controllerExpandSecretRef is a reference to the secret object containing
 	// sensitive information to pass to the CSI driver to complete the CSI
@@ -2403,7 +2858,7 @@ import (
 	// This field is optional, and may be empty if no secret is required. If the
 	// secret object contains more than one secret, all secrets are passed.
 	// +optional
-	controllerExpandSecretRef?: null | #SecretReference @go(ControllerExpandSecretRef,*SecretReference) @protobuf(9,bytes,opt)
+	controllerExpandSecretRef?: #SecretReference @go(ControllerExpandSecretRef,*SecretReference) @protobuf(9,bytes,opt)
 
 	// nodeExpandSecretRef is a reference to the secret object containing
 	// sensitive information to pass to the CSI driver to complete the CSI
@@ -2411,25 +2866,27 @@ import (
 	// This field is optional, may be omitted if no secret is required. If the
 	// secret object contains more than one secret, all secrets are passed.
 	// +optional
-	nodeExpandSecretRef?: null | #SecretReference @go(NodeExpandSecretRef,*SecretReference) @protobuf(10,bytes,opt)
+	nodeExpandSecretRef?: #SecretReference @go(NodeExpandSecretRef,*SecretReference) @protobuf(10,bytes,opt)
 }
 
 // Represents a source location of a volume to mount, managed by an external CSI driver
 #CSIVolumeSource: {
+
 	// driver is the name of the CSI driver that handles this volume.
 	// Consult with your admin for the correct name as registered in the cluster.
+	// +required
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
 	// readOnly specifies a read-only configuration for the volume.
 	// Defaults to false (read/write).
 	// +optional
-	readOnly?: null | bool @go(ReadOnly,*bool) @protobuf(2,varint,opt)
+	readOnly?: bool @go(ReadOnly,*bool) @protobuf(2,varint,opt)
 
 	// fsType to mount. Ex. "ext4", "xfs", "ntfs".
 	// If not provided, the empty value is passed to the associated CSI driver
 	// which will determine the default filesystem to apply.
 	// +optional
-	fsType?: null | string @go(FSType,*string) @protobuf(3,bytes,opt)
+	fsType?: string @go(FSType,*string) @protobuf(3,bytes,opt)
 
 	// volumeAttributes stores driver-specific properties that are passed to the CSI
 	// driver. Consult your driver's documentation for supported values.
@@ -2442,12 +2899,13 @@ import (
 	// This field is optional, and  may be empty if no secret is required. If the
 	// secret object contains more than one secret, all secret references are passed.
 	// +optional
-	nodePublishSecretRef?: null | #LocalObjectReference @go(NodePublishSecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
+	nodePublishSecretRef?: #LocalObjectReference @go(NodePublishSecretRef,*LocalObjectReference) @protobuf(5,bytes,opt)
 }
 
 // Represents an ephemeral volume that is handled by a normal storage driver.
 #EphemeralVolumeSource: {
-	// Will be used to create a stand-alone PVC to provision the volume.
+
+	// volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume.
 	// The pod in which this EphemeralVolumeSource is embedded will be the
 	// owner of the PVC, i.e. the PVC will be deleted together with the
 	// pod.  The name of the PVC will be `<pod name>-<volume name>` where
@@ -2468,67 +2926,74 @@ import (
 	// to the PVC after it has been created.
 	//
 	// Required, must not be nil.
-	volumeClaimTemplate?: null | #PersistentVolumeClaimTemplate @go(VolumeClaimTemplate,*PersistentVolumeClaimTemplate) @protobuf(1,bytes,opt)
+	// +required
+	volumeClaimTemplate: #PersistentVolumeClaimTemplate @go(VolumeClaimTemplate,*PersistentVolumeClaimTemplate) @protobuf(1,bytes,opt)
 }
 
 // PersistentVolumeClaimTemplate is used to produce
 // PersistentVolumeClaim objects as part of an EphemeralVolumeSource.
 #PersistentVolumeClaimTemplate: {
-	// May contain labels and annotations that will be copied into the PVC
+
+	// metadata may contain labels and annotations that will be copied into the PVC
 	// when creating it. No other fields are allowed and will be rejected during
 	// validation.
 	//
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// The specification for the PersistentVolumeClaim. The entire content is
+	// spec is the specification for the PersistentVolumeClaim. The entire content is
 	// copied unchanged into the PVC that gets created from this
 	// template. The same fields as in a PersistentVolumeClaim
 	// are also valid here.
+	// +required
 	spec: #PersistentVolumeClaimSpec @go(Spec) @protobuf(2,bytes)
 }
 
 // ContainerPort represents a network port in a single container.
 #ContainerPort: {
-	// If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
+
+	// name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
 	// named port in a pod must have a unique name. Name for the port that can be
 	// referred to by services.
 	// +optional
 	name?: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Number of port to expose on the host.
+	// hostPort is the number of port to expose on the host.
 	// If specified, this must be a valid port number, 0 < x < 65536.
 	// If HostNetwork is specified, this must match ContainerPort.
 	// Most containers do not need this.
 	// +optional
 	hostPort?: int32 @go(HostPort) @protobuf(2,varint,opt)
 
-	// Number of port to expose on the pod's IP address.
+	// containerPort is the number of port to expose on the pod's IP address.
 	// This must be a valid port number, 0 < x < 65536.
 	containerPort: int32 @go(ContainerPort) @protobuf(3,varint,opt)
 
-	// Protocol for port. Must be UDP, TCP, or SCTP.
+	// protocol is the protocol for port. Must be UDP, TCP, or SCTP.
 	// Defaults to "TCP".
 	// +optional
 	// +default="TCP"
 	protocol?: #Protocol @go(Protocol) @protobuf(4,bytes,opt,casttype=Protocol)
 
-	// What host IP to bind the external port to.
+	// hostIP is the host IP to bind the external port to.
 	// +optional
 	hostIP?: string @go(HostIP) @protobuf(5,bytes,opt)
 }
 
 // VolumeMount describes a mounting of a Volume within a container.
 #VolumeMount: {
-	// This must match the Name of a Volume.
+
+	// name must match the Name of a Volume.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Mounted read-only if true, read-write otherwise (false or unspecified).
+	// readOnly mounted read-only if true, read-write otherwise (false or unspecified).
 	// Defaults to false.
 	// +optional
 	readOnly?: bool @go(ReadOnly) @protobuf(2,varint,opt)
 
-	// RecursiveReadOnly specifies whether read-only mounts should be handled
+	// recursiveReadOnly specifies whether read-only mounts should be handled
 	// recursively.
 	//
 	// If ReadOnly is false, this field has no meaning and must be unspecified.
@@ -2544,16 +3009,14 @@ import (
 	// None (or be unspecified, which defaults to None).
 	//
 	// If this field is not specified, it is treated as an equivalent of Disabled.
-	//
-	// +featureGate=RecursiveReadOnlyMounts
 	// +optional
-	recursiveReadOnly?: null | #RecursiveReadOnlyMode @go(RecursiveReadOnly,*RecursiveReadOnlyMode) @protobuf(7,bytes,opt,casttype=RecursiveReadOnlyMode)
+	recursiveReadOnly?: #RecursiveReadOnlyMode @go(RecursiveReadOnly,*RecursiveReadOnlyMode) @protobuf(7,bytes,opt,casttype=RecursiveReadOnlyMode)
 
-	// Path within the container at which the volume should be mounted.  Must
-	// not contain ':'.
+	// mountPath is the path within the container at which the volume should be mounted.
+	// +required
 	mountPath: string @go(MountPath) @protobuf(3,bytes,opt)
 
-	// Path within the volume from which the container's volume should be mounted.
+	// subPath is the path within the volume from which the container's volume should be mounted.
 	// Defaults to "" (volume's root).
 	// +optional
 	subPath?: string @go(SubPath) @protobuf(4,bytes,opt)
@@ -2565,24 +3028,53 @@ import (
 	// When RecursiveReadOnly is set to IfPossible or to Enabled, MountPropagation must be None or unspecified
 	// (which defaults to None).
 	// +optional
-	mountPropagation?: null | #MountPropagationMode @go(MountPropagation,*MountPropagationMode) @protobuf(5,bytes,opt,casttype=MountPropagationMode)
+	mountPropagation?: #MountPropagationMode @go(MountPropagation,*MountPropagationMode) @protobuf(5,bytes,opt,casttype=MountPropagationMode)
 
-	// Expanded path within the volume from which the container's volume should be mounted.
+	// subPathExpr is the expanded path within the volume from which the container's volume should be mounted.
 	// Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment.
 	// Defaults to "" (volume's root).
 	// SubPathExpr and SubPath are mutually exclusive.
 	// +optional
 	subPathExpr?: string @go(SubPathExpr) @protobuf(6,bytes,opt)
+
+	// bindMountOptions is the list of additional bind mount options to apply when
+	// mounting this volume into the container. Allowed values are noexec,
+	// nodev, and nosuid. These are Linux mount options and have no effect on
+	// Windows nodes.
+	// This field is not supported with image volumes.
+	// This is an alpha field and requires enabling the VolumeBindMountOptions feature gate.
+	// +featureGate=VolumeBindMountOptions
+	// +optional
+	// +listType=set
+	bindMountOptions?: [...string] @go(BindMountOptions,[]string) @protobuf(8,bytes,rep)
 }
+
+// BindMountOption defines the supported bind mount options.
+#BindMountOption: string // #enumBindMountOption
+
+#enumBindMountOption:
+	#BindMountOptionNoExec |
+		#BindMountOptionNoDev |
+		#BindMountOptionNoSUID
+
+// BindMountOptionNoExec prevents execution of binaries on the mounted volume.
+#BindMountOptionNoExec: #BindMountOption & "noexec"
+
+// BindMountOptionNoDev ignores device special files on the mounted volume.
+#BindMountOptionNoDev: #BindMountOption & "nodev"
+
+// BindMountOptionNoSUID ignores set-user-identifier or set-group-identifier bits on the mounted volume.
+#BindMountOptionNoSUID: #BindMountOption & "nosuid"
 
 // MountPropagationMode describes mount propagation.
 // +enum
+// +k8s:validation-gen-nolint
 #MountPropagationMode: string // #enumMountPropagationMode
 
 #enumMountPropagationMode:
 	#MountPropagationNone |
-	#MountPropagationHostToContainer |
-	#MountPropagationBidirectional
+		#MountPropagationHostToContainer |
+		#MountPropagationBidirectional
 
 // MountPropagationNone means that the volume in a container will
 // not receive new mounts from the host or other containers, and filesystems
@@ -2611,8 +3103,8 @@ import (
 
 #enumRecursiveReadOnlyMode:
 	#RecursiveReadOnlyDisabled |
-	#RecursiveReadOnlyIfPossible |
-	#RecursiveReadOnlyEnabled
+		#RecursiveReadOnlyIfPossible |
+		#RecursiveReadOnlyEnabled
 
 // RecursiveReadOnlyDisabled disables recursive-readonly mode.
 #RecursiveReadOnlyDisabled: #RecursiveReadOnlyMode & "Disabled"
@@ -2625,19 +3117,24 @@ import (
 
 // volumeDevice describes a mapping of a raw block device within a container.
 #VolumeDevice: {
+
 	// name must match the name of a persistentVolumeClaim in the pod
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
 	// devicePath is the path inside of the container that the device will be mapped to.
+	// +required
 	devicePath: string @go(DevicePath) @protobuf(2,bytes,opt)
 }
 
 // EnvVar represents an environment variable present in a Container.
 #EnvVar: {
-	// Name of the environment variable. Must be a C_IDENTIFIER.
+
+	// name is the name of the environment variable.
+	// May consist of any printable ASCII characters except '='.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Variable references $(VAR_NAME) are expanded
+	// value is the value of the environment variable. Variable references $(VAR_NAME) are expanded
 	// using the previously defined environment variables in the container and
 	// any service environment variables. If a variable cannot be resolved,
 	// the reference in the input string will be unchanged. Double $$ are reduced
@@ -2649,56 +3146,98 @@ import (
 	// +optional
 	value?: string @go(Value) @protobuf(2,bytes,opt)
 
-	// Source for the environment variable's value. Cannot be used if value is not empty.
+	// valueFrom is the source for the environment variable's value. Cannot be used if value is not empty.
 	// +optional
-	valueFrom?: null | #EnvVarSource @go(ValueFrom,*EnvVarSource) @protobuf(3,bytes,opt)
+	valueFrom?: #EnvVarSource @go(ValueFrom,*EnvVarSource) @protobuf(3,bytes,opt)
 }
 
 // EnvVarSource represents a source for the value of an EnvVar.
 #EnvVarSource: {
-	// Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`,
+
+	// fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`,
 	// spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
 	// +optional
-	fieldRef?: null | #ObjectFieldSelector @go(FieldRef,*ObjectFieldSelector) @protobuf(1,bytes,opt)
+	fieldRef?: #ObjectFieldSelector @go(FieldRef,*ObjectFieldSelector) @protobuf(1,bytes,opt)
 
-	// Selects a resource of the container: only resources limits and requests
+	// resourceFieldRef selects a resource of the container: only resources limits and requests
 	// (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
 	// +optional
-	resourceFieldRef?: null | #ResourceFieldSelector @go(ResourceFieldRef,*ResourceFieldSelector) @protobuf(2,bytes,opt)
+	resourceFieldRef?: #ResourceFieldSelector @go(ResourceFieldRef,*ResourceFieldSelector) @protobuf(2,bytes,opt)
 
-	// Selects a key of a ConfigMap.
+	// configMapKeyRef selects a key of a ConfigMap.
 	// +optional
-	configMapKeyRef?: null | #ConfigMapKeySelector @go(ConfigMapKeyRef,*ConfigMapKeySelector) @protobuf(3,bytes,opt)
+	configMapKeyRef?: #ConfigMapKeySelector @go(ConfigMapKeyRef,*ConfigMapKeySelector) @protobuf(3,bytes,opt)
 
-	// Selects a key of a secret in the pod's namespace
+	// secretKeyRef selects a key of a secret in the pod's namespace
 	// +optional
-	secretKeyRef?: null | #SecretKeySelector @go(SecretKeyRef,*SecretKeySelector) @protobuf(4,bytes,opt)
+	secretKeyRef?: #SecretKeySelector @go(SecretKeyRef,*SecretKeySelector) @protobuf(4,bytes,opt)
+
+	// fileKeyRef selects a key of the env file.
+	// Requires the EnvFiles feature gate to be enabled.
+	//
+	// +featureGate=EnvFiles
+	// +optional
+	fileKeyRef?: #FileKeySelector @go(FileKeyRef,*FileKeySelector) @protobuf(5,bytes,opt)
+}
+
+// FileKeySelector selects a key of the env file.
+// +structType=atomic
+#FileKeySelector: {
+
+	// volumeName is the name of the volume mount containing the env file.
+	// +required
+	volumeName: string @go(VolumeName) @protobuf(1,bytes,opt)
+
+	// path is the path within the volume from which to select the file.
+	// Must be relative and may not contain the '..' path or start with '..'.
+	// +required
+	path: string @go(Path) @protobuf(2,bytes,opt)
+
+	// key is the key within the env file. An invalid key will prevent the pod from starting.
+	// The keys defined within a source may consist of any printable ASCII characters except '='.
+	// During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+	// +required
+	key: string @go(Key) @protobuf(3,bytes,opt)
+
+	// optional specifies whether the file or its key must be defined. If the file or key
+	// does not exist, then the env var is not published.
+	// If optional is set to true and the specified key does not exist,
+	// the environment variable will not be set in the Pod's containers.
+	//
+	// If optional is set to false and the specified key does not exist,
+	// an error will be returned during Pod creation.
+	// +optional
+	// +default=false
+	optional?: bool @go(Optional,*bool) @protobuf(4,varint,opt)
 }
 
 // ObjectFieldSelector selects an APIVersioned field of an object.
 // +structType=atomic
 #ObjectFieldSelector: {
-	// Version of the schema the FieldPath is written in terms of, defaults to "v1".
+
+	// apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
 	// +optional
 	apiVersion?: string @go(APIVersion) @protobuf(1,bytes,opt)
 
-	// Path of the field to select in the specified API version.
+	// fieldPath is the path of the field to select in the specified API version.
 	fieldPath: string @go(FieldPath) @protobuf(2,bytes,opt)
 }
 
 // ResourceFieldSelector represents container resources (cpu, memory) and their output format
 // +structType=atomic
 #ResourceFieldSelector: {
-	// Container name: required for volumes, optional for env vars
+
+	// containerName is the name of the container: required for volumes, optional for env vars
 	// +optional
 	containerName?: string @go(ContainerName) @protobuf(1,bytes,opt)
 
-	// Required: resource to select
+	// resource is the resource to select
 	resource: string @go(Resource) @protobuf(2,bytes,opt)
 
-	// Specifies the output format of the exposed resources, defaults to "1"
+	// divisor optionally indicates how the resource from the container should be scaled.
+	// If unset or 0, the resource is not scaled (divisor is treated as 1).
 	// +optional
-	divisor?: resource_9.#Quantity @go(Divisor) @protobuf(3,bytes,opt)
+	divisor?: resource_1.#Quantity @go(Divisor) @protobuf(3,bytes,opt)
 }
 
 // Selects a key from a ConfigMap.
@@ -2706,12 +3245,13 @@ import (
 #ConfigMapKeySelector: {
 	#LocalObjectReference
 
-	// The key to select.
+	// key is the key to select from the ConfigMap's Data field.
+	// Keys in the BinaryData field are not currently propagated to container env vars.
 	key: string @go(Key) @protobuf(2,bytes,opt)
 
-	// Specify whether the ConfigMap or its key must be defined
+	// optional specifies whether the ConfigMap or its key must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(3,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(3,varint,opt)
 }
 
 // SecretKeySelector selects a key of a Secret.
@@ -2719,27 +3259,29 @@ import (
 #SecretKeySelector: {
 	#LocalObjectReference
 
-	// The key of the secret to select from.  Must be a valid secret key.
+	// key is the key of the secret to select from.  Must be a valid secret key.
 	key: string @go(Key) @protobuf(2,bytes,opt)
 
-	// Specify whether the Secret or its key must be defined
+	// optional specifies whether the Secret or its key must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(3,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(3,varint,opt)
 }
 
 // EnvFromSource represents the source of a set of ConfigMaps or Secrets
 #EnvFromSource: {
-	// Optional text to prepend to the name of each environment variable. Must be a C_IDENTIFIER.
+
+	// prefix is the text to prepend to the name of each environment variable.
+	// May consist of any printable ASCII characters except '='.
 	// +optional
 	prefix?: string @go(Prefix) @protobuf(1,bytes,opt)
 
-	// The ConfigMap to select from
+	// configMapRef is the ConfigMap to select from
 	// +optional
-	configMapRef?: null | #ConfigMapEnvSource @go(ConfigMapRef,*ConfigMapEnvSource) @protobuf(2,bytes,opt)
+	configMapRef?: #ConfigMapEnvSource @go(ConfigMapRef,*ConfigMapEnvSource) @protobuf(2,bytes,opt)
 
-	// The Secret to select from
+	// secretRef is the Secret to select from
 	// +optional
-	secretRef?: null | #SecretEnvSource @go(SecretRef,*SecretEnvSource) @protobuf(3,bytes,opt)
+	secretRef?: #SecretEnvSource @go(SecretRef,*SecretEnvSource) @protobuf(3,bytes,opt)
 }
 
 // ConfigMapEnvSource selects a ConfigMap to populate the environment
@@ -2747,12 +3289,13 @@ import (
 //
 // The contents of the target ConfigMap's Data field will represent the
 // key-value pairs as environment variables.
+// Keys in the BinaryData field are not currently propagated to container env vars.
 #ConfigMapEnvSource: {
 	#LocalObjectReference
 
-	// Specify whether the ConfigMap must be defined
+	// optional specifies whether the ConfigMap must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(2,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(2,varint,opt)
 }
 
 // SecretEnvSource selects a Secret to populate the environment
@@ -2763,55 +3306,81 @@ import (
 #SecretEnvSource: {
 	#LocalObjectReference
 
-	// Specify whether the Secret must be defined
+	// optional specifies whether the Secret must be defined
 	// +optional
-	optional?: null | bool @go(Optional,*bool) @protobuf(2,varint,opt)
+	optional?: bool @go(Optional,*bool) @protobuf(2,varint,opt)
 }
 
 // HTTPHeader describes a custom header to be used in HTTP probes
 #HTTPHeader: {
-	// The header field name.
+
+	// name is the header field name.
 	// This will be canonicalized upon output, so case-variant names will be understood as the same header.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// The header field value
+	// value is the header field value
 	value: string @go(Value) @protobuf(2,bytes,opt)
 }
 
+// HTTPProtocol selects the wire protocol for the HTTP probe,
+// independently of the URI scheme.
+// +enum
+// +k8s:validation-gen-nolint
+#HTTPProtocol: string // #enumHTTPProtocol
+
+#enumHTTPProtocol:
+	#HTTPProtocolHTTP1 |
+		#HTTPProtocolHTTP2
+
+// HTTPProtocolHTTP1 uses HTTP/1.1 (the existing default).
+#HTTPProtocolHTTP1: #HTTPProtocol & "HTTP1"
+
+// HTTPProtocolHTTP2 uses HTTP/2.
+// Currently, only cleartext with prior knowledge (h2c) is supported, and must be used with scheme HTTP.
+#HTTPProtocolHTTP2: #HTTPProtocol & "HTTP2"
+
 // HTTPGetAction describes an action based on HTTP Get requests.
 #HTTPGetAction: {
-	// Path to access on the HTTP server.
+
+	// path is the path to access on the HTTP server.
 	// +optional
 	path?: string @go(Path) @protobuf(1,bytes,opt)
 
-	// Name or number of the port to access on the container.
+	// port is the name or number of the port to access on the container.
 	// Number must be in the range 1 to 65535.
 	// Name must be an IANA_SVC_NAME.
 	port: intstr.#IntOrString @go(Port) @protobuf(2,bytes,opt)
 
-	// Host name to connect to, defaults to the pod IP. You probably want to set
+	// host is the host name to connect to, defaults to the pod IP. You probably want to set
 	// "Host" in httpHeaders instead.
 	// +optional
 	host?: string @go(Host) @protobuf(3,bytes,opt)
 
-	// Scheme to use for connecting to the host.
+	// scheme is the scheme to use for connecting to the host.
 	// Defaults to HTTP.
 	// +optional
 	scheme?: #URIScheme @go(Scheme) @protobuf(4,bytes,opt,casttype=URIScheme)
 
-	// Custom headers to set in the request. HTTP allows repeated headers.
+	// httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
 	// +optional
 	// +listType=atomic
 	httpHeaders?: [...#HTTPHeader] @go(HTTPHeaders,[]HTTPHeader) @protobuf(5,bytes,rep)
+
+	// protocol selects the wire protocol for the probe connection.
+	// Nil defaults to HTTP/1.1.
+	// +optional
+	// +featureGate=H2CContainerProbe
+	protocol?: #HTTPProtocol @go(Protocol,*HTTPProtocol) @protobuf(6,bytes,opt,casttype=HTTPProtocol)
 }
 
 // URIScheme identifies the scheme used for connection to a host for Get actions
 // +enum
+// +k8s:validation-gen-nolint
 #URIScheme: string // #enumURIScheme
 
 #enumURIScheme:
 	#URISchemeHTTP |
-	#URISchemeHTTPS
+		#URISchemeHTTPS
 
 // URISchemeHTTP means that the scheme used will be http://
 #URISchemeHTTP: #URIScheme & "HTTP"
@@ -2821,33 +3390,61 @@ import (
 
 // TCPSocketAction describes an action based on opening a socket
 #TCPSocketAction: {
-	// Number or name of the port to access on the container.
+
+	// port is the number or name of the port to access on the container.
 	// Number must be in the range 1 to 65535.
 	// Name must be an IANA_SVC_NAME.
 	port: intstr.#IntOrString @go(Port) @protobuf(1,bytes,opt)
 
-	// Optional: Host name to connect to, defaults to the pod IP.
+	// host is the optional host name to connect to, defaults to the pod IP.
 	// +optional
 	host?: string @go(Host) @protobuf(2,bytes,opt)
 }
 
 // GRPCAction specifies an action involving a GRPC service.
 #GRPCAction: {
-	// Port number of the gRPC service. Number must be in the range 1 to 65535.
+
+	// port is the number of the gRPC service. Number must be in the range 1 to 65535.
 	port: int32 @go(Port) @protobuf(1,bytes,opt)
 
-	// Service is the name of the service to place in the gRPC HealthCheckRequest
+	// service is the name of the service to place in the gRPC HealthCheckRequest
 	// (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
 	//
 	// If this is not specified, the default behavior is defined by gRPC.
 	// +optional
 	// +default=""
-	service?: null | string @go(Service,*string) @protobuf(2,bytes,opt)
+	service?: string @go(Service,*string) @protobuf(2,bytes,opt)
+
+	// mode specifies the connection mode for the gRPC health probe.
+	// Set to "TLS" to use TLS without certificate verification.
+	// Set to "Plaintext" to use a plaintext (insecure) connection explicitly.
+	// If not specified, the probe uses a plaintext (insecure) connection.
+	// +featureGate=GRPCContainerProbeTLS
+	// +optional
+	mode?: #GRPCProbeMode @go(Mode,*GRPCProbeMode) @protobuf(3,bytes,opt,casttype=GRPCProbeMode)
 }
+
+// GRPCProbeMode describes the connection mode for a gRPC probe.
+// +enum
+// +k8s:validation-gen-nolint
+#GRPCProbeMode: string // #enumGRPCProbeMode
+
+#enumGRPCProbeMode:
+	#GRPCProbeModePlaintext |
+		#GRPCProbeModeTLS
+
+// GRPCProbeModePlaintext indicates that the probe should use a plaintext
+// (insecure) gRPC connection.
+#GRPCProbeModePlaintext: #GRPCProbeMode & "Plaintext"
+
+// GRPCProbeModeTLS indicates that the probe should connect using TLS
+// without certificate verification.
+#GRPCProbeModeTLS: #GRPCProbeMode & "TLS"
 
 // ExecAction describes a "run in container" action.
 #ExecAction: {
-	// Command is the command line to execute inside the container, the working directory for the
+
+	// command is the command line to execute inside the container, the working directory for the
 	// command  is root ('/') in the container's filesystem. The command is simply exec'd, it is
 	// not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use
 	// a shell, you need to explicitly call out to that shell.
@@ -2859,7 +3456,8 @@ import (
 
 // SleepAction describes a "sleep" action.
 #SleepAction: {
-	// Seconds is the number of seconds to sleep.
+
+	// seconds is the number of seconds to sleep.
 	seconds: int64 @go(Seconds) @protobuf(1,bytes,opt)
 }
 
@@ -2868,33 +3466,33 @@ import (
 #Probe: {
 	#ProbeHandler
 
-	// Number of seconds after the container has started before liveness probes are initiated.
+	// initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 	// +optional
 	initialDelaySeconds?: int32 @go(InitialDelaySeconds) @protobuf(2,varint,opt)
 
-	// Number of seconds after which the probe times out.
+	// timeoutSeconds is the number of seconds after which the probe times out.
 	// Defaults to 1 second. Minimum value is 1.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 	// +optional
 	timeoutSeconds?: int32 @go(TimeoutSeconds) @protobuf(3,varint,opt)
 
-	// How often (in seconds) to perform the probe.
+	// periodSeconds is how often (in seconds) to perform the probe.
 	// Default to 10 seconds. Minimum value is 1.
 	// +optional
 	periodSeconds?: int32 @go(PeriodSeconds) @protobuf(4,varint,opt)
 
-	// Minimum consecutive successes for the probe to be considered successful after having failed.
+	// successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed.
 	// Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
 	// +optional
 	successThreshold?: int32 @go(SuccessThreshold) @protobuf(5,varint,opt)
 
-	// Minimum consecutive failures for the probe to be considered failed after having succeeded.
+	// failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded.
 	// Defaults to 3. Minimum value is 1.
 	// +optional
 	failureThreshold?: int32 @go(FailureThreshold) @protobuf(6,varint,opt)
 
-	// Optional duration in seconds the pod needs to terminate gracefully upon probe failure.
+	// terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure.
 	// The grace period is the duration in seconds after the processes running in the pod are sent
 	// a termination signal and the time when the processes are forcibly halted with a kill signal.
 	// Set this value longer than the expected cleanup time for your process.
@@ -2905,17 +3503,18 @@ import (
 	// This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate.
 	// Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
 	// +optional
-	terminationGracePeriodSeconds?: null | int64 @go(TerminationGracePeriodSeconds,*int64) @protobuf(7,varint,opt)
+	terminationGracePeriodSeconds?: int64 @go(TerminationGracePeriodSeconds,*int64) @protobuf(7,varint,opt)
 }
 
 // PullPolicy describes a policy for if/when to pull a container image
 // +enum
+// +k8s:validation-gen-nolint
 #PullPolicy: string // #enumPullPolicy
 
 #enumPullPolicy:
 	#PullAlways |
-	#PullNever |
-	#PullIfNotPresent
+		#PullNever |
+		#PullIfNotPresent
 
 // PullAlways means that kubelet always attempts to pull the latest image. Container will fail If the pull fails.
 #PullAlways: #PullPolicy & "Always"
@@ -2931,7 +3530,7 @@ import (
 
 #enumResourceResizeRestartPolicy:
 	#NotRequired |
-	#RestartContainer
+		#RestartContainer
 
 // 'NotRequired' means Kubernetes will try to resize the container
 // without restarting it, if possible. Kubernetes may however choose to
@@ -2947,22 +3546,24 @@ import (
 
 // ContainerResizePolicy represents resource resize policy for the container.
 #ContainerResizePolicy: {
-	// Name of the resource to which this resource resize policy applies.
+
+	// resourceName is the name of the resource to which this resource resize policy applies.
 	// Supported values: cpu, memory.
 	resourceName: #ResourceName @go(ResourceName) @protobuf(1,bytes,opt,casttype=ResourceName)
 
-	// Restart policy to apply when specified resource is resized.
+	// restartPolicy is the restart policy to apply when specified resource is resized.
 	// If not specified, it defaults to NotRequired.
 	restartPolicy: #ResourceResizeRestartPolicy @go(RestartPolicy) @protobuf(2,bytes,opt,casttype=ResourceResizeRestartPolicy)
 }
 
 // PreemptionPolicy describes a policy for if/when to preempt a pod.
 // +enum
+// +k8s:validation-gen-nolint
 #PreemptionPolicy: string // #enumPreemptionPolicy
 
 #enumPreemptionPolicy:
 	#PreemptLowerPriority |
-	#PreemptNever
+		#PreemptNever
 
 // PreemptLowerPriority means that pod can preempt other pods with lower priority.
 #PreemptLowerPriority: #PreemptionPolicy & "PreemptLowerPriority"
@@ -2972,11 +3573,12 @@ import (
 
 // TerminationMessagePolicy describes how termination messages are retrieved from a container.
 // +enum
+// +k8s:validation-gen-nolint
 #TerminationMessagePolicy: string // #enumTerminationMessagePolicy
 
 #enumTerminationMessagePolicy:
 	#TerminationMessageReadFile |
-	#TerminationMessageFallbackToLogsOnError
+		#TerminationMessageFallbackToLogsOnError
 
 // TerminationMessageReadFile is the default behavior and will set the container status message to
 // the contents of the container's terminationMessagePath when the container exits.
@@ -2992,12 +3594,13 @@ import (
 
 // Adds and removes POSIX capabilities from running containers.
 #Capabilities: {
-	// Added capabilities
+
+	// add lists the capabilities to add to the container.
 	// +optional
 	// +listType=atomic
 	add?: [...#Capability] @go(Add,[]Capability) @protobuf(1,bytes,rep,casttype=Capability)
 
-	// Removed capabilities
+	// drop lists the capabilities to remove from the container.
 	// +optional
 	// +listType=atomic
 	drop?: [...#Capability] @go(Drop,[]Capability) @protobuf(2,bytes,rep,casttype=Capability)
@@ -3005,41 +3608,43 @@ import (
 
 // ResourceRequirements describes the compute resource requirements.
 #ResourceRequirements: {
-	// Limits describes the maximum amount of compute resources allowed.
-	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+
+	// limits describes the maximum amount of compute resources allowed.
+	// For kubelet cgroup enforcement:
+	// - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+	//   neither the container nor the pod specifies a limit, the resource is not limited.
+	// - hugepages: an unspecified limit is treated the same as a limit of 0.
+	// More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
 	limits?: #ResourceList @go(Limits) @protobuf(1,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Requests describes the minimum amount of compute resources required.
+	// requests describes the minimum amount of compute resources required.
 	// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 	// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
 	requests?: #ResourceList @go(Requests) @protobuf(2,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Claims lists the names of resources, defined in spec.resourceClaims,
+	// claims lists the names of resources, defined in spec.resourceClaims,
 	// that are used by this container.
-	//
-	// This is an alpha field and requires enabling the
-	// DynamicResourceAllocation feature gate.
 	//
 	// This field is immutable. It can only be set for containers.
 	//
 	// +listType=map
 	// +listMapKey=name
-	// +featureGate=DynamicResourceAllocation
 	// +optional
 	claims?: [...#ResourceClaim] @go(Claims,[]ResourceClaim) @protobuf(3,bytes,opt)
 }
 
 // VolumeResourceRequirements describes the storage resource requirements for a volume.
 #VolumeResourceRequirements: {
-	// Limits describes the maximum amount of compute resources allowed.
+
+	// limits describes the maximum amount of compute resources allowed.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
 	limits?: #ResourceList @go(Limits) @protobuf(1,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Requests describes the minimum amount of compute resources required.
+	// requests describes the minimum amount of compute resources required.
 	// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 	// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
@@ -3049,12 +3654,13 @@ import (
 
 // ResourceClaim references one entry in PodSpec.ResourceClaims.
 #ResourceClaim: {
-	// Name must match the name of one entry in pod.spec.resourceClaims of
+
+	// name must match the name of one entry in pod.spec.resourceClaims of
 	// the Pod where this field is used. It makes that resource available
 	// inside a container.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Request is the name chosen for a request in the referenced claim.
+	// request is the name chosen for a request in the referenced claim.
 	// If empty, everything from the claim is made available, otherwise
 	// only the result of this request.
 	//
@@ -3067,19 +3673,20 @@ import (
 
 // A single application container that you want to run within a pod.
 #Container: {
-	// Name of the container specified as a DNS_LABEL.
+
+	// name of the container specified as a DNS_LABEL.
 	// Each container in a pod must have a unique name (DNS_LABEL).
 	// Cannot be updated.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Container image name.
+	// image is the container image name.
 	// More info: https://kubernetes.io/docs/concepts/containers/images
 	// This field is optional to allow higher level config management to default or override
 	// container images in workload controllers like Deployments and StatefulSets.
 	// +optional
 	image?: string @go(Image) @protobuf(2,bytes,opt)
 
-	// Entrypoint array. Not executed within a shell.
+	// command is the entrypoint array. Not executed within a shell.
 	// The container image's ENTRYPOINT is used if this is not provided.
 	// Variable references $(VAR_NAME) are expanded using the container's environment. If a variable
 	// cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced
@@ -3091,7 +3698,7 @@ import (
 	// +listType=atomic
 	command?: [...string] @go(Command,[]string) @protobuf(3,bytes,rep)
 
-	// Arguments to the entrypoint.
+	// args are the arguments to the entrypoint.
 	// The container image's CMD is used if this is not provided.
 	// Variable references $(VAR_NAME) are expanded using the container's environment. If a variable
 	// cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced
@@ -3103,14 +3710,14 @@ import (
 	// +listType=atomic
 	args?: [...string] @go(Args,[]string) @protobuf(4,bytes,rep)
 
-	// Container's working directory.
+	// workingDir is the Container's working directory.
 	// If not specified, the container runtime's default will be used, which
 	// might be configured in the container image.
 	// Cannot be updated.
 	// +optional
 	workingDir?: string @go(WorkingDir) @protobuf(5,bytes,opt)
 
-	// List of ports to expose from the container. Not specifying a port here
+	// ports is the list of ports to expose from the container. Not specifying a port here
 	// DOES NOT prevent that port from being exposed. Any port which is
 	// listening on the default "0.0.0.0" address inside a container will be
 	// accessible from the network.
@@ -3125,9 +3732,9 @@ import (
 	// +listMapKey=protocol
 	ports?: [...#ContainerPort] @go(Ports,[]ContainerPort) @protobuf(6,bytes,rep)
 
-	// List of sources to populate environment variables in the container.
-	// The keys defined within a source must be a C_IDENTIFIER. All invalid keys
-	// will be reported as an event when the container is starting. When a key exists in multiple
+	// envFrom is the list of sources to populate environment variables in the container.
+	// The keys defined within a source may consist of any printable ASCII characters except '='.
+	// When a key exists in multiple
 	// sources, the value associated with the last source will take precedence.
 	// Values defined by an Env with a duplicate key will take precedence.
 	// Cannot be updated.
@@ -3135,7 +3742,7 @@ import (
 	// +listType=atomic
 	envFrom?: [...#EnvFromSource] @go(EnvFrom,[]EnvFromSource) @protobuf(19,bytes,rep)
 
-	// List of environment variables to set in the container.
+	// env is the list of environment variables to set in the container.
 	// Cannot be updated.
 	// +optional
 	// +patchMergeKey=name
@@ -3144,23 +3751,23 @@ import (
 	// +listMapKey=name
 	env?: [...#EnvVar] @go(Env,[]EnvVar) @protobuf(7,bytes,rep)
 
-	// Compute Resources required by this container.
+	// resources is the compute Resources required by this container.
 	// Cannot be updated.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
 	resources?: #ResourceRequirements @go(Resources) @protobuf(8,bytes,opt)
 
-	// Resources resize policy for the container.
-	// +featureGate=InPlacePodVerticalScaling
+	// resizePolicy is the resize policy for the container.
+	// This field cannot be set on ephemeral containers.
 	// +optional
 	// +listType=atomic
 	resizePolicy?: [...#ContainerResizePolicy] @go(ResizePolicy,[]ContainerResizePolicy) @protobuf(23,bytes,rep)
 
-	// RestartPolicy defines the restart behavior of individual containers in a pod.
-	// This field may only be set for init containers, and the only allowed value is "Always".
-	// For non-init containers or when this field is not specified,
+	// restartPolicy defines the restart behavior of individual containers in a pod.
+	// This overrides the pod-level restart policy. When this field is not specified,
 	// the restart behavior is defined by the Pod's restart policy and the container type.
-	// Setting the RestartPolicy as "Always" for the init container will have the following effect:
+	// Additionally, setting the RestartPolicy as "Always" for the init container will
+	// have the following effect:
 	// this init container will be continually restarted on
 	// exit until all regular containers have terminated. Once all regular
 	// containers have completed, all init containers with restartPolicy "Always"
@@ -3171,11 +3778,26 @@ import (
 	// container. Instead, the next init container starts immediately after this
 	// init container is started, or after any startupProbe has successfully
 	// completed.
-	// +featureGate=SidecarContainers
 	// +optional
-	restartPolicy?: null | #ContainerRestartPolicy @go(RestartPolicy,*ContainerRestartPolicy) @protobuf(24,bytes,opt,casttype=ContainerRestartPolicy)
+	restartPolicy?: #ContainerRestartPolicy @go(RestartPolicy,*ContainerRestartPolicy) @protobuf(24,bytes,opt,casttype=ContainerRestartPolicy)
 
-	// Pod volumes to mount into the container's filesystem.
+	// restartPolicyRules represents a list of rules to be checked to determine if the
+	// container should be restarted on exit. The rules are evaluated in
+	// order. Once a rule matches a container exit condition, the remaining
+	// rules are ignored. If no rule matches the container exit condition,
+	// the Container-level restart policy determines the whether the container
+	// is restarted or not. Constraints on the rules:
+	// - At most 20 rules are allowed.
+	// - Rules can have the same action.
+	// - Identical rules are not forbidden in validations.
+	// When rules are specified, container MUST set RestartPolicy explicitly
+	// even it if matches the Pod's RestartPolicy.
+	// +featureGate=ContainerRestartRules
+	// +optional
+	// +listType=atomic
+	restartPolicyRules?: [...#ContainerRestartRule] @go(RestartPolicyRules,[]ContainerRestartRule) @protobuf(25,bytes,rep)
+
+	// volumeMounts are the pod volumes to mount into the container's filesystem.
 	// Cannot be updated.
 	// +optional
 	// +patchMergeKey=mountPath
@@ -3192,21 +3814,21 @@ import (
 	// +optional
 	volumeDevices?: [...#VolumeDevice] @go(VolumeDevices,[]VolumeDevice) @protobuf(21,bytes,rep)
 
-	// Periodic probe of container liveness.
+	// livenessProbe is the periodic probe of container liveness.
 	// Container will be restarted if the probe fails.
 	// Cannot be updated.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 	// +optional
-	livenessProbe?: null | #Probe @go(LivenessProbe,*Probe) @protobuf(10,bytes,opt)
+	livenessProbe?: #Probe @go(LivenessProbe,*Probe) @protobuf(10,bytes,opt)
 
-	// Periodic probe of container service readiness.
+	// readinessProbe is the periodic probe of container service readiness.
 	// Container will be removed from service endpoints if the probe fails.
 	// Cannot be updated.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 	// +optional
-	readinessProbe?: null | #Probe @go(ReadinessProbe,*Probe) @protobuf(11,bytes,opt)
+	readinessProbe?: #Probe @go(ReadinessProbe,*Probe) @protobuf(11,bytes,opt)
 
-	// StartupProbe indicates that the Pod has successfully initialized.
+	// startupProbe indicates that the Pod has successfully initialized.
 	// If specified, no other probes are executed until this completes successfully.
 	// If this probe fails, the Pod will be restarted, just as if the livenessProbe failed.
 	// This can be used to provide different probe parameters at the beginning of a Pod's lifecycle,
@@ -3214,14 +3836,14 @@ import (
 	// This cannot be updated.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 	// +optional
-	startupProbe?: null | #Probe @go(StartupProbe,*Probe) @protobuf(22,bytes,opt)
+	startupProbe?: #Probe @go(StartupProbe,*Probe) @protobuf(22,bytes,opt)
 
-	// Actions that the management system should take in response to container lifecycle events.
+	// lifecycle are the actions that the management system should take in response to container lifecycle events.
 	// Cannot be updated.
 	// +optional
-	lifecycle?: null | #Lifecycle @go(Lifecycle,*Lifecycle) @protobuf(12,bytes,opt)
+	lifecycle?: #Lifecycle @go(Lifecycle,*Lifecycle) @protobuf(12,bytes,opt)
 
-	// Optional: Path at which the file to which the container's termination message
+	// terminationMessagePath is the optional path at which the file to which the container's termination message
 	// will be written is mounted into the container's filesystem.
 	// Message written is intended to be brief final status, such as an assertion failure message.
 	// Will be truncated by the node if greater than 4096 bytes. The total message length across
@@ -3231,7 +3853,7 @@ import (
 	// +optional
 	terminationMessagePath?: string @go(TerminationMessagePath) @protobuf(13,bytes,opt)
 
-	// Indicate how the termination message should be populated. File will use the contents of
+	// terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of
 	// terminationMessagePath to populate the container status message on both success and failure.
 	// FallbackToLogsOnError will use the last chunk of container log output if the termination
 	// message file is empty and the container exited with an error.
@@ -3241,7 +3863,7 @@ import (
 	// +optional
 	terminationMessagePolicy?: #TerminationMessagePolicy @go(TerminationMessagePolicy) @protobuf(20,bytes,opt,casttype=TerminationMessagePolicy)
 
-	// Image pull policy.
+	// imagePullPolicy is the image pull policy.
 	// One of Always, Never, IfNotPresent.
 	// Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.
 	// Cannot be updated.
@@ -3249,19 +3871,37 @@ import (
 	// +optional
 	imagePullPolicy?: #PullPolicy @go(ImagePullPolicy) @protobuf(14,bytes,opt,casttype=PullPolicy)
 
-	// SecurityContext defines the security options the container should be run with.
+	// securityContext defines the security options the container should be run with.
 	// If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
 	// More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 	// +optional
-	securityContext?: null | #SecurityContext @go(SecurityContext,*SecurityContext) @protobuf(15,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	securityContext?: #SecurityContext @go(SecurityContext,*SecurityContext) @protobuf(15,bytes,opt)
 
-	// Whether this container should allocate a buffer for stdin in the container runtime. If this
+	// hostCgroupNamespace specifies whether the container uses the host's cgroup namespace.
+	// If true, the container shares the cgroup namespace with the host, so cgroups
+	// other than the container's own cgroup are visible to the container.
+	// If false, a new cgroup namespace rooted at the container's own cgroup is created
+	// for the container.
+	// If unset, the container runtime selects the behavior.
+	// Must not be set to true when the pod uses user namespaces (spec.hostUsers is false).
+	// Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite,
+	// unless securityContext.privileged is true.
+	// Must not be set when spec.os.name is windows.
+	// The runtime handler must support cgroup namespaces, otherwise the container will
+	// fail to start.
+	// Cannot be updated.
+	// +featureGate=CgroupNamespacesSupport
+	// +optional
+	hostCgroupNamespace?: bool @go(HostCgroupNamespace,*bool) @protobuf(26,varint,opt)
+
+	// stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this
 	// is not set, reads from stdin in the container will always result in EOF.
 	// Default is false.
 	// +optional
 	stdin?: bool @go(Stdin) @protobuf(16,varint,opt)
 
-	// Whether the container runtime should close the stdin channel after it has been opened by
+	// stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by
 	// a single attach. When stdin is true the stdin stream will remain open across multiple attach
 	// sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the
 	// first client attaches to stdin, and then remains open and accepts data until the client disconnects,
@@ -3271,7 +3911,7 @@ import (
 	// +optional
 	stdinOnce?: bool @go(StdinOnce) @protobuf(17,varint,opt)
 
-	// Whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
+	// tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
 	// Default is false.
 	// +optional
 	tty?: bool @go(TTY) @protobuf(18,varint,opt)
@@ -3280,116 +3920,118 @@ import (
 // ProbeHandler defines a specific action that should be taken in a probe.
 // One and only one of the fields must be specified.
 #ProbeHandler: {
-	// Exec specifies a command to execute in the container.
-	// +optional
-	exec?: null | #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
 
-	// HTTPGet specifies an HTTP GET request to perform.
+	// exec specifies a command to execute in the container.
 	// +optional
-	httpGet?: null | #HTTPGetAction @go(HTTPGet,*HTTPGetAction) @protobuf(2,bytes,opt)
+	exec?: #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
 
-	// TCPSocket specifies a connection to a TCP port.
+	// httpGet specifies an HTTP GET request to perform.
 	// +optional
-	tcpSocket?: null | #TCPSocketAction @go(TCPSocket,*TCPSocketAction) @protobuf(3,bytes,opt)
+	httpGet?: #HTTPGetAction @go(HTTPGet,*HTTPGetAction) @protobuf(2,bytes,opt)
 
-	// GRPC specifies a GRPC HealthCheckRequest.
+	// tcpSocket specifies a connection to a TCP port.
 	// +optional
-	grpc?: null | #GRPCAction @go(GRPC,*GRPCAction) @protobuf(4,bytes,opt)
+	tcpSocket?: #TCPSocketAction @go(TCPSocket,*TCPSocketAction) @protobuf(3,bytes,opt)
+
+	// grpc specifies a GRPC HealthCheckRequest.
+	// +optional
+	grpc?: #GRPCAction @go(GRPC,*GRPCAction) @protobuf(4,bytes,opt)
 }
 
 // LifecycleHandler defines a specific action that should be taken in a lifecycle
 // hook. One and only one of the fields, except TCPSocket must be specified.
 #LifecycleHandler: {
-	// Exec specifies a command to execute in the container.
-	// +optional
-	exec?: null | #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
 
-	// HTTPGet specifies an HTTP GET request to perform.
+	// exec specifies a command to execute in the container.
 	// +optional
-	httpGet?: null | #HTTPGetAction @go(HTTPGet,*HTTPGetAction) @protobuf(2,bytes,opt)
+	exec?: #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
 
-	// Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept
+	// httpGet specifies an HTTP GET request to perform.
+	// +optional
+	httpGet?: #HTTPGetAction @go(HTTPGet,*HTTPGetAction) @protobuf(2,bytes,opt)
+
+	// tcpSocket is NOT supported as a LifecycleHandler and kept
 	// for backward compatibility. There is no validation of this field and
-	// lifecycle hooks will fail at runtime when it is specified.
+	// lifecycle hooks will fail at runtime when it is specified. Deprecated.
 	// +optional
-	tcpSocket?: null | #TCPSocketAction @go(TCPSocket,*TCPSocketAction) @protobuf(3,bytes,opt)
+	tcpSocket?: #TCPSocketAction @go(TCPSocket,*TCPSocketAction) @protobuf(3,bytes,opt)
 
-	// Sleep represents a duration that the container should sleep.
-	// +featureGate=PodLifecycleSleepAction
+	// sleep represents a duration that the container should sleep.
 	// +optional
-	sleep?: null | #SleepAction @go(Sleep,*SleepAction) @protobuf(4,bytes,opt)
+	sleep?: #SleepAction @go(Sleep,*SleepAction) @protobuf(4,bytes,opt)
 }
 
 // Signal defines the stop signal of containers
 // +enum
+// +k8s:validation-gen-nolint
 #Signal: string // #enumSignal
 
 #enumSignal:
 	#SIGABRT |
-	#SIGALRM |
-	#SIGBUS |
-	#SIGCHLD |
-	#SIGCLD |
-	#SIGCONT |
-	#SIGFPE |
-	#SIGHUP |
-	#SIGILL |
-	#SIGINT |
-	#SIGIO |
-	#SIGIOT |
-	#SIGKILL |
-	#SIGPIPE |
-	#SIGPOLL |
-	#SIGPROF |
-	#SIGPWR |
-	#SIGQUIT |
-	#SIGSEGV |
-	#SIGSTKFLT |
-	#SIGSTOP |
-	#SIGSYS |
-	#SIGTERM |
-	#SIGTRAP |
-	#SIGTSTP |
-	#SIGTTIN |
-	#SIGTTOU |
-	#SIGURG |
-	#SIGUSR1 |
-	#SIGUSR2 |
-	#SIGVTALRM |
-	#SIGWINCH |
-	#SIGXCPU |
-	#SIGXFSZ |
-	#SIGRTMIN |
-	#SIGRTMINPLUS1 |
-	#SIGRTMINPLUS2 |
-	#SIGRTMINPLUS3 |
-	#SIGRTMINPLUS4 |
-	#SIGRTMINPLUS5 |
-	#SIGRTMINPLUS6 |
-	#SIGRTMINPLUS7 |
-	#SIGRTMINPLUS8 |
-	#SIGRTMINPLUS9 |
-	#SIGRTMINPLUS10 |
-	#SIGRTMINPLUS11 |
-	#SIGRTMINPLUS12 |
-	#SIGRTMINPLUS13 |
-	#SIGRTMINPLUS14 |
-	#SIGRTMINPLUS15 |
-	#SIGRTMAXMINUS14 |
-	#SIGRTMAXMINUS13 |
-	#SIGRTMAXMINUS12 |
-	#SIGRTMAXMINUS11 |
-	#SIGRTMAXMINUS10 |
-	#SIGRTMAXMINUS9 |
-	#SIGRTMAXMINUS8 |
-	#SIGRTMAXMINUS7 |
-	#SIGRTMAXMINUS6 |
-	#SIGRTMAXMINUS5 |
-	#SIGRTMAXMINUS4 |
-	#SIGRTMAXMINUS3 |
-	#SIGRTMAXMINUS2 |
-	#SIGRTMAXMINUS1 |
-	#SIGRTMAX
+		#SIGALRM |
+		#SIGBUS |
+		#SIGCHLD |
+		#SIGCLD |
+		#SIGCONT |
+		#SIGFPE |
+		#SIGHUP |
+		#SIGILL |
+		#SIGINT |
+		#SIGIO |
+		#SIGIOT |
+		#SIGKILL |
+		#SIGPIPE |
+		#SIGPOLL |
+		#SIGPROF |
+		#SIGPWR |
+		#SIGQUIT |
+		#SIGSEGV |
+		#SIGSTKFLT |
+		#SIGSTOP |
+		#SIGSYS |
+		#SIGTERM |
+		#SIGTRAP |
+		#SIGTSTP |
+		#SIGTTIN |
+		#SIGTTOU |
+		#SIGURG |
+		#SIGUSR1 |
+		#SIGUSR2 |
+		#SIGVTALRM |
+		#SIGWINCH |
+		#SIGXCPU |
+		#SIGXFSZ |
+		#SIGRTMIN |
+		#SIGRTMINPLUS1 |
+		#SIGRTMINPLUS2 |
+		#SIGRTMINPLUS3 |
+		#SIGRTMINPLUS4 |
+		#SIGRTMINPLUS5 |
+		#SIGRTMINPLUS6 |
+		#SIGRTMINPLUS7 |
+		#SIGRTMINPLUS8 |
+		#SIGRTMINPLUS9 |
+		#SIGRTMINPLUS10 |
+		#SIGRTMINPLUS11 |
+		#SIGRTMINPLUS12 |
+		#SIGRTMINPLUS13 |
+		#SIGRTMINPLUS14 |
+		#SIGRTMINPLUS15 |
+		#SIGRTMAXMINUS14 |
+		#SIGRTMAXMINUS13 |
+		#SIGRTMAXMINUS12 |
+		#SIGRTMAXMINUS11 |
+		#SIGRTMAXMINUS10 |
+		#SIGRTMAXMINUS9 |
+		#SIGRTMAXMINUS8 |
+		#SIGRTMAXMINUS7 |
+		#SIGRTMAXMINUS6 |
+		#SIGRTMAXMINUS5 |
+		#SIGRTMAXMINUS4 |
+		#SIGRTMAXMINUS3 |
+		#SIGRTMAXMINUS2 |
+		#SIGRTMAXMINUS1 |
+		#SIGRTMAX
 
 #SIGABRT:         #Signal & "SIGABRT"
 #SIGALRM:         #Signal & "SIGALRM"
@@ -3461,14 +4103,15 @@ import (
 // events. For the PostStart and PreStop lifecycle handlers, management of the container blocks
 // until the action is complete, unless the container process fails, in which case the handler is aborted.
 #Lifecycle: {
-	// PostStart is called immediately after a container is created. If the handler fails,
+
+	// postStart is called immediately after a container is created. If the handler fails,
 	// the container is terminated and restarted according to its restart policy.
 	// Other management of the container blocks until the hook completes.
 	// More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
 	// +optional
-	postStart?: null | #LifecycleHandler @go(PostStart,*LifecycleHandler) @protobuf(1,bytes,opt)
+	postStart?: #LifecycleHandler @go(PostStart,*LifecycleHandler) @protobuf(1,bytes,opt)
 
-	// PreStop is called immediately before a container is terminated due to an
+	// preStop is called immediately before a container is terminated due to an
 	// API request or management event such as liveness/startup probe failure,
 	// preemption, resource contention, etc. The handler is not called if the
 	// container crashes or exits. The Pod's termination grace period countdown begins before the
@@ -3478,21 +4121,21 @@ import (
 	// or until the termination grace period is reached.
 	// More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
 	// +optional
-	preStop?: null | #LifecycleHandler @go(PreStop,*LifecycleHandler) @protobuf(2,bytes,opt)
+	preStop?: #LifecycleHandler @go(PreStop,*LifecycleHandler) @protobuf(2,bytes,opt)
 
-	// StopSignal defines which signal will be sent to a container when it is being stopped.
+	// stopSignal defines which signal will be sent to a container when it is being stopped.
 	// If not specified, the default is defined by the container runtime in use.
 	// StopSignal can only be set for Pods with a non-empty .spec.os.name
 	// +optional
-	stopSignal?: null | #Signal @go(StopSignal,*Signal) @protobuf(3,bytes,opt)
+	stopSignal?: #Signal @go(StopSignal,*Signal) @protobuf(3,bytes,opt)
 }
 
 #ConditionStatus: string // #enumConditionStatus
 
 #enumConditionStatus:
 	#ConditionTrue |
-	#ConditionFalse |
-	#ConditionUnknown
+		#ConditionFalse |
+		#ConditionUnknown
 
 #ConditionTrue:    #ConditionStatus & "True"
 #ConditionFalse:   #ConditionStatus & "False"
@@ -3500,48 +4143,51 @@ import (
 
 // ContainerStateWaiting is a waiting state of a container.
 #ContainerStateWaiting: {
-	// (brief) reason the container is not yet running.
+
+	// reason the container is not yet running.
 	// +optional
 	reason?: string @go(Reason) @protobuf(1,bytes,opt)
 
-	// Message regarding why the container is not yet running.
+	// message regarding why the container is not yet running.
 	// +optional
 	message?: string @go(Message) @protobuf(2,bytes,opt)
 }
 
 // ContainerStateRunning is a running state of a container.
 #ContainerStateRunning: {
-	// Time at which the container was last (re-)started
+
+	// startedAt is the time at which the container was last (re-)started
 	// +optional
 	startedAt?: metav1.#Time @go(StartedAt) @protobuf(1,bytes,opt)
 }
 
 // ContainerStateTerminated is a terminated state of a container.
 #ContainerStateTerminated: {
-	// Exit status from the last termination of the container
+
+	// exitCode is the exit status from the last termination of the container
 	exitCode: int32 @go(ExitCode) @protobuf(1,varint,opt)
 
-	// Signal from the last termination of the container
+	// signal from the last termination of the container
 	// +optional
 	signal?: int32 @go(Signal) @protobuf(2,varint,opt)
 
-	// (brief) reason from the last termination of the container
+	// reason from the last termination of the container
 	// +optional
 	reason?: string @go(Reason) @protobuf(3,bytes,opt)
 
-	// Message regarding the last termination of the container
+	// message regarding the last termination of the container
 	// +optional
 	message?: string @go(Message) @protobuf(4,bytes,opt)
 
-	// Time at which previous execution of the container started
+	// startedAt is the time at which previous execution of the container started
 	// +optional
 	startedAt?: metav1.#Time @go(StartedAt) @protobuf(5,bytes,opt)
 
-	// Time at which the container last terminated
+	// finishedAt is the time at which the container last terminated
 	// +optional
 	finishedAt?: metav1.#Time @go(FinishedAt) @protobuf(6,bytes,opt)
 
-	// Container's ID in the format '<type>://<container_id>'
+	// containerID is the container's ID in the format '<type>://<container_id>'
 	// +optional
 	containerID?: string @go(ContainerID) @protobuf(7,bytes,opt)
 }
@@ -3550,37 +4196,39 @@ import (
 // Only one of its members may be specified.
 // If none of them is specified, the default one is ContainerStateWaiting.
 #ContainerState: {
-	// Details about a waiting container
-	// +optional
-	waiting?: null | #ContainerStateWaiting @go(Waiting,*ContainerStateWaiting) @protobuf(1,bytes,opt)
 
-	// Details about a running container
+	// waiting is details about a waiting container
 	// +optional
-	running?: null | #ContainerStateRunning @go(Running,*ContainerStateRunning) @protobuf(2,bytes,opt)
+	waiting?: #ContainerStateWaiting @go(Waiting,*ContainerStateWaiting) @protobuf(1,bytes,opt)
 
-	// Details about a terminated container
+	// running is details about a running container
 	// +optional
-	terminated?: null | #ContainerStateTerminated @go(Terminated,*ContainerStateTerminated) @protobuf(3,bytes,opt)
+	running?: #ContainerStateRunning @go(Running,*ContainerStateRunning) @protobuf(2,bytes,opt)
+
+	// terminated is details about a terminated container
+	// +optional
+	terminated?: #ContainerStateTerminated @go(Terminated,*ContainerStateTerminated) @protobuf(3,bytes,opt)
 }
 
 // ContainerStatus contains details for the current status of this container.
 #ContainerStatus: {
-	// Name is a DNS_LABEL representing the unique name of the container.
+
+	// name is a DNS_LABEL representing the unique name of the container.
 	// Each container in a pod must have a unique name across all container types.
 	// Cannot be updated.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// State holds details about the container's current condition.
+	// state holds details about the container's current condition.
 	// +optional
 	state?: #ContainerState @go(State) @protobuf(2,bytes,opt)
 
-	// LastTerminationState holds the last termination state of the container to
+	// lastState holds the last termination state of the container to
 	// help debug container crashes and restarts. This field is not
 	// populated if the container is still running and RestartCount is 0.
 	// +optional
 	lastState?: #ContainerState @go(LastTerminationState) @protobuf(3,bytes,opt)
 
-	// Ready specifies whether the container is currently passing its readiness check.
+	// ready specifies whether the container is currently passing its readiness check.
 	// The value will change as readiness probes keep executing. If no readiness
 	// probes are specified, this field defaults to true once the container is
 	// fully started (see Started field).
@@ -3589,30 +4237,30 @@ import (
 	// accept traffic.
 	ready: bool @go(Ready) @protobuf(4,varint,opt)
 
-	// RestartCount holds the number of times the container has been restarted.
+	// restartCount holds the number of times the container has been restarted.
 	// Kubelet makes an effort to always increment the value, but there
 	// are cases when the state may be lost due to node restarts and then the value
 	// may be reset to 0. The value is never negative.
 	restartCount: int32 @go(RestartCount) @protobuf(5,varint,opt)
 
-	// Image is the name of container image that the container is running.
+	// image is the name of container image that the container is running.
 	// The container image may not match the image used in the PodSpec,
 	// as it may have been resolved by the runtime.
 	// More info: https://kubernetes.io/docs/concepts/containers/images.
 	image: string @go(Image) @protobuf(6,bytes,opt)
 
-	// ImageID is the image ID of the container's image. The image ID may not
+	// imageID is the image ID of the container's image. The image ID may not
 	// match the image ID of the image used in the PodSpec, as it may have been
 	// resolved by the runtime.
 	imageID: string @go(ImageID) @protobuf(7,bytes,opt)
 
-	// ContainerID is the ID of the container in the format '<type>://<container_id>'.
+	// containerID is the ID of the container in the format '<type>://<container_id>'.
 	// Where type is a container runtime identifier, returned from Version call of CRI API
 	// (for example "containerd").
 	// +optional
 	containerID?: string @go(ContainerID) @protobuf(8,bytes,opt)
 
-	// Started indicates whether the container has finished its postStart lifecycle hook
+	// started indicates whether the container has finished its postStart lifecycle hook
 	// and passed its startup probe.
 	// Initialized as false, becomes true after startupProbe is considered
 	// successful. Resets to false when the container is restarted, or if kubelet
@@ -3621,36 +4269,32 @@ import (
 	// has passed the postStart lifecycle hook. The null value must be treated the
 	// same as false.
 	// +optional
-	started?: null | bool @go(Started,*bool) @protobuf(9,varint,opt)
+	started?: bool @go(Started,*bool) @protobuf(9,varint,opt)
 
-	// AllocatedResources represents the compute resources allocated for this container by the
+	// allocatedResources represents the compute resources allocated for this container by the
 	// node. Kubelet sets this value to Container.Resources.Requests upon successful pod admission
 	// and after successfully admitting desired pod resize.
-	// +featureGate=InPlacePodVerticalScalingAllocatedStatus
 	// +optional
 	allocatedResources?: #ResourceList @go(AllocatedResources) @protobuf(10,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Resources represents the compute resource requests and limits that have been successfully
+	// resources represents the compute resource requests and limits that have been successfully
 	// enacted on the running container after it has been started or has been successfully resized.
-	// +featureGate=InPlacePodVerticalScaling
 	// +optional
-	resources?: null | #ResourceRequirements @go(Resources,*ResourceRequirements) @protobuf(11,bytes,opt)
+	resources?: #ResourceRequirements @go(Resources,*ResourceRequirements) @protobuf(11,bytes,opt)
 
-	// Status of volume mounts.
+	// volumeMounts represents the status of volume mounts.
 	// +optional
 	// +patchMergeKey=mountPath
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=mountPath
-	// +featureGate=RecursiveReadOnlyMounts
 	volumeMounts?: [...#VolumeMountStatus] @go(VolumeMounts,[]VolumeMountStatus) @protobuf(12,bytes,rep)
 
-	// User represents user identity information initially attached to the first process of the container
-	// +featureGate=SupplementalGroupsPolicy
+	// user represents user identity information initially attached to the first process of the container
 	// +optional
-	user?: null | #ContainerUser @go(User,*ContainerUser) @protobuf(13,bytes,opt,casttype=ContainerUser)
+	user?: #ContainerUser @go(User,*ContainerUser) @protobuf(13,bytes,opt,casttype=ContainerUser)
 
-	// AllocatedResourcesStatus represents the status of various resources
+	// allocatedResourcesStatus represents the status of various resources
 	// allocated for this Pod.
 	// +featureGate=ResourceHealthStatus
 	// +optional
@@ -3660,21 +4304,27 @@ import (
 	// +listMapKey=name
 	allocatedResourcesStatus?: [...#ResourceStatus] @go(AllocatedResourcesStatus,[]ResourceStatus) @protobuf(14,bytes,rep)
 
-	// StopSignal reports the effective stop signal for this container
+	// stopSignal reports the effective stop signal for this container
 	// +featureGate=ContainerStopSignals
 	// +optional
-	stopSignal?: null | #Signal @go(StopSignal,*Signal) @protobuf(15,bytes,opt)
+	stopSignal?: #Signal @go(StopSignal,*Signal) @protobuf(15,bytes,opt)
 }
 
 // ResourceStatus represents the status of a single resource allocated to a Pod.
 #ResourceStatus: {
-	// Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec.
-	// For DRA resources, the value must be "claim:<claim_name>/<request>".
-	// When this status is reported about a container, the "claim_name" and "request" must match one of the claims of this container.
+
+	// name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec.
+	// For DRA resources, the value must be "claim:<claim_name>/<request>" when
+	// container.resources.claims[*].request is set or "claim:<claim_name>" when
+	// container.resources.claims[*].request is empty.
+	// For DRA-backed extended resources, "claim:<claim_name>/<request>" is used
+	// when the claim name and request name are recorded in pod.status.extendedResourceClaimStatus.
+	// When this status is reported about a container, the "claim_name" and "request"
+	// must match one of the claims of this container.
 	// +required
 	name: #ResourceName @go(Name) @protobuf(1,bytes,opt)
 
-	// List of unique resources health. Each element in the list contains an unique resource ID and its health.
+	// resources is the list of unique resources health. Each element in the list contains an unique resource ID and its health.
 	// At a minimum, for the lifetime of a Pod, resource ID must uniquely identify the resource allocated to the Pod on the Node.
 	// If other Pod on the same Node reports the status with the same resource ID, it must be the same resource they share.
 	// See ResourceID type definition for a specific format it has in various use cases.
@@ -3687,12 +4337,14 @@ import (
 
 #enumResourceHealthStatus:
 	#ResourceHealthStatusHealthy |
-	#ResourceHealthStatusUnhealthy |
-	#ResourceHealthStatusUnknown
+		#ResourceHealthStatusUnhealthy |
+		#ResourceHealthStatusUnknown
 
 #ResourceHealthStatusHealthy:   #ResourceHealthStatus & "Healthy"
 #ResourceHealthStatusUnhealthy: #ResourceHealthStatus & "Unhealthy"
 #ResourceHealthStatusUnknown:   #ResourceHealthStatus & "Unknown"
+
+#ResourceHealthMessageMaxLength: 1024
 
 // ResourceID is calculated based on the source of this resource health information.
 // For DevicePlugin:
@@ -3708,10 +4360,11 @@ import (
 // ResourceHealth represents the health of a resource. It has the latest device health information.
 // This is a part of KEP https://kep.k8s.io/4680.
 #ResourceHealth: {
-	// ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
+
+	// resourceID is the unique identifier of the resource. See the ResourceID type for more information.
 	resourceID: #ResourceID @go(ResourceID) @protobuf(1,bytes,opt)
 
-	// Health of the resource.
+	// health of the resource.
 	// can be one of:
 	//  - Healthy: operates as normal
 	//  - Unhealthy: reported unhealthy. We consider this a temporary health issue
@@ -3722,25 +4375,33 @@ import (
 	//
 	// In future we may want to introduce the PermanentlyUnhealthy Status.
 	health?: #ResourceHealthStatus @go(Health) @protobuf(2,bytes)
+
+	// message provides human-readable context for Health (e.g. "ECC error count exceeded threshold").
+	// This field is populated by the kubelet when ResourceHealthStatusMessage is enabled if the DRA plugin returns a message, and is null otherwise.
+	// +featureGate=ResourceHealthStatusMessage
+	// +optional
+	message?: string @go(Message,*string) @protobuf(6,bytes,opt)
 }
 
 // ContainerUser represents user identity information
 #ContainerUser: {
-	// Linux holds user identity information initially attached to the first process of the containers in Linux.
+
+	// linux holds user identity information initially attached to the first process of the containers in Linux.
 	// Note that the actual running identity can be changed if the process has enough privilege to do so.
 	// +optional
-	linux?: null | #LinuxContainerUser @go(Linux,*LinuxContainerUser) @protobuf(1,bytes,opt,casttype=LinuxContainerUser)
+	linux?: #LinuxContainerUser @go(Linux,*LinuxContainerUser) @protobuf(1,bytes,opt,casttype=LinuxContainerUser)
 }
 
 // LinuxContainerUser represents user identity information in Linux containers
 #LinuxContainerUser: {
-	// UID is the primary uid initially attached to the first process in the container
+
+	// uid is the primary uid initially attached to the first process in the container
 	uid: int64 @go(UID) @protobuf(1,varint)
 
-	// GID is the primary gid initially attached to the first process in the container
+	// gid is the primary gid initially attached to the first process in the container
 	gid: int64 @go(GID) @protobuf(2,varint)
 
-	// SupplementalGroups are the supplemental groups initially attached to the first process in the container
+	// supplementalGroups are the supplemental groups initially attached to the first process in the container
 	// +optional
 	// +listType=atomic
 	supplementalGroups?: [...int64] @go(SupplementalGroups,[]int64) @protobuf(3,varint,rep)
@@ -3748,14 +4409,15 @@ import (
 
 // PodPhase is a label for the condition of a pod at the current time.
 // +enum
+// +k8s:validation-gen-nolint
 #PodPhase: string // #enumPodPhase
 
 #enumPodPhase:
 	#PodPending |
-	#PodRunning |
-	#PodSucceeded |
-	#PodFailed |
-	#PodUnknown
+		#PodRunning |
+		#PodSucceeded |
+		#PodFailed |
+		#PodUnknown
 
 // PodPending means the pod has been accepted by the system, but one or more of the containers
 // has not been started. This includes time before being bound to a node, as well as time spent
@@ -3776,6 +4438,7 @@ import (
 
 // PodUnknown means that for some reason the state of the pod could not be obtained, typically due
 // to an error in communicating with the host of the pod.
+//
 // Deprecated: It isn't being set since 2015 (74da3b14b0c0f658b3bb8d2def5094686d0e9095)
 #PodUnknown: #PodPhase & "Unknown"
 
@@ -3784,13 +4447,15 @@ import (
 
 #enumPodConditionType:
 	#ContainersReady |
-	#PodInitialized |
-	#PodReady |
-	#PodScheduled |
-	#DisruptionTarget |
-	#PodReadyToStartContainers |
-	#PodResizePending |
-	#PodResizeInProgress
+		#PodInitialized |
+		#PodReady |
+		#PodScheduled |
+		#DisruptionTarget |
+		#PodReadyToStartContainers |
+		#PodResizePending |
+		#PodResizeInProgress |
+		#SchedulerEvaluationCompleted |
+		#AllContainersRestarting
 
 // ContainersReady indicates whether all containers in the pod are ready.
 #ContainersReady: #PodConditionType & "ContainersReady"
@@ -3826,6 +4491,15 @@ import (
 // requested in the middle of a previous pod resize that is still in progress.
 #PodResizeInProgress: #PodConditionType & "PodResizeInProgress"
 
+// SchedulerEvaluationCompleted indicates that the scheduler has completed its evaluation
+// (and any required preemption) for a deferred resize of an already-scheduled pod.
+// This condition is only ever set with status True. Rather than transitioning to False, it is
+// removed by the kubelet once it re-evaluates the resize, or if the resize is no longer deferred.
+#SchedulerEvaluationCompleted: #PodConditionType & "SchedulerEvaluationCompleted"
+
+// AllContainersRestarting indicates that all containers of the pod is being restarted.
+#AllContainersRestarting: #PodConditionType & "AllContainersRestarting"
+
 // PodReasonUnschedulable reason in PodScheduled PodCondition means that the scheduler
 // can't schedule the pod right now, for example due to insufficient resources in the cluster.
 #PodReasonUnschedulable: "Unschedulable"
@@ -3858,36 +4532,39 @@ import (
 // actuating the resize.
 #PodReasonError: "Error"
 
+// PodReasonDeferredPodResize reason in SchedulerEvaluationCompleted pod condition indicates
+// that the scheduler has completed feasibility evaluation or preemption for a deferred pod resize.
+#PodReasonDeferredPodResize: "DeferredPodResize"
+
 // PodCondition contains details for the current condition of this pod.
 #PodCondition: {
-	// Type is the type of the condition.
+
+	// type is the type of the condition.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
 	type: #PodConditionType @go(Type) @protobuf(1,bytes,opt,casttype=PodConditionType)
 
-	// If set, this represents the .metadata.generation that the pod condition was set based upon.
-	// This is an alpha field. Enable PodObservedGenerationTracking to be able to use this field.
-	// +featureGate=PodObservedGenerationTracking
+	// observedGeneration if set, this represents the .metadata.generation that the pod condition was set based upon.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(7,varint,opt)
 
-	// Status is the status of the condition.
+	// status is the status of the condition.
 	// Can be True, False, Unknown.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
 
-	// Last time we probed the condition.
+	// lastProbeTime is the last time we probed the condition.
 	// +optional
 	lastProbeTime?: metav1.#Time @go(LastProbeTime) @protobuf(3,bytes,opt)
 
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(4,bytes,opt)
 
-	// Unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is the unique, one-word, CamelCase reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(5,bytes,opt)
 
-	// Human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	// +optional
 	message?: string @go(Message) @protobuf(6,bytes,opt)
 }
@@ -3897,8 +4574,8 @@ import (
 
 #enumPodResizeStatus:
 	#PodResizeStatusInProgress |
-	#PodResizeStatusDeferred |
-	#PodResizeStatusInfeasible
+		#PodResizeStatusDeferred |
+		#PodResizeStatusInfeasible
 
 // Pod resources resize has been accepted by node and is being actuated.
 #PodResizeStatusInProgress: #PodResizeStatus & "InProgress"
@@ -3911,22 +4588,48 @@ import (
 
 // VolumeMountStatus shows status of volume mounts.
 #VolumeMountStatus: {
-	// Name corresponds to the name of the original VolumeMount.
+
+	// name corresponds to the name of the original VolumeMount.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// MountPath corresponds to the original VolumeMount.
+	// mountPath corresponds to the original VolumeMount.
 	mountPath: string @go(MountPath) @protobuf(2,bytes,opt)
 
-	// ReadOnly corresponds to the original VolumeMount.
+	// readOnly corresponds to the original VolumeMount.
 	// +optional
 	readOnly?: bool @go(ReadOnly) @protobuf(3,varint,opt)
 
-	// RecursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts).
+	// recursiveReadOnly must be set to Disabled, Enabled, or unspecified (for non-readonly mounts).
 	// An IfPossible value in the original VolumeMount must be translated to Disabled or Enabled,
 	// depending on the mount result.
-	// +featureGate=RecursiveReadOnlyMounts
 	// +optional
-	recursiveReadOnly?: null | #RecursiveReadOnlyMode @go(RecursiveReadOnly,*RecursiveReadOnlyMode) @protobuf(4,bytes,opt,casttype=RecursiveReadOnlyMode)
+	recursiveReadOnly?: #RecursiveReadOnlyMode @go(RecursiveReadOnly,*RecursiveReadOnlyMode) @protobuf(4,bytes,opt,casttype=RecursiveReadOnlyMode)
+
+	// volumeStatus represents volume-type-specific status about the mounted
+	// volume.
+	// +optional
+	volumeStatus?: #VolumeStatus @go(VolumeStatus,*VolumeStatus) @protobuf(5,bytes,opt)
+}
+
+// VolumeStatus represents the status of a mounted volume.
+// At most one of its members must be specified.
+#VolumeStatus: {
+
+	// image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.
+	// +featureGate=ImageVolumeWithDigest
+	// +optional
+	image?: #ImageVolumeStatus @go(Image,*ImageVolumeStatus) @protobuf(1,bytes,opt)
+}
+
+// ImageVolumeStatus represents the image-based volume status.
+#ImageVolumeStatus: {
+
+	// imageRef is the digest of the image used for this volume.
+	// It should have a value that's similar to the pod's status.containerStatuses[i].imageID.
+	// The ImageRef length should not exceed 256 characters.
+	// +kubebuilder:validation:MaxLength=256
+	// +required
+	imageRef: string @go(ImageRef) @protobuf(1,bytes,opt)
 }
 
 // RestartPolicy describes how the container should be restarted.
@@ -3934,35 +4637,98 @@ import (
 // If none of the following policies is specified, the default one
 // is RestartPolicyAlways.
 // +enum
+// +k8s:validation-gen-nolint
 #RestartPolicy: string // #enumRestartPolicy
 
 #enumRestartPolicy:
 	#RestartPolicyAlways |
-	#RestartPolicyOnFailure |
-	#RestartPolicyNever
+		#RestartPolicyOnFailure |
+		#RestartPolicyNever
 
 #RestartPolicyAlways:    #RestartPolicy & "Always"
 #RestartPolicyOnFailure: #RestartPolicy & "OnFailure"
 #RestartPolicyNever:     #RestartPolicy & "Never"
 
 // ContainerRestartPolicy is the restart policy for a single container.
-// This may only be set for init containers and only allowed value is "Always".
+// The only allowed values are "Always", "Never", and "OnFailure".
 #ContainerRestartPolicy: string // #enumContainerRestartPolicy
 
 #enumContainerRestartPolicy:
-	#ContainerRestartPolicyAlways
+	#ContainerRestartPolicyAlways |
+		#ContainerRestartPolicyNever |
+		#ContainerRestartPolicyOnFailure
 
-#ContainerRestartPolicyAlways: #ContainerRestartPolicy & "Always"
+#ContainerRestartPolicyAlways:    #ContainerRestartPolicy & "Always"
+#ContainerRestartPolicyNever:     #ContainerRestartPolicy & "Never"
+#ContainerRestartPolicyOnFailure: #ContainerRestartPolicy & "OnFailure"
+
+// ContainerRestartRule describes how a container exit is handled.
+#ContainerRestartRule: {
+
+	// action specifies the action taken on a container exit if the requirements
+	// are satisfied. The only possible value is "Restart" to restart the
+	// container.
+	// +required
+	action: #ContainerRestartRuleAction @go(Action) @protobuf(1,bytes,opt,casttype=ContainerRestartRuleAction)
+
+	// exitCodes represents the exit codes to check on container exits.
+	// +optional
+	// +oneOf=when
+	exitCodes?: #ContainerRestartRuleOnExitCodes @go(ExitCodes,*ContainerRestartRuleOnExitCodes) @protobuf(2,bytes,opt)
+}
+
+// ContainerRestartRuleAction describes the action to take when the
+// container exits.
+#ContainerRestartRuleAction: string // #enumContainerRestartRuleAction
+
+#enumContainerRestartRuleAction:
+	#ContainerRestartRuleActionRestart |
+		#ContainerRestartRuleActionRestartAllContainers
+
+#ContainerRestartRuleActionRestart:              #ContainerRestartRuleAction & "Restart"
+#ContainerRestartRuleActionRestartAllContainers: #ContainerRestartRuleAction & "RestartAllContainers"
+
+// ContainerRestartRuleOnExitCodes describes the condition
+// for handling an exited container based on its exit codes.
+#ContainerRestartRuleOnExitCodes: {
+
+	// operator represents the relationship between the container exit code(s) and the
+	// specified values. Possible values are:
+	// - In: the requirement is satisfied if the container exit code is in the
+	//   set of specified values.
+	// - NotIn: the requirement is satisfied if the container exit code is
+	//   not in the set of specified values.
+	// +required
+	operator: #ContainerRestartRuleOnExitCodesOperator @go(Operator) @protobuf(1,bytes,opt,casttype=ContainerRestartRuleOnExitCodesOperator)
+
+	// values specifies the set of values to check for container exit codes.
+	// At most 255 elements are allowed.
+	// +optional
+	// +listType=set
+	values?: [...int32] @go(Values,[]int32) @protobuf(2,varint,rep)
+}
+
+// ContainerRestartRuleOnExitCodesOperator describes the operator
+// to take for the exit codes.
+#ContainerRestartRuleOnExitCodesOperator: string // #enumContainerRestartRuleOnExitCodesOperator
+
+#enumContainerRestartRuleOnExitCodesOperator:
+	#ContainerRestartRuleOnExitCodesOpIn |
+		#ContainerRestartRuleOnExitCodesOpNotIn
+
+#ContainerRestartRuleOnExitCodesOpIn:    #ContainerRestartRuleOnExitCodesOperator & "In"
+#ContainerRestartRuleOnExitCodesOpNotIn: #ContainerRestartRuleOnExitCodesOperator & "NotIn"
 
 // DNSPolicy defines how a pod's DNS will be configured.
 // +enum
+// +k8s:validation-gen-nolint
 #DNSPolicy: string // #enumDNSPolicy
 
 #enumDNSPolicy:
 	#DNSClusterFirstWithHostNet |
-	#DNSClusterFirst |
-	#DNSDefault |
-	#DNSNone
+		#DNSClusterFirst |
+		#DNSDefault |
+		#DNSNone
 
 // DNSClusterFirstWithHostNet indicates that the pod should use cluster DNS
 // first, if it is available, then fall back on the default
@@ -3983,6 +4749,27 @@ import (
 // DNSConfig.
 #DNSNone: #DNSPolicy & "None"
 
+// PodNetwork selects whether a pod is attached to the pod network.
+// +enum
+// +k8s:enum
+#PodNetwork: string // #enumPodNetwork
+
+#enumPodNetwork:
+	#PodNetworkDefault |
+		#PodNetworkIsolated
+
+// PodNetworkDefault attaches the pod to the pod network (the network that
+// Kubernetes connects every pod to unless the pod opts out). The container
+// runtime performs its configured network plumbing and the pod is assigned
+// pod IPs. This is the historical behavior (for non-hostNetwork pods).
+#PodNetworkDefault: #PodNetwork & "Default"
+
+// PodNetworkIsolated does not attach the pod to the pod network. The pod gets
+// an isolated network namespace with only the loopback interface
+// configured. The pod's podIPs are left unset and the pod is never
+// selected into Services.
+#PodNetworkIsolated: #PodNetwork & "Isolated"
+
 // DefaultTerminationGracePeriodSeconds indicates the default duration in
 // seconds a pod needs to terminate gracefully.
 #DefaultTerminationGracePeriodSeconds: 30
@@ -3992,6 +4779,8 @@ import (
 // by the node selector terms.
 // +structType=atomic
 #NodeSelector: {
+
+	// nodeSelectorTerms is a list of node selector terms. The terms are ORed.
 	// Required. A list of node selector terms. The terms are ORed.
 	// +listType=atomic
 	nodeSelectorTerms: [...#NodeSelectorTerm] @go(NodeSelectorTerms,[]NodeSelectorTerm) @protobuf(1,bytes,rep)
@@ -4002,12 +4791,13 @@ import (
 // The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
 // +structType=atomic
 #NodeSelectorTerm: {
-	// A list of node selector requirements by node's labels.
+
+	// matchExpressions is a list of node selector requirements by node's labels.
 	// +optional
 	// +listType=atomic
 	matchExpressions?: [...#NodeSelectorRequirement] @go(MatchExpressions,[]NodeSelectorRequirement) @protobuf(1,bytes,rep)
 
-	// A list of node selector requirements by node's fields.
+	// matchFields is a list of node selector requirements by node's fields.
 	// +optional
 	// +listType=atomic
 	matchFields?: [...#NodeSelectorRequirement] @go(MatchFields,[]NodeSelectorRequirement) @protobuf(2,bytes,rep)
@@ -4016,14 +4806,15 @@ import (
 // A node selector requirement is a selector that contains values, a key, and an operator
 // that relates the key and values.
 #NodeSelectorRequirement: {
-	// The label key that the selector applies to.
+
+	// key is the label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
-	// Represents a key's relationship to a set of values.
+	// operator represents a key's relationship to a set of values.
 	// Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
 	operator: #NodeSelectorOperator @go(Operator) @protobuf(2,bytes,opt,casttype=NodeSelectorOperator)
 
-	// An array of string values. If the operator is In or NotIn,
+	// values is an array of string values. If the operator is In or NotIn,
 	// the values array must be non-empty. If the operator is Exists or DoesNotExist,
 	// the values array must be empty. If the operator is Gt or Lt, the values
 	// array must have a single element, which will be interpreted as an integer.
@@ -4036,15 +4827,16 @@ import (
 // A node selector operator is the set of operators that can be used in
 // a node selector requirement.
 // +enum
+// +k8s:validation-gen-nolint
 #NodeSelectorOperator: string // #enumNodeSelectorOperator
 
 #enumNodeSelectorOperator:
 	#NodeSelectorOpIn |
-	#NodeSelectorOpNotIn |
-	#NodeSelectorOpExists |
-	#NodeSelectorOpDoesNotExist |
-	#NodeSelectorOpGt |
-	#NodeSelectorOpLt
+		#NodeSelectorOpNotIn |
+		#NodeSelectorOpExists |
+		#NodeSelectorOpDoesNotExist |
+		#NodeSelectorOpGt |
+		#NodeSelectorOpLt
 
 #NodeSelectorOpIn:           #NodeSelectorOperator & "In"
 #NodeSelectorOpNotIn:        #NodeSelectorOperator & "NotIn"
@@ -4060,6 +4852,9 @@ import (
 // This is an alpha feature and may change in the future.
 // +structType=atomic
 #TopologySelectorTerm: {
+
+	// matchLabelExpressions is a list of topology selector requirements by labels.
+	// Usage: Fields of type []TopologySelectorTerm must be listType=atomic.
 	// A list of topology selector requirements by labels.
 	// +optional
 	// +listType=atomic
@@ -4069,33 +4864,36 @@ import (
 // A topology selector requirement is a selector that matches given label.
 // This is an alpha feature and may change in the future.
 #TopologySelectorLabelRequirement: {
-	// The label key that the selector applies to.
+
+	// key is the label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
-	// An array of string values. One value must match the label to be selected.
-	// Each entry in Values is ORed.
+	// values is an array of string values. One value must match the label to be selected.
+	// Each entry in values is ORed.
 	// +listType=atomic
 	values: [...string] @go(Values,[]string) @protobuf(2,bytes,rep)
 }
 
 // Affinity is a group of affinity scheduling rules.
 #Affinity: {
-	// Describes node affinity scheduling rules for the pod.
-	// +optional
-	nodeAffinity?: null | #NodeAffinity @go(NodeAffinity,*NodeAffinity) @protobuf(1,bytes,opt)
 
-	// Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+	// nodeAffinity describes node affinity scheduling rules for the pod.
 	// +optional
-	podAffinity?: null | #PodAffinity @go(PodAffinity,*PodAffinity) @protobuf(2,bytes,opt)
+	nodeAffinity?: #NodeAffinity @go(NodeAffinity,*NodeAffinity) @protobuf(1,bytes,opt)
 
-	// Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+	// podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
 	// +optional
-	podAntiAffinity?: null | #PodAntiAffinity @go(PodAntiAffinity,*PodAntiAffinity) @protobuf(3,bytes,opt)
+	podAffinity?: #PodAffinity @go(PodAffinity,*PodAffinity) @protobuf(2,bytes,opt)
+
+	// podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+	// +optional
+	podAntiAffinity?: #PodAntiAffinity @go(PodAntiAffinity,*PodAntiAffinity) @protobuf(3,bytes,opt)
 }
 
 // Pod affinity is a group of inter pod affinity scheduling rules.
 #PodAffinity: {
-	// If the affinity requirements specified by this field are not met at
+
+	// requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the affinity requirements specified by this field cease to be met
 	// at some point during pod execution (e.g. due to a pod label update), the
@@ -4106,7 +4904,7 @@ import (
 	// +listType=atomic
 	requiredDuringSchedulingIgnoredDuringExecution?: [...#PodAffinityTerm] @go(RequiredDuringSchedulingIgnoredDuringExecution,[]PodAffinityTerm) @protobuf(1,bytes,rep)
 
-	// The scheduler will prefer to schedule pods to nodes that satisfy
+	// preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
 	// the affinity expressions specified by this field, but it may choose
 	// a node that violates one or more of the expressions. The node that is
 	// most preferred is the one with the greatest sum of weights, i.e.
@@ -4122,7 +4920,8 @@ import (
 
 // Pod anti affinity is a group of inter pod anti affinity scheduling rules.
 #PodAntiAffinity: {
-	// If the anti-affinity requirements specified by this field are not met at
+
+	// requiredDuringSchedulingIgnoredDuringExecution specifies that if the anti-affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the anti-affinity requirements specified by this field cease to be met
 	// at some point during pod execution (e.g. due to a pod label update), the
@@ -4133,14 +4932,14 @@ import (
 	// +listType=atomic
 	requiredDuringSchedulingIgnoredDuringExecution?: [...#PodAffinityTerm] @go(RequiredDuringSchedulingIgnoredDuringExecution,[]PodAffinityTerm) @protobuf(1,bytes,rep)
 
-	// The scheduler will prefer to schedule pods to nodes that satisfy
+	// preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
 	// the anti-affinity expressions specified by this field, but it may choose
 	// a node that violates one or more of the expressions. The node that is
 	// most preferred is the one with the greatest sum of weights, i.e.
 	// for each node that meets all of the scheduling requirements (resource
 	// request, requiredDuringScheduling anti-affinity expressions, etc.),
-	// compute a sum by iterating through the elements of this field and adding
-	// "weight" to the sum if the node has pods which matches the corresponding podAffinityTerm; the
+	// compute a sum by iterating through the elements of this field and subtracting
+	// "weight" from the sum if the node has pods which matches the corresponding podAffinityTerm; the
 	// node(s) with the highest sum are the most preferred.
 	// +optional
 	// +listType=atomic
@@ -4149,11 +4948,12 @@ import (
 
 // The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
 #WeightedPodAffinityTerm: {
+
 	// weight associated with matching the corresponding podAffinityTerm,
 	// in the range 1-100.
 	weight: int32 @go(Weight) @protobuf(1,varint,opt)
 
-	// Required. A pod affinity term, associated with the corresponding weight.
+	// podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
 	podAffinityTerm: #PodAffinityTerm @go(PodAffinityTerm) @protobuf(2,bytes,opt)
 }
 
@@ -4164,10 +4964,11 @@ import (
 // the label with key <topologyKey> matches that of any node on which
 // a pod of the set of pods is running
 #PodAffinityTerm: {
-	// A label query over a set of resources, in this case pods.
+
+	// labelSelector is a label query over a set of resources, in this case pods.
 	// If it's null, this PodAffinityTerm matches with no Pods.
 	// +optional
-	labelSelector?: null | metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
+	labelSelector?: metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
 
 	// namespaces specifies a static list of namespace names that the term applies to.
 	// The term is applied to the union of the namespaces listed in this field
@@ -4177,6 +4978,7 @@ import (
 	// +listType=atomic
 	namespaces?: [...string] @go(Namespaces,[]string) @protobuf(2,bytes,rep)
 
+	// topologyKey is the key of the node label that the system uses to denote such a topology domain.
 	// This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching
 	// the labelSelector in the specified namespaces, where co-located is defined as running on a node
 	// whose value of the label with key topologyKey matches that of any node on which any of the
@@ -4184,15 +4986,15 @@ import (
 	// Empty topologyKey is not allowed.
 	topologyKey: string @go(TopologyKey) @protobuf(3,bytes,opt)
 
-	// A label query over the set of namespaces that the term applies to.
+	// namespaceSelector is a label query over the set of namespaces that the term applies to.
 	// The term is applied to the union of the namespaces selected by this field
 	// and the ones listed in the namespaces field.
 	// null selector and null or empty namespaces list means "this pod's namespace".
 	// An empty selector ({}) matches all namespaces.
 	// +optional
-	namespaceSelector?: null | metav1.#LabelSelector @go(NamespaceSelector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
+	namespaceSelector?: metav1.#LabelSelector @go(NamespaceSelector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
 
-	// MatchLabelKeys is a set of pod label keys to select which pods will
+	// matchLabelKeys is a set of pod label keys to select which pods will
 	// be taken into consideration. The keys are used to lookup values from the
 	// incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)`
 	// to select the group of existing pods which pods will be taken into consideration
@@ -4205,7 +5007,7 @@ import (
 	// +optional
 	matchLabelKeys?: [...string] @go(MatchLabelKeys,[]string) @protobuf(5,bytes,opt)
 
-	// MismatchLabelKeys is a set of pod label keys to select which pods will
+	// mismatchLabelKeys is a set of pod label keys to select which pods will
 	// be taken into consideration. The keys are used to lookup values from the
 	// incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)`
 	// to select the group of existing pods which pods will be taken into consideration
@@ -4221,15 +5023,16 @@ import (
 
 // Node affinity is a group of node affinity scheduling rules.
 #NodeAffinity: {
-	// If the affinity requirements specified by this field are not met at
+
+	// requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the affinity requirements specified by this field cease to be met
 	// at some point during pod execution (e.g. due to an update), the system
 	// may or may not try to eventually evict the pod from its node.
 	// +optional
-	requiredDuringSchedulingIgnoredDuringExecution?: null | #NodeSelector @go(RequiredDuringSchedulingIgnoredDuringExecution,*NodeSelector) @protobuf(1,bytes,opt)
+	requiredDuringSchedulingIgnoredDuringExecution?: #NodeSelector @go(RequiredDuringSchedulingIgnoredDuringExecution,*NodeSelector) @protobuf(1,bytes,opt)
 
-	// The scheduler will prefer to schedule pods to nodes that satisfy
+	// preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
 	// the affinity expressions specified by this field, but it may choose
 	// a node that violates one or more of the expressions. The node that is
 	// most preferred is the one with the greatest sum of weights, i.e.
@@ -4246,41 +5049,44 @@ import (
 // An empty preferred scheduling term matches all objects with implicit weight 0
 // (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
 #PreferredSchedulingTerm: {
-	// Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+
+	// weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
 	weight: int32 @go(Weight) @protobuf(1,varint,opt)
 
-	// A node selector term, associated with the corresponding weight.
+	// preference is a node selector term, associated with the corresponding weight.
 	preference: #NodeSelectorTerm @go(Preference) @protobuf(2,bytes,opt)
 }
 
 // The node this Taint is attached to has the "effect" on
 // any pod that does not tolerate the Taint.
 #Taint: {
-	// Required. The taint key to be applied to a node.
+
+	// key is the taint key to be applied to a node. Required.
+	// The taint key to be applied to a node.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
-	// The taint value corresponding to the taint key.
+	// value is the taint value corresponding to the taint key.
 	// +optional
 	value?: string @go(Value) @protobuf(2,bytes,opt)
 
-	// Required. The effect of the taint on pods
-	// that do not tolerate the taint.
+	// effect is the effect of the taint on pods
+	// that do not tolerate the taint. Required.
 	// Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
 	effect: #TaintEffect @go(Effect) @protobuf(3,bytes,opt,casttype=TaintEffect)
 
-	// TimeAdded represents the time at which the taint was added.
-	// It is only written for NoExecute taints.
+	// timeAdded represents the time at which the taint was added.
 	// +optional
-	timeAdded?: null | metav1.#Time @go(TimeAdded,*metav1.Time) @protobuf(4,bytes,opt)
+	timeAdded?: metav1.#Time @go(TimeAdded,*metav1.Time) @protobuf(4,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #TaintEffect: string // #enumTaintEffect
 
 #enumTaintEffect:
 	#TaintEffectNoSchedule |
-	#TaintEffectPreferNoSchedule |
-	#TaintEffectNoExecute
+		#TaintEffectPreferNoSchedule |
+		#TaintEffectNoExecute
 
 // Do not allow new pods to schedule onto the node unless they tolerate the taint,
 // but allow all pods submitted to Kubelet without going through the scheduler
@@ -4300,56 +5106,67 @@ import (
 // The pod this Toleration is attached to tolerates any taint that matches
 // the triple <key,value,effect> using the matching operator <operator>.
 #Toleration: {
-	// Key is the taint key that the toleration applies to. Empty means match all taint keys.
+
+	// key is the taint key that the toleration applies to. Empty means match all taint keys.
 	// If the key is empty, operator must be Exists; this combination means to match all values and all keys.
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:format=k8s-label-key
 	key?: string @go(Key) @protobuf(1,bytes,opt)
 
-	// Operator represents a key's relationship to the value.
-	// Valid operators are Exists and Equal. Defaults to Equal.
+	// operator represents a key's relationship to the value.
+	// Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
 	// Exists is equivalent to wildcard for value, so that a pod can
 	// tolerate all taints of a particular category.
+	// Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
 	// +optional
 	operator?: #TolerationOperator @go(Operator) @protobuf(2,bytes,opt,casttype=TolerationOperator)
 
-	// Value is the taint value the toleration matches to.
+	// value is the taint value the toleration matches to.
 	// If the operator is Exists, the value should be empty, otherwise just a regular string.
 	// +optional
 	value?: string @go(Value) @protobuf(3,bytes,opt)
 
-	// Effect indicates the taint effect to match. Empty means match all taint effects.
+	// effect indicates the taint effect to match. Empty means match all taint effects.
 	// When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
 	// +optional
 	effect?: #TaintEffect @go(Effect) @protobuf(4,bytes,opt,casttype=TaintEffect)
 
-	// TolerationSeconds represents the period of time the toleration (which must be
+	// tolerationSeconds represents the period of time the toleration (which must be
 	// of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,
 	// it is not set, which means tolerate the taint forever (do not evict). Zero and
 	// negative values will be treated as 0 (evict immediately) by the system.
 	// +optional
-	tolerationSeconds?: null | int64 @go(TolerationSeconds,*int64) @protobuf(5,varint,opt)
+	tolerationSeconds?: int64 @go(TolerationSeconds,*int64) @protobuf(5,varint,opt)
 }
 
 // A toleration operator is the set of operators that can be used in a toleration.
 // +enum
+// +k8s:validation-gen-nolint
 #TolerationOperator: string // #enumTolerationOperator
 
 #enumTolerationOperator:
 	#TolerationOpExists |
-	#TolerationOpEqual
+		#TolerationOpEqual |
+		#TolerationOpLt |
+		#TolerationOpGt
 
 #TolerationOpExists: #TolerationOperator & "Exists"
 #TolerationOpEqual:  #TolerationOperator & "Equal"
+#TolerationOpLt:     #TolerationOperator & "Lt"
+#TolerationOpGt:     #TolerationOperator & "Gt"
 
 // PodReadinessGate contains the reference to a pod condition
 #PodReadinessGate: {
-	// ConditionType refers to a condition in the pod's condition list with matching type.
+
+	// conditionType refers to a condition in the pod's condition list with matching type.
 	conditionType: #PodConditionType @go(ConditionType) @protobuf(1,bytes,opt,casttype=PodConditionType)
 }
 
 // PodSpec is a description of a pod.
 #PodSpec: {
-	// List of volumes that can be mounted by containers belonging to the pod.
+
+	// volumes is the list of volumes that can be mounted by containers belonging to the pod.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes
 	// +optional
 	// +patchMergeKey=name
@@ -4358,7 +5175,7 @@ import (
 	// +listMapKey=name
 	volumes?: [...#Volume] @go(Volumes,[]Volume) @protobuf(1,bytes,rep)
 
-	// List of initialization containers belonging to the pod.
+	// initContainers is the list of initialization containers belonging to the pod.
 	// Init containers are executed in order prior to containers being started. If any
 	// init container fails, the pod is considered to have failed and is handled according
 	// to its restartPolicy. The name for an init container or normal container must be
@@ -4375,9 +5192,10 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=name
+	// +k8s:alpha(since: "1.38")=+k8s:optional
 	initContainers?: [...#Container] @go(InitContainers,[]Container) @protobuf(20,bytes,rep)
 
-	// List of containers belonging to the pod.
+	// containers is the list of containers belonging to the pod.
 	// Containers cannot currently be added or removed.
 	// There must be at least one container in a Pod.
 	// Cannot be updated.
@@ -4385,9 +5203,10 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=name
+	// +k8s:alpha(since: "1.38")=+k8s:required
 	containers: [...#Container] @go(Containers,[]Container) @protobuf(2,bytes,rep)
 
-	// List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing
+	// ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing
 	// pod to perform user-initiated actions such as debugging. This list cannot be specified when
 	// creating a pod, and it cannot be modified by updating the pod spec. In order to add an
 	// ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
@@ -4396,16 +5215,17 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=name
+	// +k8s:alpha(since: "1.38")=+k8s:optional
 	ephemeralContainers?: [...#EphemeralContainer] @go(EphemeralContainers,[]EphemeralContainer) @protobuf(34,bytes,rep)
 
-	// Restart policy for all containers within the pod.
+	// restartPolicy is the restart policy for all containers within the pod.
 	// One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted.
 	// Default to Always.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
 	// +optional
 	restartPolicy?: #RestartPolicy @go(RestartPolicy) @protobuf(3,bytes,opt,casttype=RestartPolicy)
 
-	// Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request.
+	// terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request.
 	// Value must be non-negative integer. The value zero indicates stop immediately via
 	// the kill signal (no opportunity to shut down).
 	// If this value is nil, the default grace period will be used instead.
@@ -4414,15 +5234,18 @@ import (
 	// Set this value longer than the expected cleanup time for your process.
 	// Defaults to 30 seconds.
 	// +optional
-	terminationGracePeriodSeconds?: null | int64 @go(TerminationGracePeriodSeconds,*int64) @protobuf(4,varint,opt)
+	terminationGracePeriodSeconds?: int64 @go(TerminationGracePeriodSeconds,*int64) @protobuf(4,varint,opt)
 
-	// Optional duration in seconds the pod may be active on the node relative to
+	// activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to
 	// StartTime before the system will actively try to mark it failed and kill associated containers.
 	// Value must be a positive integer.
 	// +optional
-	activeDeadlineSeconds?: null | int64 @go(ActiveDeadlineSeconds,*int64) @protobuf(5,varint,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:minimum=1
+	// +k8s:alpha(since: "1.38")=+k8s:maximum=2147483647
+	activeDeadlineSeconds?: int64 @go(ActiveDeadlineSeconds,*int64) @protobuf(5,varint,opt)
 
-	// Set DNS policy for the pod.
+	// dnsPolicy sets the DNS policy for the pod.
 	// Defaults to "ClusterFirst".
 	// Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'.
 	// DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy.
@@ -4431,29 +5254,29 @@ import (
 	// +optional
 	dnsPolicy?: #DNSPolicy @go(DNSPolicy) @protobuf(6,bytes,opt,casttype=DNSPolicy)
 
-	// NodeSelector is a selector which must be true for the pod to fit on a node.
+	// nodeSelector is a selector which must be true for the pod to fit on a node.
 	// Selector which must match a node's labels for the pod to be scheduled on that node.
 	// More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
 	// +optional
 	// +mapType=atomic
 	nodeSelector?: {[string]: string} @go(NodeSelector,map[string]string) @protobuf(7,bytes,rep)
 
-	// ServiceAccountName is the name of the ServiceAccount to use to run this pod.
+	// serviceAccountName is the name of the ServiceAccount to use to run this pod.
 	// More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
 	// +optional
 	serviceAccountName?: string @go(ServiceAccountName) @protobuf(8,bytes,opt)
 
-	// DeprecatedServiceAccount is a deprecated alias for ServiceAccountName.
+	// serviceAccount is a deprecated alias for ServiceAccountName.
+	//
 	// Deprecated: Use serviceAccountName instead.
-	// +k8s:conversion-gen=false
 	// +optional
 	serviceAccount?: string @go(DeprecatedServiceAccount) @protobuf(9,bytes,opt)
 
-	// AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+	// automountServiceAccountToken indicates whether a service account token should be automatically mounted.
 	// +optional
-	automountServiceAccountToken?: null | bool @go(AutomountServiceAccountToken,*bool) @protobuf(21,varint,opt)
+	automountServiceAccountToken?: bool @go(AutomountServiceAccountToken,*bool) @protobuf(21,varint,opt)
 
-	// NodeName indicates in which node this pod is scheduled.
+	// nodeName indicates in which node this pod is scheduled.
 	// If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName.
 	// Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod.
 	// This field should not be used to express a desire for the pod to be scheduled on a specific node.
@@ -4461,40 +5284,41 @@ import (
 	// +optional
 	nodeName?: string @go(NodeName) @protobuf(10,bytes,opt)
 
-	// Host networking requested for this pod. Use the host's network namespace.
-	// If this option is set, the ports that will be used must be specified.
+	// hostNetwork indicates that the pod should use the host's network namespace.
+	// When using hostNetwork you should specify ports so the scheduler is aware.
+	// When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`,
+	// and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`.
 	// Default to false.
-	// +k8s:conversion-gen=false
+	// When true, podNetwork may not be set: the pod has no network namespace
+	// of its own.
 	// +optional
 	hostNetwork?: bool @go(HostNetwork) @protobuf(11,varint,opt)
 
-	// Use the host's pid namespace.
+	// hostPID uses the host's pid namespace.
 	// Optional: Default to false.
-	// +k8s:conversion-gen=false
 	// +optional
 	hostPID?: bool @go(HostPID) @protobuf(12,varint,opt)
 
-	// Use the host's ipc namespace.
+	// hostIPC uses the host's ipc namespace.
 	// Optional: Default to false.
-	// +k8s:conversion-gen=false
 	// +optional
 	hostIPC?: bool @go(HostIPC) @protobuf(13,varint,opt)
 
-	// Share a single process namespace between all of the containers in a pod.
+	// shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod.
 	// When this is set containers will be able to view and signal processes from other containers
 	// in the same pod, and the first process in each container will not be assigned PID 1.
 	// HostPID and ShareProcessNamespace cannot both be set.
 	// Optional: Default to false.
-	// +k8s:conversion-gen=false
 	// +optional
-	shareProcessNamespace?: null | bool @go(ShareProcessNamespace,*bool) @protobuf(27,varint,opt)
+	shareProcessNamespace?: bool @go(ShareProcessNamespace,*bool) @protobuf(27,varint,opt)
 
-	// SecurityContext holds pod-level security attributes and common container settings.
+	// securityContext holds pod-level security attributes and common container settings.
 	// Optional: Defaults to empty.  See type description for default values of each field.
 	// +optional
-	securityContext?: null | #PodSecurityContext @go(SecurityContext,*PodSecurityContext) @protobuf(14,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	securityContext?: #PodSecurityContext @go(SecurityContext,*PodSecurityContext) @protobuf(14,bytes,opt)
 
-	// ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec.
+	// imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec.
 	// If specified, these secrets will be passed to individual puller implementations for them to use.
 	// More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
 	// +optional
@@ -4504,31 +5328,33 @@ import (
 	// +listMapKey=name
 	imagePullSecrets?: [...#LocalObjectReference] @go(ImagePullSecrets,[]LocalObjectReference) @protobuf(15,bytes,rep)
 
-	// Specifies the hostname of the Pod
+	// hostname specifies the hostname of the Pod
 	// If not specified, the pod's hostname will be set to a system-defined value.
 	// +optional
 	hostname?: string @go(Hostname) @protobuf(16,bytes,opt)
 
+	// subdomain specifies the subdomain of the Pod.
 	// If specified, the fully qualified Pod hostname will be "<hostname>.<subdomain>.<pod namespace>.svc.<cluster domain>".
 	// If not specified, the pod will not have a domainname at all.
 	// +optional
 	subdomain?: string @go(Subdomain) @protobuf(17,bytes,opt)
 
-	// If specified, the pod's scheduling constraints
+	// affinity specifies the pod's scheduling constraints
 	// +optional
-	affinity?: null | #Affinity @go(Affinity,*Affinity) @protobuf(18,bytes,opt)
+	affinity?: #Affinity @go(Affinity,*Affinity) @protobuf(18,bytes,opt)
 
-	// If specified, the pod will be dispatched by specified scheduler.
+	// schedulerName specifies the scheduler to dispatch the pod.
 	// If not specified, the pod will be dispatched by default scheduler.
 	// +optional
 	schedulerName?: string @go(SchedulerName) @protobuf(19,bytes,opt)
 
-	// If specified, the pod's tolerations.
+	// tolerations specifies the pod's tolerations.
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.38")=+k8s:optional
 	tolerations?: [...#Toleration] @go(Tolerations,[]Toleration) @protobuf(22,bytes,opt)
 
-	// HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts
+	// hostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts
 	// file if specified.
 	// +optional
 	// +patchMergeKey=ip
@@ -4537,7 +5363,7 @@ import (
 	// +listMapKey=ip
 	hostAliases?: [...#HostAlias] @go(HostAliases,[]HostAlias) @protobuf(23,bytes,rep)
 
-	// If specified, indicates the pod's priority. "system-node-critical" and
+	// priorityClassName if specified, indicates the pod's priority. "system-node-critical" and
 	// "system-cluster-critical" are two special keywords which indicate the
 	// highest priorities with the former being the highest priority. Any other
 	// name must be defined by creating a PriorityClass object with that name.
@@ -4546,21 +5372,21 @@ import (
 	// +optional
 	priorityClassName?: string @go(PriorityClassName) @protobuf(24,bytes,opt)
 
-	// The priority value. Various system components use this field to find the
+	// priority specifies the priority value. Various system components use this field to find the
 	// priority of the pod. When Priority Admission Controller is enabled, it
 	// prevents users from setting this field. The admission controller populates
 	// this field from PriorityClassName.
 	// The higher the value, the higher the priority.
 	// +optional
-	priority?: null | int32 @go(Priority,*int32) @protobuf(25,bytes,opt)
+	priority?: int32 @go(Priority,*int32) @protobuf(25,bytes,opt)
 
-	// Specifies the DNS parameters of a pod.
+	// dnsConfig specifies the DNS parameters of a pod.
 	// Parameters specified here will be merged to the generated DNS
 	// configuration based on DNSPolicy.
 	// +optional
-	dnsConfig?: null | #PodDNSConfig @go(DNSConfig,*PodDNSConfig) @protobuf(26,bytes,opt)
+	dnsConfig?: #PodDNSConfig @go(DNSConfig,*PodDNSConfig) @protobuf(26,bytes,opt)
 
-	// If specified, all readiness gates will be evaluated for pod readiness.
+	// readinessGates if specified, all readiness gates will be evaluated for pod readiness.
 	// A pod is ready when all its containers are ready AND
 	// all conditions specified in the readiness gates have status equal to "True"
 	// More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
@@ -4568,27 +5394,29 @@ import (
 	// +listType=atomic
 	readinessGates?: [...#PodReadinessGate] @go(ReadinessGates,[]PodReadinessGate) @protobuf(28,bytes,opt)
 
-	// RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used
+	// runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used
 	// to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run.
 	// If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an
 	// empty definition that uses the default runtime handler.
 	// More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
 	// +optional
-	runtimeClassName?: null | string @go(RuntimeClassName,*string) @protobuf(29,bytes,opt)
+	runtimeClassName?: string @go(RuntimeClassName,*string) @protobuf(29,bytes,opt)
 
-	// EnableServiceLinks indicates whether information about services should be injected into pod's
+	// enableServiceLinks indicates whether information about services should be injected into pod's
 	// environment variables, matching the syntax of Docker links.
 	// Optional: Defaults to true.
 	// +optional
-	enableServiceLinks?: null | bool @go(EnableServiceLinks,*bool) @protobuf(30,varint,opt)
+	enableServiceLinks?: bool @go(EnableServiceLinks,*bool) @protobuf(30,varint,opt)
 
-	// PreemptionPolicy is the Policy for preempting pods with lower priority.
+	// preemptionPolicy is the Policy for preempting pods with lower priority.
 	// One of Never, PreemptLowerPriority.
+	// When Priority Admission Controller is enabled, it prevents users from setting
+	// this field. The admission controller populates this field from PriorityClassName.
 	// Defaults to PreemptLowerPriority if unset.
 	// +optional
-	preemptionPolicy?: null | #PreemptionPolicy @go(PreemptionPolicy,*PreemptionPolicy) @protobuf(31,bytes,opt)
+	preemptionPolicy?: #PreemptionPolicy @go(PreemptionPolicy,*PreemptionPolicy) @protobuf(31,bytes,opt)
 
-	// Overhead represents the resource overhead associated with running a pod for a given RuntimeClass.
+	// overhead represents the resource overhead associated with running a pod for a given RuntimeClass.
 	// This field will be autopopulated at admission time by the RuntimeClass admission controller. If
 	// the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests.
 	// The RuntimeClass admission controller will reject Pod create requests which have the overhead already
@@ -4598,7 +5426,7 @@ import (
 	// +optional
 	overhead?: #ResourceList @go(Overhead) @protobuf(32,bytes,opt)
 
-	// TopologySpreadConstraints describes how a group of pods ought to spread across topology
+	// topologySpreadConstraints describes how a group of pods ought to spread across topology
 	// domains. Scheduler will schedule pods in a way which abides by the constraints.
 	// All topologySpreadConstraints are ANDed.
 	// +optional
@@ -4609,15 +5437,15 @@ import (
 	// +listMapKey=whenUnsatisfiable
 	topologySpreadConstraints?: [...#TopologySpreadConstraint] @go(TopologySpreadConstraints,[]TopologySpreadConstraint) @protobuf(33,bytes,opt)
 
-	// If true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default).
+	// setHostnameAsFQDN if true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default).
 	// In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname).
 	// In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN.
 	// If a pod does not have FQDN, this has no effect.
 	// Default to false.
 	// +optional
-	setHostnameAsFQDN?: null | bool @go(SetHostnameAsFQDN,*bool) @protobuf(35,varint,opt)
+	setHostnameAsFQDN?: bool @go(SetHostnameAsFQDN,*bool) @protobuf(35,varint,opt)
 
-	// Specifies the OS of the containers in the pod.
+	// os specifies the OS of the containers in the pod.
 	// Some pod and container fields are restricted if this is set.
 	//
 	// If the OS field is set to linux, the following fields must be unset:
@@ -4627,6 +5455,7 @@ import (
 	// - spec.hostPID
 	// - spec.hostIPC
 	// - spec.hostUsers
+	// - spec.resources
 	// - spec.securityContext.appArmorProfile
 	// - spec.securityContext.seLinuxOptions
 	// - spec.securityContext.seccompProfile
@@ -4648,10 +5477,11 @@ import (
 	// - spec.containers[*].securityContext.procMount
 	// - spec.containers[*].securityContext.runAsUser
 	// - spec.containers[*].securityContext.runAsGroup
+	// - spec.containers[*].securityContext.cgroupOptions
 	// +optional
-	os?: null | #PodOS @go(OS,*PodOS) @protobuf(36,bytes,opt)
+	os?: #PodOS @go(OS,*PodOS) @protobuf(36,bytes,opt)
 
-	// Use the host's user namespace.
+	// hostUsers specifies whether to use the host's user namespace.
 	// Optional: Default to true.
 	// If set to true or not present, the pod will be run in the host user namespace, useful
 	// for when the pod needs a feature only available to the host user namespace, such as
@@ -4659,12 +5489,10 @@ import (
 	// When set to false, a new userns is created for the pod. Setting false is useful for
 	// mitigating container breakout vulnerabilities even allowing users to run their
 	// containers as root without actually having root privileges on the host.
-	// This field is alpha-level and is only honored by servers that enable the UserNamespacesSupport feature.
-	// +k8s:conversion-gen=false
 	// +optional
-	hostUsers?: null | bool @go(HostUsers,*bool) @protobuf(37,bytes,opt)
+	hostUsers?: bool @go(HostUsers,*bool) @protobuf(37,bytes,opt)
 
-	// SchedulingGates is an opaque list of values that if specified will block scheduling the pod.
+	// schedulingGates is an opaque list of values that if specified will block scheduling the pod.
 	// If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the
 	// scheduler will not attempt to schedule the pod.
 	//
@@ -4677,38 +5505,112 @@ import (
 	// +optional
 	schedulingGates?: [...#PodSchedulingGate] @go(SchedulingGates,[]PodSchedulingGate) @protobuf(38,bytes,opt)
 
-	// ResourceClaims defines which ResourceClaims must be allocated
+	// resourceClaims defines which ResourceClaims must be allocated
 	// and reserved before the Pod is allowed to start. The resources
 	// will be made available to those containers which consume them
 	// by name.
-	//
-	// This is an alpha field and requires enabling the
-	// DynamicResourceAllocation feature gate.
-	//
 	// This field is immutable.
 	//
 	// +patchMergeKey=name
 	// +patchStrategy=merge,retainKeys
 	// +listType=map
 	// +listMapKey=name
-	// +featureGate=DynamicResourceAllocation
 	// +optional
 	resourceClaims?: [...#PodResourceClaim] @go(ResourceClaims,[]PodResourceClaim) @protobuf(39,bytes,rep)
 
-	// Resources is the total amount of CPU and Memory resources required by all
+	// resources is the total amount of CPU and Memory resources required by all
 	// containers in the pod. It supports specifying Requests and Limits for
-	// "cpu" and "memory" resource names only. ResourceClaims are not supported.
+	// "cpu", "memory" and "hugepages-" resource names only. ResourceClaims are not supported.
 	//
 	// This field enables fine-grained control over resource allocation for the
 	// entire pod, allowing resource sharing among containers in a pod.
-	// TODO: For beta graduation, expand this comment with a detailed explanation.
 	//
-	// This is an alpha field and requires enabling the PodLevelResources feature
-	// gate.
+	// If a limit is not specified at the pod level, the pod is limited by the aggregate of
+	// its container limits:
+	// - For cpu and memory, the aggregate is used only if every init and regular container
+	//   specifies a limit; otherwise the pod is not limited for that resource.
+	// - For hugepages, the container limits are summed and unspecified values are treated as 0.
+	//
+	// More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	//
 	// +featureGate=PodLevelResources
 	// +optional
-	resources?: null | #ResourceRequirements @go(Resources,*ResourceRequirements) @protobuf(40,bytes,opt)
+	resources?: #ResourceRequirements @go(Resources,*ResourceRequirements) @protobuf(40,bytes,opt)
+
+	// hostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod.
+	// This field only specifies the pod's hostname and does not affect its DNS records.
+	// When this field is set to a non-empty string:
+	// - It takes precedence over the values set in `hostname` and `subdomain`.
+	// - The Pod's hostname will be set to this value.
+	// - `setHostnameAsFQDN` must be nil or set to false.
+	// - `hostNetwork` must be set to false.
+	//
+	// This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
+	//
+	// +featureGate=HostnameOverride
+	// +optional
+	hostnameOverride?: string @go(HostnameOverride,*string) @protobuf(41,bytes,opt)
+
+	// schedulingGroup provides a reference to the immediate scheduling runtime
+	// grouping object that this Pod belongs to.
+	// This field is used by the scheduler to identify the group and apply the
+	// correct group scheduling policies. The association with a group also
+	// impacts other lifecycle aspects of a Pod that are relevant in a wider context
+	// of scheduling like preemption, resource attachment, etc. If not specified,
+	// the Pod is treated as a single unit in all of these aspects.
+	// The group object referenced by this field may not exist at the time the
+	// Pod is created.
+	// This field is immutable. The scheduler cannot distinguish PodGroup runtime
+	// instances that reuse the same namespace and name. Controllers should use a
+	// new PodGroup name for each runtime instance. Reusing a name for a PodGroup
+	// with different policies may result in Pod placement not conforming to the
+	// expected policies.
+	//
+	// +featureGate=GenericWorkload
+	// +optional
+	schedulingGroup?: #PodSchedulingGroup @go(SchedulingGroup,*PodSchedulingGroup) @protobuf(43,bytes,opt)
+
+	// evictionResponders reference responders that react to Evictions based on EvictionRequests.
+	// Responders should observe and communicate through the Eviction Resource API to help with
+	// the graceful termination of a pod. The responders are selected sequentially, according to
+	// their specified priority.
+	//
+	// Responders should periodically report on an eviction progress by updating the
+	// .status.responders[].heartbeatTime field of the Eviction object. If this field is not updated
+	// within the heartbeat deadline defined by the Eviction API (currently 20 minutes), the eviction
+	// is passed over to the next responder with a lower priority. If there is no other responder,
+	// the last default imperative-eviction.k8s.io/evictor responder with a priority of 100 will
+	// evict the pod using the imperative Eviction API (pods/<name>/eviction subresource).
+	//
+	// The maximum length of the responders list is 10.
+	// Responders are not supported when the pod is part of a PodGroup (.spec.schedulingGroup is set).
+	// This field can only be set on creation and is immutable afterwards.
+	// +featureGate=EvictionRequestAPI
+	// +optional
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +listType=map
+	// +listMapKey=name
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=name
+	// +k8s:maxItems=10
+	// +k8s:beta(since: "1.38")=+k8s:dependentForbidden("schedulingGroup")
+	evictionResponders?: [...#EvictionResponder] @go(EvictionResponders,[]EvictionResponder) @protobuf(44,bytes,rep)
+
+	// podNetwork selects whether a non-hostNetwork pod is attached to the pod network.
+	// "Default" attaches the pod to the pod network. "Isolated" gives
+	// the pod an isolated network namespace with only the loopback interface
+	// configured, not attached to the pod network.
+	// This field must be unset if hostNetwork is true. For non-hostNetwork
+	// pods, this behaves as if it was set to "Default" if it is not set.
+	// If a pod is "Isolated", hostPort and network-based probes and lifecycle
+	// handlers are not allowed.
+	// This field is immutable on Pods.
+	// +featureGate=NetworkIsolatedPods
+	// +optional
+	// +k8s:optional
+	podNetwork?: #PodNetwork @go(PodNetwork,*PodNetwork) @protobuf(45,bytes,opt,casttype=PodNetwork)
 }
 
 // PodResourceClaim references exactly one ResourceClaim, either directly
@@ -4717,19 +5619,28 @@ import (
 //
 // It adds a name to it that uniquely identifies the ResourceClaim inside the Pod.
 // Containers that need access to the ResourceClaim reference it with this name.
+//
+// When the DRAWorkloadResourceClaims feature gate is enabled and this Pod
+// belongs to a PodGroup, a PodResourceClaim is matched to a
+// PodGroupResourceClaim if all of their fields are equal (Name,
+// ResourceClaimName, and ResourceClaimTemplateName). A matched claim references
+// a single ResourceClaim shared across all Pods in the PodGroup, reserved for
+// the PodGroup in ResourceClaimStatus.ReservedFor rather than for individual
+// Pods.
 #PodResourceClaim: {
-	// Name uniquely identifies this resource claim inside the pod.
+
+	// name uniquely identifies this resource claim inside the pod.
 	// This must be a DNS_LABEL.
 	name: string @go(Name) @protobuf(1,bytes)
 
-	// ResourceClaimName is the name of a ResourceClaim object in the same
+	// resourceClaimName is the name of a ResourceClaim object in the same
 	// namespace as this pod.
 	//
 	// Exactly one of ResourceClaimName and ResourceClaimTemplateName must
 	// be set.
-	resourceClaimName?: null | string @go(ResourceClaimName,*string) @protobuf(3,bytes,opt)
+	resourceClaimName?: string @go(ResourceClaimName,*string) @protobuf(3,bytes,opt)
 
-	// ResourceClaimTemplateName is the name of a ResourceClaimTemplate
+	// resourceClaimTemplateName is the name of a ResourceClaimTemplate
 	// object in the same namespace as this pod.
 	//
 	// The template will be used to create a new ResourceClaim, which will
@@ -4738,31 +5649,78 @@ import (
 	// generated component, will be used to form a unique name for the
 	// ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
 	//
+	// When the DRAWorkloadResourceClaims feature gate is enabled and the pod
+	// belongs to a PodGroup that defines a PodGroupResourceClaim with the same
+	// Name and ResourceClaimTemplateName, this PodResourceClaim resolves to the
+	// ResourceClaim generated for the PodGroup. All pods in the group that
+	// define an equivalent PodResourceClaim matching the
+	// PodGroupResourceClaim's Name and ResourceClaimTemplateName share the same
+	// generated ResourceClaim. ResourceClaims generated for a PodGroup are
+	// owned by the PodGroup and their lifecycles are tied to the PodGroup
+	// instead of any individual pod.
+	//
 	// This field is immutable and no changes will be made to the
 	// corresponding ResourceClaim by the control plane after creating the
 	// ResourceClaim.
 	//
 	// Exactly one of ResourceClaimName and ResourceClaimTemplateName must
 	// be set.
-	resourceClaimTemplateName?: null | string @go(ResourceClaimTemplateName,*string) @protobuf(4,bytes,opt)
+	resourceClaimTemplateName?: string @go(ResourceClaimTemplateName,*string) @protobuf(4,bytes,opt)
 }
 
 // PodResourceClaimStatus is stored in the PodStatus for each PodResourceClaim
 // which references a ResourceClaimTemplate. It stores the generated name for
 // the corresponding ResourceClaim.
 #PodResourceClaimStatus: {
-	// Name uniquely identifies this resource claim inside the pod.
+
+	// name uniquely identifies this resource claim inside the pod.
 	// This must match the name of an entry in pod.spec.resourceClaims,
 	// which implies that the string must be a DNS_LABEL.
 	name: string @go(Name) @protobuf(1,bytes)
 
-	// ResourceClaimName is the name of the ResourceClaim that was
-	// generated for the Pod in the namespace of the Pod. If this is
-	// unset, then generating a ResourceClaim was not necessary. The
-	// pod.spec.resourceClaims entry can be ignored in this case.
+	// resourceClaimName is the name of the ResourceClaim that was
+	// generated for the Pod in the namespace of the Pod.
+	//
+	// When the DRAWorkloadResourceClaims feature is enabled and the
+	// corresponding PodResourceClaim matches a PodGroupResourceClaim
+	// made by the Pod's PodGroup, then this is the name of the
+	// ResourceClaim generated and reserved for the PodGroup.
+	//
+	// If this is unset, then generating a ResourceClaim was not
+	// necessary. The pod.spec.resourceClaims entry can be ignored in
+	// this case.
 	//
 	// +optional
-	resourceClaimName?: null | string @go(ResourceClaimName,*string) @protobuf(2,bytes,opt)
+	resourceClaimName?: string @go(ResourceClaimName,*string) @protobuf(2,bytes,opt)
+}
+
+// PodExtendedResourceClaimStatus is stored in the PodStatus for the extended
+// resource requests backed by DRA. It stores the generated name for
+// the corresponding special ResourceClaim created by the scheduler.
+#PodExtendedResourceClaimStatus: {
+
+	// requestMappings identifies the mapping of <container, extended resource backed by DRA> to  device request
+	// in the generated ResourceClaim.
+	// +listType=atomic
+	requestMappings: [...#ContainerExtendedResourceRequest] @go(RequestMappings,[]ContainerExtendedResourceRequest) @protobuf(1,bytes,rep)
+
+	// resourceClaimName is the name of the ResourceClaim that was
+	// generated for the Pod in the namespace of the Pod.
+	resourceClaimName: string @go(ResourceClaimName) @protobuf(2,bytes)
+}
+
+// ContainerExtendedResourceRequest has the mapping of container name,
+// extended resource name to the device request name.
+#ContainerExtendedResourceRequest: {
+
+	// containerName is the name of the container requesting resources.
+	containerName: string @go(ContainerName) @protobuf(1,bytes)
+
+	// resourceName is the name of the extended resource in that container which gets backed by DRA.
+	resourceName: string @go(ResourceName) @protobuf(2,bytes)
+
+	// requestName is the name of the request in the special ResourceClaim which corresponds to the extended resource.
+	requestName: string @go(RequestName) @protobuf(3,bytes)
 }
 
 // OSName is the set of OS'es that can be used in OS.
@@ -4770,14 +5728,15 @@ import (
 
 #enumOSName:
 	#Linux |
-	#Windows
+		#Windows
 
 #Linux:   #OSName & "linux"
 #Windows: #OSName & "windows"
 
 // PodOS defines the OS parameters of a pod.
 #PodOS: {
-	// Name is the name of the operating system. The currently supported values are linux and windows.
+
+	// name is the name of the operating system. The currently supported values are linux and windows.
 	// Additional value may be defined in future and can be one of:
 	// https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration
 	// Clients should expect to handle additional values and treat unrecognized values in this field as os: null
@@ -4786,17 +5745,34 @@ import (
 
 // PodSchedulingGate is associated to a Pod to guard its scheduling.
 #PodSchedulingGate: {
-	// Name of the scheduling gate.
+
+	// name of the scheduling gate.
 	// Each scheduling gate must have a unique name field.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 }
 
+// PodSchedulingGroup identifies the runtime scheduling group instance that a Pod belongs to.
+// The scheduler uses this information to apply workload-aware scheduling semantics.
+// Exactly one field must be specified.
+// +union
+#PodSchedulingGroup: {
+
+	// podGroupName specifies the name of the standalone PodGroup object
+	// that represents the runtime instance of this group.
+	// Must be a DNS subdomain.
+	//
+	// +optional
+	// +oneOf=GroupSelection
+	podGroupName?: string @go(PodGroupName,*string) @protobuf(1,bytes,opt)
+}
+
 // +enum
+// +k8s:validation-gen-nolint
 #UnsatisfiableConstraintAction: string // #enumUnsatisfiableConstraintAction
 
 #enumUnsatisfiableConstraintAction:
 	#DoNotSchedule |
-	#ScheduleAnyway
+		#ScheduleAnyway
 
 // DoNotSchedule instructs the scheduler not to schedule the pod
 // when constraints are not satisfied.
@@ -4808,11 +5784,12 @@ import (
 
 // NodeInclusionPolicy defines the type of node inclusion policy
 // +enum
+// +k8s:validation-gen-nolint
 #NodeInclusionPolicy: string // #enumNodeInclusionPolicy
 
 #enumNodeInclusionPolicy:
 	#NodeInclusionPolicyIgnore |
-	#NodeInclusionPolicyHonor
+		#NodeInclusionPolicyHonor
 
 // NodeInclusionPolicyIgnore means ignore this scheduling directive when calculating pod topology spread skew.
 #NodeInclusionPolicyIgnore: #NodeInclusionPolicy & "Ignore"
@@ -4822,7 +5799,8 @@ import (
 
 // TopologySpreadConstraint specifies how to spread matching pods among the given topology.
 #TopologySpreadConstraint: {
-	// MaxSkew describes the degree to which pods may be unevenly distributed.
+
+	// maxSkew describes the degree to which pods may be unevenly distributed.
 	// When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference
 	// between the number of matching pods in the target topology and the global minimum.
 	// The global minimum is the minimum number of matching pods in an eligible domain
@@ -4844,7 +5822,7 @@ import (
 	// It's a required field. Default value is 1 and 0 is not allowed.
 	maxSkew: int32 @go(MaxSkew) @protobuf(1,varint,opt)
 
-	// TopologyKey is the key of node labels. Nodes that have a label with this key
+	// topologyKey is the key of node labels. Nodes that have a label with this key
 	// and identical values are considered to be in the same topology.
 	// We consider each <key, value> as a "bucket", and try to put balanced number
 	// of pods into each bucket.
@@ -4856,7 +5834,7 @@ import (
 	// It's a required field.
 	topologyKey: string @go(TopologyKey) @protobuf(2,bytes,opt)
 
-	// WhenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy
+	// whenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy
 	// the spread constraint.
 	// - DoNotSchedule (default) tells the scheduler not to schedule it.
 	// - ScheduleAnyway tells the scheduler to schedule the pod in any location,
@@ -4879,13 +5857,13 @@ import (
 	// It's a required field.
 	whenUnsatisfiable: #UnsatisfiableConstraintAction @go(WhenUnsatisfiable) @protobuf(3,bytes,opt,casttype=UnsatisfiableConstraintAction)
 
-	// LabelSelector is used to find matching pods.
+	// labelSelector is used to find matching pods.
 	// Pods that match this label selector are counted to determine the number of pods
 	// in their corresponding topology domain.
 	// +optional
-	labelSelector?: null | metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
+	labelSelector?: metav1.#LabelSelector @go(LabelSelector,*metav1.LabelSelector) @protobuf(4,bytes,opt)
 
-	// MinDomains indicates a minimum number of eligible domains.
+	// minDomains indicates a minimum number of eligible domains.
 	// When the number of eligible domains with matching topology keys is less than minDomains,
 	// Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed.
 	// And when the number of eligible domains with matching topology keys equals or greater than minDomains,
@@ -4908,18 +5886,18 @@ import (
 	// because computed skew will be 3(3 - 0) if new Pod is scheduled to any of the three zones,
 	// it will violate MaxSkew.
 	// +optional
-	minDomains?: null | int32 @go(MinDomains,*int32) @protobuf(5,varint,opt)
+	minDomains?: int32 @go(MinDomains,*int32) @protobuf(5,varint,opt)
 
-	// NodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector
+	// nodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector
 	// when calculating pod topology spread skew. Options are:
 	// - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations.
 	// - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.
 	//
 	// If this value is nil, the behavior is equivalent to the Honor policy.
 	// +optional
-	nodeAffinityPolicy?: null | #NodeInclusionPolicy @go(NodeAffinityPolicy,*NodeInclusionPolicy) @protobuf(6,bytes,opt)
+	nodeAffinityPolicy?: #NodeInclusionPolicy @go(NodeAffinityPolicy,*NodeInclusionPolicy) @protobuf(6,bytes,opt)
 
-	// NodeTaintsPolicy indicates how we will treat node taints when calculating
+	// nodeTaintsPolicy indicates how we will treat node taints when calculating
 	// pod topology spread skew. Options are:
 	// - Honor: nodes without taints, along with tainted nodes for which the incoming pod
 	// has a toleration, are included.
@@ -4927,9 +5905,9 @@ import (
 	//
 	// If this value is nil, the behavior is equivalent to the Ignore policy.
 	// +optional
-	nodeTaintsPolicy?: null | #NodeInclusionPolicy @go(NodeTaintsPolicy,*NodeInclusionPolicy) @protobuf(7,bytes,opt)
+	nodeTaintsPolicy?: #NodeInclusionPolicy @go(NodeTaintsPolicy,*NodeInclusionPolicy) @protobuf(7,bytes,opt)
 
-	// MatchLabelKeys is a set of pod label keys to select the pods over which
+	// matchLabelKeys is a set of pod label keys to select the pods over which
 	// spreading will be calculated. The keys are used to lookup values from the
 	// incoming pod labels, those key-value labels are ANDed with labelSelector
 	// to select the group of existing pods over which spreading will be calculated
@@ -4950,11 +5928,12 @@ import (
 // HostAlias holds the mapping between IP and hostnames that will be injected as an entry in the
 // pod's hosts file.
 #HostAlias: {
-	// IP address of the host file entry.
+
+	// ip address of the host file entry.
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
 
-	// Hostnames for the above IP address.
+	// hostnames for the above IP address.
 	// +listType=atomic
 	hostnames?: [...string] @go(Hostnames,[]string) @protobuf(2,bytes,rep)
 }
@@ -4962,11 +5941,12 @@ import (
 // PodFSGroupChangePolicy holds policies that will be used for applying fsGroup to a volume
 // when volume is mounted.
 // +enum
+// +k8s:validation-gen-nolint
 #PodFSGroupChangePolicy: string // #enumPodFSGroupChangePolicy
 
 #enumPodFSGroupChangePolicy:
 	#FSGroupChangeOnRootMismatch |
-	#FSGroupChangeAlways
+		#FSGroupChangeAlways
 
 // FSGroupChangeOnRootMismatch indicates that volume's ownership and permissions will be changed
 // only when permission and ownership of root directory does not match with expected
@@ -4982,11 +5962,12 @@ import (
 // SupplementalGroupsPolicy defines how supplemental groups
 // of the first container processes are calculated.
 // +enum
+// +k8s:validation-gen-nolint
 #SupplementalGroupsPolicy: string // #enumSupplementalGroupsPolicy
 
 #enumSupplementalGroupsPolicy:
 	#SupplementalGroupsPolicyMerge |
-	#SupplementalGroupsPolicyStrict
+		#SupplementalGroupsPolicyStrict
 
 // SupplementalGroupsPolicyMerge means that the container's provided
 // SupplementalGroups and FsGroup (specified in SecurityContext) will be
@@ -5004,7 +5985,7 @@ import (
 
 #enumPodSELinuxChangePolicy:
 	#SELinuxChangePolicyRecursive |
-	#SELinuxChangePolicyMountOption
+		#SELinuxChangePolicyMountOption
 
 // Recursive relabeling of all Pod volumes by the container runtime.
 // This may be slow for large volumes, but allows mixing privileged and unprivileged Pods sharing the same volume on the same node.
@@ -5022,50 +6003,51 @@ import (
 // Some fields are also present in container.securityContext.  Field values of
 // container.securityContext take precedence over field values of PodSecurityContext.
 #PodSecurityContext: {
-	// The SELinux context to be applied to all containers.
+
+	// seLinuxOptions is the SELinux context to be applied to all containers.
 	// If unspecified, the container runtime will allocate a random SELinux context for each
 	// container.  May also be set in SecurityContext.  If set in
 	// both SecurityContext and PodSecurityContext, the value specified in SecurityContext
 	// takes precedence for that container.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	seLinuxOptions?: null | #SELinuxOptions @go(SELinuxOptions,*SELinuxOptions) @protobuf(1,bytes,opt)
+	seLinuxOptions?: #SELinuxOptions @go(SELinuxOptions,*SELinuxOptions) @protobuf(1,bytes,opt)
 
-	// The Windows specific settings applied to all containers.
+	// windowsOptions is the Windows specific settings applied to all containers.
 	// If unspecified, the options within a container's SecurityContext will be used.
 	// If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// Note that this field cannot be set when spec.os.name is linux.
 	// +optional
-	windowsOptions?: null | #WindowsSecurityContextOptions @go(WindowsOptions,*WindowsSecurityContextOptions) @protobuf(8,bytes,opt)
+	windowsOptions?: #WindowsSecurityContextOptions @go(WindowsOptions,*WindowsSecurityContextOptions) @protobuf(8,bytes,opt)
 
-	// The UID to run the entrypoint of the container process.
+	// runAsUser is the UID to run the entrypoint of the container process.
 	// Defaults to user specified in image metadata if unspecified.
 	// May also be set in SecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence
 	// for that container.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	runAsUser?: null | int64 @go(RunAsUser,*int64) @protobuf(2,varint,opt)
+	runAsUser?: int64 @go(RunAsUser,*int64) @protobuf(2,varint,opt)
 
-	// The GID to run the entrypoint of the container process.
+	// runAsGroup is the GID to run the entrypoint of the container process.
 	// Uses runtime default if unset.
 	// May also be set in SecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence
 	// for that container.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	runAsGroup?: null | int64 @go(RunAsGroup,*int64) @protobuf(6,varint,opt)
+	runAsGroup?: int64 @go(RunAsGroup,*int64) @protobuf(6,varint,opt)
 
-	// Indicates that the container must run as a non-root user.
+	// runAsNonRoot indicates that the container must run as a non-root user.
 	// If true, the Kubelet will validate the image at runtime to ensure that it
 	// does not run as UID 0 (root) and fail to start the container if it does.
 	// If unset or false, no such validation will be performed.
 	// May also be set in SecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// +optional
-	runAsNonRoot?: null | bool @go(RunAsNonRoot,*bool) @protobuf(3,varint,opt)
+	runAsNonRoot?: bool @go(RunAsNonRoot,*bool) @protobuf(3,varint,opt)
 
-	// A list of groups applied to the first process run in each container, in
+	// supplementalGroups is a list of groups applied to the first process run in each container, in
 	// addition to the container's primary GID and fsGroup (if specified).  If
 	// the SupplementalGroupsPolicy feature is enabled, the
 	// supplementalGroupsPolicy field determines whether these are in addition
@@ -5078,17 +6060,14 @@ import (
 	// +listType=atomic
 	supplementalGroups?: [...int64] @go(SupplementalGroups,[]int64) @protobuf(4,varint,rep)
 
-	// Defines how supplemental groups of the first container processes are calculated.
+	// supplementalGroupsPolicy defines how supplemental groups of the first container processes are calculated.
 	// Valid values are "Merge" and "Strict". If not specified, "Merge" is used.
-	// (Alpha) Using the field requires the SupplementalGroupsPolicy feature gate to be enabled
-	// and the container runtime must implement support for this feature.
+	// The container runtime must implement support for this feature.
 	// Note that this field cannot be set when spec.os.name is windows.
-	// TODO: update the default value to "Merge" when spec.os.name is not windows in v1.34
-	// +featureGate=SupplementalGroupsPolicy
 	// +optional
-	supplementalGroupsPolicy?: null | #SupplementalGroupsPolicy @go(SupplementalGroupsPolicy,*SupplementalGroupsPolicy) @protobuf(12,bytes,opt)
+	supplementalGroupsPolicy?: #SupplementalGroupsPolicy @go(SupplementalGroupsPolicy,*SupplementalGroupsPolicy) @protobuf(12,bytes,opt)
 
-	// A special supplemental group that applies to all containers in a pod.
+	// fsGroup is a special supplemental group that applies to all containers in a pod.
 	// Some volume types allow the Kubelet to change the ownership of that volume
 	// to be owned by the pod:
 	//
@@ -5099,9 +6078,9 @@ import (
 	// If unset, the Kubelet will not modify the ownership and permissions of any volume.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	fsGroup?: null | int64 @go(FSGroup,*int64) @protobuf(5,varint,opt)
+	fsGroup?: int64 @go(FSGroup,*int64) @protobuf(5,varint,opt)
 
-	// Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported
+	// sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported
 	// sysctls (by the container runtime) might fail to launch.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
@@ -5116,17 +6095,18 @@ import (
 	// Valid values are "OnRootMismatch" and "Always". If not specified, "Always" is used.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	fsGroupChangePolicy?: null | #PodFSGroupChangePolicy @go(FSGroupChangePolicy,*PodFSGroupChangePolicy) @protobuf(9,bytes,opt)
+	fsGroupChangePolicy?: #PodFSGroupChangePolicy @go(FSGroupChangePolicy,*PodFSGroupChangePolicy) @protobuf(9,bytes,opt)
 
-	// The seccomp options to use by the containers in this pod.
+	// seccompProfile is the seccomp options to use by the containers in this pod.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	seccompProfile?: null | #SeccompProfile @go(SeccompProfile,*SeccompProfile) @protobuf(10,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	seccompProfile?: #SeccompProfile @go(SeccompProfile,*SeccompProfile) @protobuf(10,bytes,opt)
 
 	// appArmorProfile is the AppArmor options to use by the containers in this pod.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	appArmorProfile?: null | #AppArmorProfile @go(AppArmorProfile,*AppArmorProfile) @protobuf(11,bytes,opt)
+	appArmorProfile?: #AppArmorProfile @go(AppArmorProfile,*AppArmorProfile) @protobuf(11,bytes,opt)
 
 	// seLinuxChangePolicy defines how the container's SELinux label is applied to all volumes used by the Pod.
 	// It has no effect on nodes that do not support SELinux or to volumes does not support SELinux.
@@ -5141,11 +6121,8 @@ import (
 	// Eligible volumes are in-tree FibreChannel and iSCSI volumes, and all CSI volumes
 	// whose CSI driver announces SELinux support by setting spec.seLinuxMount: true in their
 	// CSIDriver instance. Other volumes are always re-labelled recursively.
-	// "MountOption" value is allowed only when SELinuxMount feature gate is enabled.
 	//
-	// If not specified and SELinuxMount feature gate is enabled, "MountOption" is used.
-	// If not specified and SELinuxMount feature gate is disabled, "MountOption" is used for ReadWriteOncePod volumes
-	// and "Recursive" for all other volumes.
+	// If not specified, "MountOption" is used.
 	//
 	// This field affects only Pods that have SELinux label set, either in PodSecurityContext or in SecurityContext of all containers.
 	//
@@ -5153,20 +6130,27 @@ import (
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +featureGate=SELinuxChangePolicy
 	// +optional
-	seLinuxChangePolicy?: null | #PodSELinuxChangePolicy @go(SELinuxChangePolicy,*PodSELinuxChangePolicy) @protobuf(13,bytes,opt)
+	seLinuxChangePolicy?: #PodSELinuxChangePolicy @go(SELinuxChangePolicy,*PodSELinuxChangePolicy) @protobuf(13,bytes,opt)
 }
 
 // SeccompProfile defines a pod/container's seccomp profile settings.
 // Only one profile source may be set.
 // +union
 #SeccompProfile: {
+
 	// type indicates which kind of seccomp profile will be applied.
 	// Valid options are:
 	//
 	// Localhost - a profile defined in a file on the node should be used.
 	// RuntimeDefault - the container runtime default profile should be used.
 	// Unconfined - no profile should be applied.
+	// OCI - a profile pulled from an OCI registry should be used, merged with a
+	// base profile (see oci.baseProfile). Privileged containers cannot use it,
+	// whether it is set on the container or inherited from the pod. This is an
+	// alpha value and requires enabling the SecurityProfileOCI feature gate.
 	// +unionDiscriminator
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	// +k8s:unionDiscriminator
 	type: #SeccompProfileType @go(Type) @protobuf(1,bytes,opt,casttype=SeccompProfileType)
 
 	// localhostProfile indicates a profile defined in a file on the node should be used.
@@ -5174,17 +6158,102 @@ import (
 	// Must be a descending path, relative to the kubelet's configured seccomp profile location.
 	// Must be set if type is "Localhost". Must NOT be set for any other type.
 	// +optional
-	localhostProfile?: null | string @go(LocalhostProfile,*string) @protobuf(2,bytes,opt)
+	localhostProfile?: string @go(LocalhostProfile,*string) @protobuf(2,bytes,opt)
+
+	// oci specifies a seccomp profile stored as an artifact in an OCI registry.
+	// The container runtime merges the profile with a base profile, so the
+	// effective profile permits an operation only if both permit it.
+	// Must be set if type is "OCI". Must NOT be set for any other type.
+	// This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+	// +featureGate=SecurityProfileOCI
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember
+	oci?: #SecurityProfileOCI @go(OCI,*SecurityProfileOCI) @protobuf(3,bytes,opt)
 }
+
+// SecurityProfileOCI references a security profile stored as an artifact in an
+// OCI registry, with an optional base profile.
+#SecurityProfileOCI: {
+
+	// ref is the OCI reference of the profile.
+	// It must be a digest-pinned reference in canonical form,
+	// registry/repository@<algorithm>:<digest>, with the registry spelled out
+	// (for example docker.io/library/profile, not profile or docker.io/profile).
+	// Tags are rejected. The digest algorithm must be sha256, sha384, or sha512.
+	// The maximum length is 1024 characters.
+	// Pull secrets are assembled in the same way as for the container image by
+	// looking up node credentials, service account image pull secrets, and pod spec image pull secrets.
+	// +required
+	// +k8s:required
+	// +k8s:maxLength=1024
+	// +k8s:customValidation
+	ref: string @go(Ref) @protobuf(1,bytes,opt)
+
+	// baseProfile optionally specifies the base profile that the container
+	// runtime merges with the OCI profile. The effective profile permits an
+	// operation only if both permit it. When omitted, the container runtime
+	// default profile is the base; a Localhost base profile takes its place.
+	// +optional
+	// +k8s:optional
+	baseProfile?: #SecurityProfileOCIBase @go(BaseProfile,*SecurityProfileOCIBase) @protobuf(2,bytes,opt)
+}
+
+// SecurityProfileOCIBase specifies the base profile of an OCI security profile.
+// +union
+#SecurityProfileOCIBase: {
+
+	// type indicates which kind of base profile will be applied.
+	// Valid options are:
+	//
+	// Localhost - a profile defined in a file on the node should be used.
+	// RuntimeDefault - the container runtime default profile should be used.
+	// +unionDiscriminator
+	// +required
+	// +k8s:required
+	// +k8s:unionDiscriminator
+	type: #SecurityProfileOCIBaseType @go(Type) @protobuf(1,bytes,opt,casttype=SecurityProfileOCIBaseType)
+
+	// localhostProfile indicates a base profile defined in a file on the node
+	// should be used. The profile must be preconfigured on the node to work.
+	// Must be a non-empty descending path, relative to the kubelet's configured seccomp profile location,
+	// of at most 4096 characters.
+	// Must be set if type is "Localhost". Must NOT be set for any other type.
+	// +optional
+	// +k8s:optional
+	// +k8s:unionMember(memberName: "Localhost")
+	// +k8s:maxLength=4096
+	// +k8s:customValidation
+	localhostProfile?: string @go(LocalhostProfile,*string) @protobuf(2,bytes,opt)
+}
+
+// SecurityProfileOCIBaseType defines the supported base profile types of an
+// OCI security profile.
+// +enum
+// +k8s:enum
+#SecurityProfileOCIBaseType: string // #enumSecurityProfileOCIBaseType
+
+#enumSecurityProfileOCIBaseType:
+	#SecurityProfileOCIBaseTypeRuntimeDefault |
+		#SecurityProfileOCIBaseTypeLocalhost
+
+// SecurityProfileOCIBaseTypeRuntimeDefault represents the default container runtime profile.
+#SecurityProfileOCIBaseTypeRuntimeDefault: #SecurityProfileOCIBaseType & "RuntimeDefault"
+
+// SecurityProfileOCIBaseTypeLocalhost indicates a profile defined in a file on the node should be used.
+// For seccomp, the file's location is relative to <kubelet-root-dir>/seccomp.
+#SecurityProfileOCIBaseTypeLocalhost: #SecurityProfileOCIBaseType & "Localhost"
 
 // SeccompProfileType defines the supported seccomp profile types.
 // +enum
+// +k8s:validation-gen-nolint
 #SeccompProfileType: string // #enumSeccompProfileType
 
 #enumSeccompProfileType:
 	#SeccompProfileTypeUnconfined |
-	#SeccompProfileTypeRuntimeDefault |
-	#SeccompProfileTypeLocalhost
+		#SeccompProfileTypeRuntimeDefault |
+		#SeccompProfileTypeLocalhost |
+		#SeccompProfileTypeOCI
 
 // SeccompProfileTypeUnconfined indicates no seccomp profile is applied (A.K.A. unconfined).
 #SeccompProfileTypeUnconfined: #SeccompProfileType & "Unconfined"
@@ -5196,9 +6265,13 @@ import (
 // The file's location relative to <kubelet-root-dir>/seccomp.
 #SeccompProfileTypeLocalhost: #SeccompProfileType & "Localhost"
 
+// SeccompProfileTypeOCI indicates a profile pulled from an OCI registry should be used.
+#SeccompProfileTypeOCI: #SeccompProfileType & "OCI"
+
 // AppArmorProfile defines a pod or container's AppArmor settings.
 // +union
 #AppArmorProfile: {
+
 	// type indicates which kind of AppArmor profile will be applied.
 	// Valid options are:
 	//   Localhost - a profile pre-loaded on the node.
@@ -5212,16 +6285,17 @@ import (
 	// Must match the loaded name of the profile.
 	// Must be set if and only if type is "Localhost".
 	// +optional
-	localhostProfile?: null | string @go(LocalhostProfile,*string) @protobuf(2,bytes,opt)
+	localhostProfile?: string @go(LocalhostProfile,*string) @protobuf(2,bytes,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #AppArmorProfileType: string // #enumAppArmorProfileType
 
 #enumAppArmorProfileType:
 	#AppArmorProfileTypeUnconfined |
-	#AppArmorProfileTypeRuntimeDefault |
-	#AppArmorProfileTypeLocalhost
+		#AppArmorProfileTypeRuntimeDefault |
+		#AppArmorProfileTypeLocalhost
 
 // AppArmorProfileTypeUnconfined indicates that no AppArmor profile should be enforced.
 #AppArmorProfileTypeUnconfined: #AppArmorProfileType & "Unconfined"
@@ -5235,12 +6309,13 @@ import (
 
 // PodQOSClass defines the supported qos classes of Pods.
 // +enum
+// +k8s:validation-gen-nolint
 #PodQOSClass: string // #enumPodQOSClass
 
 #enumPodQOSClass:
 	#PodQOSGuaranteed |
-	#PodQOSBurstable |
-	#PodQOSBestEffort
+		#PodQOSBurstable |
+		#PodQOSBestEffort
 
 // PodQOSGuaranteed is the Guaranteed qos class.
 #PodQOSGuaranteed: #PodQOSClass & "Guaranteed"
@@ -5254,21 +6329,22 @@ import (
 // PodDNSConfig defines the DNS parameters of a pod in addition to
 // those generated from DNSPolicy.
 #PodDNSConfig: {
-	// A list of DNS name server IP addresses.
+
+	// nameservers is a list of DNS name server IP addresses.
 	// This will be appended to the base nameservers generated from DNSPolicy.
 	// Duplicated nameservers will be removed.
 	// +optional
 	// +listType=atomic
 	nameservers?: [...string] @go(Nameservers,[]string) @protobuf(1,bytes,rep)
 
-	// A list of DNS search domains for host-name lookup.
+	// searches is a list of DNS search domains for host-name lookup.
 	// This will be appended to the base search paths generated from DNSPolicy.
 	// Duplicated search paths will be removed.
 	// +optional
 	// +listType=atomic
 	searches?: [...string] @go(Searches,[]string) @protobuf(2,bytes,rep)
 
-	// A list of DNS resolver options.
+	// options is a list of DNS resolver options.
 	// This will be merged with the base options generated from DNSPolicy.
 	// Duplicated entries will be removed. Resolution options given in Options
 	// will override those that appear in the base DNSPolicy.
@@ -5279,25 +6355,28 @@ import (
 
 // PodDNSConfigOption defines DNS resolver options of a pod.
 #PodDNSConfigOption: {
-	// Name is this DNS resolver option's name.
+
+	// name is this DNS resolver option's name.
 	// Required.
 	name?: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Value is this DNS resolver option's value.
+	// value is this DNS resolver option's value.
 	// +optional
-	value?: null | string @go(Value,*string) @protobuf(2,bytes,opt)
+	value?: string @go(Value,*string) @protobuf(2,bytes,opt)
 }
 
 // PodIP represents a single IP address allocated to the pod.
 #PodIP: {
-	// IP is the IP address assigned to the pod
+
+	// ip is the IP address assigned to the pod
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
 }
 
 // HostIP represents a single IP address allocated to the host.
 #HostIP: {
-	// IP is the IP address assigned to the host
+
+	// ip is the IP address assigned to the host
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
 }
@@ -5307,15 +6386,16 @@ import (
 // to Container and allows separate documentation for the fields of EphemeralContainer.
 // When a new field is added to Container it must be added here as well.
 #EphemeralContainerCommon: {
-	// Name of the ephemeral container specified as a DNS_LABEL.
+
+	// name of the ephemeral container specified as a DNS_LABEL.
 	// This name must be unique among all containers, init containers and ephemeral containers.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Container image name.
+	// image is the container image name.
 	// More info: https://kubernetes.io/docs/concepts/containers/images
 	image?: string @go(Image) @protobuf(2,bytes,opt)
 
-	// Entrypoint array. Not executed within a shell.
+	// command is the entrypoint array. Not executed within a shell.
 	// The image's ENTRYPOINT is used if this is not provided.
 	// Variable references $(VAR_NAME) are expanded using the container's environment. If a variable
 	// cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced
@@ -5327,7 +6407,7 @@ import (
 	// +listType=atomic
 	command?: [...string] @go(Command,[]string) @protobuf(3,bytes,rep)
 
-	// Arguments to the entrypoint.
+	// args are the arguments to the entrypoint.
 	// The image's CMD is used if this is not provided.
 	// Variable references $(VAR_NAME) are expanded using the container's environment. If a variable
 	// cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced
@@ -5339,14 +6419,14 @@ import (
 	// +listType=atomic
 	args?: [...string] @go(Args,[]string) @protobuf(4,bytes,rep)
 
-	// Container's working directory.
+	// workingDir is the container's working directory.
 	// If not specified, the container runtime's default will be used, which
 	// might be configured in the container image.
 	// Cannot be updated.
 	// +optional
 	workingDir?: string @go(WorkingDir) @protobuf(5,bytes,opt)
 
-	// Ports are not allowed for ephemeral containers.
+	// ports are not allowed for ephemeral containers.
 	// +optional
 	// +patchMergeKey=containerPort
 	// +patchStrategy=merge
@@ -5355,9 +6435,9 @@ import (
 	// +listMapKey=protocol
 	ports?: [...#ContainerPort] @go(Ports,[]ContainerPort) @protobuf(6,bytes,rep)
 
-	// List of sources to populate environment variables in the container.
-	// The keys defined within a source must be a C_IDENTIFIER. All invalid keys
-	// will be reported as an event when the container is starting. When a key exists in multiple
+	// envFrom is the list of sources to populate environment variables in the container.
+	// The keys defined within a source may consist of any printable ASCII characters except '='.
+	// When a key exists in multiple
 	// sources, the value associated with the last source will take precedence.
 	// Values defined by an Env with a duplicate key will take precedence.
 	// Cannot be updated.
@@ -5365,7 +6445,7 @@ import (
 	// +listType=atomic
 	envFrom?: [...#EnvFromSource] @go(EnvFrom,[]EnvFromSource) @protobuf(19,bytes,rep)
 
-	// List of environment variables to set in the container.
+	// env is the list of environment variables to set in the container.
 	// Cannot be updated.
 	// +optional
 	// +patchMergeKey=name
@@ -5374,26 +6454,31 @@ import (
 	// +listMapKey=name
 	env?: [...#EnvVar] @go(Env,[]EnvVar) @protobuf(7,bytes,rep)
 
-	// Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources
+	// resources are not allowed for ephemeral containers. Ephemeral containers use spare resources
 	// already allocated to the pod.
 	// +optional
 	resources?: #ResourceRequirements @go(Resources) @protobuf(8,bytes,opt)
 
-	// Resources resize policy for the container.
-	// +featureGate=InPlacePodVerticalScaling
+	// resizePolicy is the resources resize policy for the container.
 	// +optional
 	// +listType=atomic
 	resizePolicy?: [...#ContainerResizePolicy] @go(ResizePolicy,[]ContainerResizePolicy) @protobuf(23,bytes,rep)
 
-	// Restart policy for the container to manage the restart behavior of each
+	// restartPolicy is the restart policy for the container to manage the restart behavior of each
 	// container within a pod.
-	// This may only be set for init containers. You cannot set this field on
-	// ephemeral containers.
-	// +featureGate=SidecarContainers
+	// You cannot set this field on ephemeral containers.
 	// +optional
-	restartPolicy?: null | #ContainerRestartPolicy @go(RestartPolicy,*ContainerRestartPolicy) @protobuf(24,bytes,opt,casttype=ContainerRestartPolicy)
+	restartPolicy?: #ContainerRestartPolicy @go(RestartPolicy,*ContainerRestartPolicy) @protobuf(24,bytes,opt,casttype=ContainerRestartPolicy)
 
-	// Pod volumes to mount into the container's filesystem. Subpath mounts are not allowed for ephemeral containers.
+	// restartPolicyRules represents a list of rules to be checked to determine if the
+	// container should be restarted on exit. You cannot set this field on
+	// ephemeral containers.
+	// +featureGate=ContainerRestartRules
+	// +optional
+	// +listType=atomic
+	restartPolicyRules?: [...#ContainerRestartRule] @go(RestartPolicyRules,[]ContainerRestartRule) @protobuf(25,bytes,rep)
+
+	// volumeMounts are the pod volumes to mount into the container's filesystem. Subpath mounts are not allowed for ephemeral containers.
 	// Cannot be updated.
 	// +optional
 	// +patchMergeKey=mountPath
@@ -5410,23 +6495,23 @@ import (
 	// +optional
 	volumeDevices?: [...#VolumeDevice] @go(VolumeDevices,[]VolumeDevice) @protobuf(21,bytes,rep)
 
-	// Probes are not allowed for ephemeral containers.
+	// livenessProbe is not allowed for ephemeral containers.
 	// +optional
-	livenessProbe?: null | #Probe @go(LivenessProbe,*Probe) @protobuf(10,bytes,opt)
+	livenessProbe?: #Probe @go(LivenessProbe,*Probe) @protobuf(10,bytes,opt)
 
-	// Probes are not allowed for ephemeral containers.
+	// readinessProbe is not allowed for ephemeral containers.
 	// +optional
-	readinessProbe?: null | #Probe @go(ReadinessProbe,*Probe) @protobuf(11,bytes,opt)
+	readinessProbe?: #Probe @go(ReadinessProbe,*Probe) @protobuf(11,bytes,opt)
 
-	// Probes are not allowed for ephemeral containers.
+	// startupProbe is not allowed for ephemeral containers.
 	// +optional
-	startupProbe?: null | #Probe @go(StartupProbe,*Probe) @protobuf(22,bytes,opt)
+	startupProbe?: #Probe @go(StartupProbe,*Probe) @protobuf(22,bytes,opt)
 
-	// Lifecycle is not allowed for ephemeral containers.
+	// lifecycle is not allowed for ephemeral containers.
 	// +optional
-	lifecycle?: null | #Lifecycle @go(Lifecycle,*Lifecycle) @protobuf(12,bytes,opt)
+	lifecycle?: #Lifecycle @go(Lifecycle,*Lifecycle) @protobuf(12,bytes,opt)
 
-	// Optional: Path at which the file to which the container's termination message
+	// terminationMessagePath is the optional path at which the file to which the container's termination message
 	// will be written is mounted into the container's filesystem.
 	// Message written is intended to be brief final status, such as an assertion failure message.
 	// Will be truncated by the node if greater than 4096 bytes. The total message length across
@@ -5436,7 +6521,7 @@ import (
 	// +optional
 	terminationMessagePath?: string @go(TerminationMessagePath) @protobuf(13,bytes,opt)
 
-	// Indicate how the termination message should be populated. File will use the contents of
+	// terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of
 	// terminationMessagePath to populate the container status message on both success and failure.
 	// FallbackToLogsOnError will use the last chunk of container log output if the termination
 	// message file is empty and the container exited with an error.
@@ -5446,7 +6531,7 @@ import (
 	// +optional
 	terminationMessagePolicy?: #TerminationMessagePolicy @go(TerminationMessagePolicy) @protobuf(20,bytes,opt,casttype=TerminationMessagePolicy)
 
-	// Image pull policy.
+	// imagePullPolicy is the image pull policy.
 	// One of Always, Never, IfNotPresent.
 	// Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.
 	// Cannot be updated.
@@ -5454,18 +6539,24 @@ import (
 	// +optional
 	imagePullPolicy?: #PullPolicy @go(ImagePullPolicy) @protobuf(14,bytes,opt,casttype=PullPolicy)
 
-	// Optional: SecurityContext defines the security options the ephemeral container should be run with.
+	// securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with.
 	// If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
 	// +optional
-	securityContext?: null | #SecurityContext @go(SecurityContext,*SecurityContext) @protobuf(15,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	securityContext?: #SecurityContext @go(SecurityContext,*SecurityContext) @protobuf(15,bytes,opt)
 
-	// Whether this container should allocate a buffer for stdin in the container runtime. If this
+	// hostCgroupNamespace is not allowed for ephemeral containers.
+	// +featureGate=CgroupNamespacesSupport
+	// +optional
+	hostCgroupNamespace?: bool @go(HostCgroupNamespace,*bool) @protobuf(26,varint,opt)
+
+	// stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this
 	// is not set, reads from stdin in the container will always result in EOF.
 	// Default is false.
 	// +optional
 	stdin?: bool @go(Stdin) @protobuf(16,varint,opt)
 
-	// Whether the container runtime should close the stdin channel after it has been opened by
+	// stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by
 	// a single attach. When stdin is true the stdin stream will remain open across multiple attach
 	// sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the
 	// first client attaches to stdin, and then remains open and accepts data until the client disconnects,
@@ -5475,7 +6566,7 @@ import (
 	// +optional
 	stdinOnce?: bool @go(StdinOnce) @protobuf(17,varint,opt)
 
-	// Whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
+	// tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true.
 	// Default is false.
 	// +optional
 	tty?: bool @go(TTY) @protobuf(18,varint,opt)
@@ -5492,7 +6583,7 @@ import (
 #EphemeralContainer: {
 	#EphemeralContainerCommon
 
-	// If set, the name of the container from PodSpec that this ephemeral container targets.
+	// targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets.
 	// The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container.
 	// If not set then the ephemeral container uses the namespaces configured in the Pod spec.
 	//
@@ -5502,13 +6593,102 @@ import (
 	targetContainerName?: string @go(TargetContainerName) @protobuf(2,bytes,opt)
 }
 
+// EvictionResponder allows you to specify the responder reacting to an Eviction.
+// Responders should observe and communicate through the Eviction Resource API to help with
+// the graceful eviction of a target (e.g. termination of a pod).
+// +structType=atomic
+#EvictionResponder: {
+
+	// name allows you to identify the responder responding to the Eviction.
+	//
+	// It must be a valid domain-prefixed key (such as "acme.io/foo").
+	// Domain names *.k8s.io and *.kubernetes.io are reserved.
+	// This field must be unique for each responder.
+	// This field is required.
+	// +required
+	// +k8s:required
+	// +k8s:format=k8s-prefixed-label-key
+	// +k8s:customValidation
+	name: string @go(Name) @protobuf(1,bytes,opt)
+
+	// priority for this responder. Higher priorities are selected first by the evictionrequest-controller.
+	// If there are responders with the same priority, the responder whose domain name comes first in the
+	// alphabetical higher domain order, will be picked. This means that the top domain labels are compared
+	// alphabetically first, followed by the lower domain labels. The key is compared last.
+	//
+	// The responder that is the managing controller of the pod should set the value of
+	// this field to 10000 to allow both for preemption or fallback registration by other
+	// responders.
+	//
+	// The minimum value is 0 and the maximum value is 100000.
+	// The interval 0-999 is reserved for responders with *.k8s.io suffix.
+	// This field is required.
+	// +required
+	// +k8s:required
+	// +k8s:minimum=0
+	// +k8s:maximum=100000
+	// +k8s:customValidation
+	priority: int32 @go(Priority,*int32) @protobuf(2,varint,opt)
+}
+
+// PodVolumeHostPhase represents the host preparation phase of a volume mounted to a pod.
+// +enum
+// +k8s:enum
+#PodVolumeHostPhase: string // #enumPodVolumeHostPhase
+
+#enumPodVolumeHostPhase:
+	#PodVolumeHostPending |
+		#PodVolumeHostMounted |
+		#PodVolumeHostUnmounting
+
+// PodVolumeHostPending indicates that the volume has been added to pod.Spec.Volumes,
+// and is waiting node allocation or host preparation/mounting by VolumeManager.
+#PodVolumeHostPending: #PodVolumeHostPhase & "Pending"
+
+// PodVolumeHostMounted indicates that VolumeManager has successfully prepared and
+// mounted the volume on the node host (marked ready in ActualStateOfWorld).
+#PodVolumeHostMounted: #PodVolumeHostPhase & "HostMounted"
+
+// PodVolumeHostUnmounting indicates that volume removal has been admitted and allocated
+// by Kubelet, and Kubelet is waiting for any removed containers referencing the volume to
+// terminate and tearing down the host mount.
+#PodVolumeHostUnmounting: #PodVolumeHostPhase & "Unmounting"
+
+// PodVolumeStatus represents the status of an individual volume used by a pod.
+#PodVolumeStatus: {
+
+	// name matches an entry in pod.spec.volumes, or the name of a dynamically removed
+	// volume that is still unmounting on the node.
+	// +required
+	// +k8s:required
+	name: string @go(Name) @protobuf(1,bytes,opt)
+
+	// healthStatus contains health reported by the CSI node plugin for this volume
+	// on the pod's node. Populated by the kubelet.
+	// This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
+	// +featureGate=CSIVolumeHealth
+	// +optional
+	// +k8s:optional
+	healthStatus?: #VolumeHealthStatus @go(HealthStatus,*VolumeHealthStatus) @protobuf(2,bytes,opt)
+
+	// hostPhase represents the host-level preparation phase of the volume:
+	// Pending, HostMounted, Unmounting. Currently populated only for node-local
+	// ephemeral volume types supported for dynamic updates (configMap, secret,
+	// projected, emptyDir, and image).
+	// This is an alpha field and requires enabling the DynamicNodeLocalEphemeralVolumes feature gate.
+	// +featureGate=DynamicNodeLocalEphemeralVolumes
+	// +optional
+	// +k8s:optional
+	hostPhase?: #PodVolumeHostPhase @go(HostPhase) @protobuf(3,bytes,opt,casttype=PodVolumeHostPhase)
+}
+
 // PodStatus represents information about the status of a pod. Status may trail the actual
 // state of a system, especially if the node that hosts the pod cannot contact the control
 // plane.
 #PodStatus: {
+
 	// If set, this represents the .metadata.generation that the pod status was set based upon.
-	// This is an alpha field. Enable PodObservedGenerationTracking to be able to use this field.
-	// +featureGate=PodObservedGenerationTracking
+	// The PodObservedGenerationTracking feature gate must be enabled to use this field.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(17,varint,opt)
 
@@ -5595,7 +6775,7 @@ import (
 	// RFC 3339 date and time at which the object was acknowledged by the Kubelet.
 	// This is before the Kubelet pulled the container image(s) for the pod.
 	// +optional
-	startTime?: null | metav1.#Time @go(StartTime,*metav1.Time) @protobuf(7,bytes,opt)
+	startTime?: metav1.#Time @go(StartTime,*metav1.Time) @protobuf(7,bytes,opt)
 
 	// Statuses of init containers in this pod. The most recent successful non-restartable
 	// init container will have ready = true, the most recently started container will have
@@ -5643,10 +6823,10 @@ import (
 	// Status of resources resize desired for pod's containers.
 	// It is empty if no resources resize is pending.
 	// Any changes to container resources will automatically set this to "Proposed"
+	//
 	// Deprecated: Resize status is moved to two pod conditions PodResizePending and PodResizeInProgress.
 	// PodResizePending will track states where the spec has been resized, but the Kubelet has not yet allocated the resources.
 	// PodResizeInProgress will track in-progress resizes, and should be present whenever allocated resources != acknowledged resources.
-	// +featureGate=InPlacePodVerticalScaling
 	// +optional
 	resize?: #PodResizeStatus @go(Resize) @protobuf(14,bytes,opt,casttype=PodResizeStatus)
 
@@ -5655,45 +6835,86 @@ import (
 	// +patchStrategy=merge,retainKeys
 	// +listType=map
 	// +listMapKey=name
-	// +featureGate=DynamicResourceAllocation
 	// +optional
 	resourceClaimStatuses?: [...#PodResourceClaimStatus] @go(ResourceClaimStatuses,[]PodResourceClaimStatus) @protobuf(15,bytes,rep)
-}
 
-// PodStatusResult is a wrapper for PodStatus returned by kubelet that can be encode/decoded
-#PodStatusResult: {
-	metav1.#TypeMeta
-
-	// Standard object's metadata.
-	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// Status of extended resource claim backed by DRA.
+	// +featureGate=DRAExtendedResource
 	// +optional
-	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
+	extendedResourceClaimStatus?: #PodExtendedResourceClaimStatus @go(ExtendedResourceClaimStatus,*PodExtendedResourceClaimStatus) @protobuf(18,bytes,opt)
 
-	// Most recently observed status of the pod.
-	// This data may not be up to date.
-	// Populated by the system.
-	// Read-only.
-	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+	// AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead.
+	// If pod-level requests are not set, this will be the total requests aggregated
+	// across containers in the pod, plus pod.spec.overhead if specified.
+	// +featureGate=InPlacePodLevelResourcesVerticalScaling
 	// +optional
-	status?: #PodStatus @go(Status) @protobuf(2,bytes,opt)
+	allocatedResources?: #ResourceList @go(AllocatedResources) @protobuf(19,bytes,rep,casttype=ResourceList,castkey=ResourceName)
+
+	// Resources represents the compute resource requests and limits that have been
+	// applied at the pod level if pod-level requests or limits are set in
+	// PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added
+	// to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and
+	// hugepages requests when set in PodSpec.Resources).
+	// +featureGate=InPlacePodLevelResourcesVerticalScaling
+	// +optional
+	resources?: #ResourceRequirements @go(Resources,*ResourceRequirements) @protobuf(20,bytes,opt)
+
+	// extraNodeAllocatableResources lists node allocatable resources that the pod and its containers
+	// use in addition to their spec, for example for the devices allocated to the pod's DRA claims.
+	// The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports
+	// in `status.allocatable` that are not extended resources
+	// (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources),
+	// such as "cpu", "memory", "ephemeral-storage", and "hugepages-<size>".
+	//
+	// The list has one pod entry, with an empty containerName, and at most one entry for each init
+	// or regular container. The pod's total footprint is its spec plus the pod entry, so the pod entry
+	// must cover what the container entries add to the peak of the spec, across the init, sidecar,
+	// and regular containers. For resources that the pod level resources (`spec.resources`) set, that
+	// value is the footprint and must already include the extra resources.
+	// +featureGate=DRANodeAllocatableResources
+	// +optional
+	// +listType=map
+	// +listMapKey=containerName
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=containerName
+	extraNodeAllocatableResources?: [...#ExtraNodeAllocatableResource] @go(ExtraNodeAllocatableResources,[]ExtraNodeAllocatableResource) @protobuf(24,bytes,rep)
+
+	// VolumeStatuses contains the status of individual volumes used by this pod.
+	// This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.
+	// +featureGate=CSIVolumeHealth,DynamicNodeLocalEphemeralVolumes
+	// +optional
+	// +patchMergeKey=name
+	// +patchStrategy=merge
+	// +listType=map
+	// +listMapKey=name
+	// +k8s:optional
+	// +k8s:listType=map
+	// +k8s:listMapKey=name
+	volumeStatuses?: [...#PodVolumeStatus] @go(VolumeStatuses,[]PodVolumeStatus) @protobuf(23,bytes,rep)
 }
 
 // Pod is a collection of containers that can run on a host. This resource is created
 // by clients and scheduled onto hosts.
+// +k8s:supportsSubresource="/status"
+// +k8s:supportsSubresource="/ephemeralcontainers"
+// +k8s:supportsSubresource="/resize"
+// +k8s:supportsSubresource="/dynamic"
+// +k8s:supportsSubresource="/eviction"
 #Pod: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of the pod.
+	// spec is the specification of the desired behavior of the pod.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #PodSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Most recently observed status of the pod.
+	// status is the most recently observed status of the pod.
 	// This data may not be up to date.
 	// Populated by the system.
 	// Read-only.
@@ -5718,12 +6939,14 @@ import (
 
 // PodTemplateSpec describes the data a pod should have when created from a template
 #PodTemplateSpec: {
-	// Standard object's metadata.
+
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of the pod.
+	// spec is the specification of the desired behavior of the pod.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #PodSpec @go(Spec) @protobuf(2,bytes,opt)
@@ -5733,12 +6956,12 @@ import (
 #PodTemplate: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Template defines the pods that will be created from this pod template.
+	// template defines the pods that will be created from this pod template.
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	template?: #PodTemplateSpec @go(Template) @protobuf(2,bytes,opt)
@@ -5759,7 +6982,8 @@ import (
 
 // ReplicationControllerSpec is the specification of a replication controller.
 #ReplicationControllerSpec: {
-	// Replicas is the number of desired replicas.
+
+	// replicas is the number of desired replicas.
 	// This is a pointer to distinguish between explicit zero and unspecified.
 	// Defaults to 1.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
@@ -5767,9 +6991,9 @@ import (
 	// +k8s:optional
 	// +default=1
 	// +k8s:minimum=0
-	replicas?: null | int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
+	replicas?: int32 @go(Replicas,*int32) @protobuf(1,varint,opt)
 
-	// Minimum number of seconds for which a newly created pod should be ready
+	// minReadySeconds is the minimum number of seconds for which a newly created pod should be ready
 	// without any of its container crashing, for it to be considered available.
 	// Defaults to 0 (pod will be considered available as soon as it is ready)
 	// +optional
@@ -5778,7 +7002,7 @@ import (
 	// +k8s:minimum=0
 	minReadySeconds?: int32 @go(MinReadySeconds) @protobuf(4,varint,opt)
 
-	// Selector is a label query over pods that should match the Replicas count.
+	// selector is a label query over pods that should match the Replicas count.
 	// If Selector is empty, it is defaulted to the labels present on the Pod template.
 	// Label keys and values that must match in order to be controlled by this replication
 	// controller, if empty defaulted to labels on Pod template.
@@ -5787,17 +7011,20 @@ import (
 	// +mapType=atomic
 	selector?: {[string]: string} @go(Selector,map[string]string) @protobuf(2,bytes,rep)
 
-	// Template is the object that describes the pod that will be created if
+	// template is the object that describes the pod that will be created if
 	// insufficient replicas are detected. This takes precedence over a TemplateRef.
 	// The only allowed template.spec.restartPolicy value is "Always".
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
 	// +optional
-	template?: null | #PodTemplateSpec @go(Template,*PodTemplateSpec) @protobuf(3,bytes,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:subfield(spec)=+k8s:subfield(restartPolicy)=+k8s:eq="Always"
+	template?: #PodTemplateSpec @go(Template,*PodTemplateSpec) @protobuf(3,bytes,opt)
 }
 
 // ReplicationControllerStatus represents the current status of a replication
 // controller.
 #ReplicationControllerStatus: {
+
 	// Replicas is the most recently observed number of replicas.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
 	replicas: int32 @go(Replicas) @protobuf(1,varint,opt)
@@ -5839,21 +7066,22 @@ import (
 
 // ReplicationControllerCondition describes the state of a replication controller at a certain point.
 #ReplicationControllerCondition: {
-	// Type of replication controller condition.
+
+	// type is the type of replication controller condition.
 	type: #ReplicationControllerConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ReplicationControllerConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
 
-	// The last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(3,bytes,opt)
 
-	// The reason for the condition's last transition.
+	// reason is the reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(4,bytes,opt)
 
-	// A human readable message indicating details about the transition.
+	// message is a human readable message indicating details about the transition.
 	// +optional
 	message?: string @go(Message) @protobuf(5,bytes,opt)
 }
@@ -5862,18 +7090,20 @@ import (
 #ReplicationController: {
 	metav1.#TypeMeta
 
-	// If the Labels of a ReplicationController are empty, they are defaulted to
+	// metadata is the standard object's metadata. If the Labels of a ReplicationController are empty, they are defaulted to
 	// be the same as the Pod(s) that the replication controller manages.
-	// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:beta(since: "1.37")=+k8s:subfield(name)=+k8s:optional
+	// +k8s:beta(since: "1.37")=+k8s:subfield(name)=+k8s:format=k8s-long-name
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the specification of the desired behavior of the replication controller.
+	// spec defines the specification of the desired behavior of the replication controller.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #ReplicationControllerSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status is the most recently observed status of the replication controller.
+	// status is the most recently observed status of the replication controller.
 	// This data may be out of date by some window of time.
 	// Populated by the system.
 	// Read-only.
@@ -5898,11 +7128,12 @@ import (
 
 // Session Affinity Type string
 // +enum
+// +k8s:validation-gen-nolint
 #ServiceAffinity: string // #enumServiceAffinity
 
 #enumServiceAffinity:
 	#ServiceAffinityClientIP |
-	#ServiceAffinityNone
+		#ServiceAffinityNone
 
 // ServiceAffinityClientIP is the Client IP based.
 #ServiceAffinityClientIP: #ServiceAffinity & "ClientIP"
@@ -5914,29 +7145,32 @@ import (
 
 // SessionAffinityConfig represents the configurations of session affinity.
 #SessionAffinityConfig: {
+
 	// clientIP contains the configurations of Client IP based session affinity.
 	// +optional
-	clientIP?: null | #ClientIPConfig @go(ClientIP,*ClientIPConfig) @protobuf(1,bytes,opt)
+	clientIP?: #ClientIPConfig @go(ClientIP,*ClientIPConfig) @protobuf(1,bytes,opt)
 }
 
 // ClientIPConfig represents the configurations of Client IP based session affinity.
 #ClientIPConfig: {
+
 	// timeoutSeconds specifies the seconds of ClientIP type session sticky time.
 	// The value must be >0 && <=86400(for 1 day) if ServiceAffinity == "ClientIP".
 	// Default value is 10800(for 3 hours).
 	// +optional
-	timeoutSeconds?: null | int32 @go(TimeoutSeconds,*int32) @protobuf(1,varint,opt)
+	timeoutSeconds?: int32 @go(TimeoutSeconds,*int32) @protobuf(1,varint,opt)
 }
 
 // Service Type string describes ingress methods for a service
 // +enum
+// +k8s:validation-gen-nolint
 #ServiceType: string // #enumServiceType
 
 #enumServiceType:
 	#ServiceTypeClusterIP |
-	#ServiceTypeNodePort |
-	#ServiceTypeLoadBalancer |
-	#ServiceTypeExternalName
+		#ServiceTypeNodePort |
+		#ServiceTypeLoadBalancer |
+		#ServiceTypeExternalName
 
 // ServiceTypeClusterIP means a service will only be accessible inside the
 // cluster, via the cluster IP.
@@ -5959,11 +7193,12 @@ import (
 // ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
 // receive on the ClusterIP.
 // +enum
+// +k8s:validation-gen-nolint
 #ServiceInternalTrafficPolicy: string // #enumServiceInternalTrafficPolicy
 
 #enumServiceInternalTrafficPolicy:
 	#ServiceInternalTrafficPolicyCluster |
-	#ServiceInternalTrafficPolicyLocal
+		#ServiceInternalTrafficPolicyLocal
 
 // ServiceInternalTrafficPolicyCluster routes traffic to all endpoints.
 #ServiceInternalTrafficPolicyCluster: #ServiceInternalTrafficPolicy & "Cluster"
@@ -5972,21 +7207,26 @@ import (
 // node as the client pod (dropping the traffic if there are no local endpoints).
 #ServiceInternalTrafficPolicyLocal: #ServiceInternalTrafficPolicy & "Local"
 
-// for backwards compat
+// ServiceInternalTrafficPolicy describes how nodes distribute service traffic they
+// receive on the ClusterIP.
 // +enum
+// +k8s:validation-gen-nolint
+//
+// Deprecated: use ServiceInternalTrafficPolicy instead.
 #ServiceInternalTrafficPolicyType: #ServiceInternalTrafficPolicy
 
 // ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
 // receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
 // and LoadBalancer IPs.
 // +enum
+// +k8s:validation-gen-nolint
 #ServiceExternalTrafficPolicy: string // #enumServiceExternalTrafficPolicy
 
 #enumServiceExternalTrafficPolicy:
 	#ServiceExternalTrafficPolicyCluster |
-	#ServiceExternalTrafficPolicyLocal |
-	#ServiceExternalTrafficPolicyTypeLocal |
-	#ServiceExternalTrafficPolicyTypeCluster
+		#ServiceExternalTrafficPolicyLocal |
+		#ServiceExternalTrafficPolicyTypeLocal |
+		#ServiceExternalTrafficPolicyTypeCluster
 
 // ServiceExternalTrafficPolicyCluster routes traffic to all endpoints.
 #ServiceExternalTrafficPolicyCluster: #ServiceExternalTrafficPolicy & "Cluster"
@@ -5996,34 +7236,38 @@ import (
 // (dropping the traffic if there are no local endpoints).
 #ServiceExternalTrafficPolicyLocal: #ServiceExternalTrafficPolicy & "Local"
 
-// for backwards compat
+// ServiceExternalTrafficPolicy describes how nodes distribute service traffic they
+// receive on one of the Service's "externally-facing" addresses (NodePorts, ExternalIPs,
+// and LoadBalancer IPs.
 // +enum
+// +k8s:validation-gen-nolint
+//
+// Deprecated: use ServiceExternalTrafficPolicy instead.
 #ServiceExternalTrafficPolicyType: #ServiceExternalTrafficPolicy
 
 #ServiceExternalTrafficPolicyTypeLocal:   #ServiceExternalTrafficPolicy & "Local"
 #ServiceExternalTrafficPolicyTypeCluster: #ServiceExternalTrafficPolicy & "Cluster"
 
-// Indicates a preference for routing traffic to endpoints that are in the same
-// zone as the client. Users should not set this value unless they have ensured
-// that clients and endpoints are distributed in such a way that the "same zone"
-// preference will not result in endpoints getting overloaded.
-#ServiceTrafficDistributionPreferClose: "PreferClose"
-
-// Indicates a preference for routing traffic to endpoints that are in the same
-// zone as the client. Users should not set this value unless they have ensured
-// that clients and endpoints are distributed in such a way that the "same zone"
-// preference will not result in endpoints getting overloaded.
-// This is an alias for "PreferClose", but it is an Alpha feature and is only
-// recognized if the PreferSameTrafficDistribution feature gate is enabled.
+// ServiceTrafficDistributionPreferSameZone indicates a preference for routing
+// traffic to endpoints that are in the same zone as the client. Users should only
+// set this value if they have ensured that clients and endpoints are distributed
+// in such a way that the "same zone" preference will not result in endpoints
+// getting overloaded.
 #ServiceTrafficDistributionPreferSameZone: "PreferSameZone"
 
-// Indicates a preference for routing traffic to endpoints that are on the same
-// node as the client. Users should not set this value unless they have ensured
-// that clients and endpoints are distributed in such a way that the "same node"
-// preference will not result in endpoints getting overloaded.
-// This is an Alpha feature and is only recognized if the
-// PreferSameTrafficDistribution feature gate is enabled.
+// ServiceTrafficDistributionPreferSameNode indicates a preference for routing
+// traffic to endpoints that are on the same node as the client. Users should only
+// set this value if they have ensured that clients and endpoints are distributed
+// in such a way that the "same node" preference will not result in endpoints
+// getting overloaded.
 #ServiceTrafficDistributionPreferSameNode: "PreferSameNode"
+
+// ServiceTrafficDistributionPreferClose is the original name of "PreferSameZone".
+// Despite the generic-sounding name, it has exactly the same meaning as
+// "PreferSameZone".
+//
+// Deprecated: use "PreferSameZone" instead.
+#ServiceTrafficDistributionPreferClose: "PreferClose"
 
 // LoadBalancerPortsError represents the condition of the requested ports
 // on the cloud load balancer instance.
@@ -6035,6 +7279,7 @@ import (
 
 // ServiceStatus represents the current status of a service.
 #ServiceStatus: {
+
 	// LoadBalancer contains the current status of the load-balancer,
 	// if one is present.
 	// +optional
@@ -6046,12 +7291,14 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=type
+	// +k8s:beta(since: "1.38")=+k8s:eachVal=+k8s:opaqueType
 	conditions?: [...metav1.#Condition] @go(Conditions,[]metav1.Condition) @protobuf(2,bytes,rep)
 }
 
 // LoadBalancerStatus represents the status of a load-balancer.
 #LoadBalancerStatus: {
-	// Ingress is a list containing ingress points for the load-balancer.
+
+	// ingress is a list containing ingress points for the load-balancer.
 	// Traffic intended for the service should be sent to these ingress points.
 	// +optional
 	// +listType=atomic
@@ -6061,26 +7308,27 @@ import (
 // LoadBalancerIngress represents the status of a load-balancer ingress point:
 // traffic intended for the service should be sent to an ingress point.
 #LoadBalancerIngress: {
-	// IP is set for load-balancer ingress points that are IP based
+
+	// ip is set for load-balancer ingress points that are IP based
 	// (typically GCE or OpenStack load-balancers)
 	// +optional
 	ip?: string @go(IP) @protobuf(1,bytes,opt)
 
-	// Hostname is set for load-balancer ingress points that are DNS based
+	// hostname is set for load-balancer ingress points that are DNS based
 	// (typically AWS load-balancers)
 	// +optional
 	hostname?: string @go(Hostname) @protobuf(2,bytes,opt)
 
-	// IPMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified.
+	// ipMode specifies how the load-balancer IP behaves, and may only be specified when the ip field is specified.
 	// Setting this to "VIP" indicates that traffic is delivered to the node with
 	// the destination set to the load-balancer's IP and port.
 	// Setting this to "Proxy" indicates that traffic is delivered to the node or pod with
 	// the destination set to the node's IP and node port or the pod's IP and port.
 	// Service implementations may use this information to adjust traffic routing.
 	// +optional
-	ipMode?: null | #LoadBalancerIPMode @go(IPMode,*LoadBalancerIPMode) @protobuf(3,bytes,opt)
+	ipMode?: #LoadBalancerIPMode @go(IPMode,*LoadBalancerIPMode) @protobuf(3,bytes,opt)
 
-	// Ports is a list of records of service ports
+	// ports is a list of records of service ports
 	// If used, every port defined in the service should have an entry in it
 	// +listType=atomic
 	// +optional
@@ -6090,12 +7338,13 @@ import (
 // IPFamily represents the IP Family (IPv4 or IPv6). This type is used
 // to express the family of an IP expressed by a type (e.g. service.spec.ipFamilies).
 // +enum
+// +k8s:validation-gen-nolint
 #IPFamily: string // #enumIPFamily
 
 #enumIPFamily:
 	#IPv4Protocol |
-	#IPv6Protocol |
-	#IPFamilyUnknown
+		#IPv6Protocol |
+		#IPFamilyUnknown
 
 // IPv4Protocol indicates that this IP is IPv4 protocol
 #IPv4Protocol: #IPFamily & "IPv4"
@@ -6108,12 +7357,13 @@ import (
 
 // IPFamilyPolicy represents the dual-stack-ness requested or required by a Service
 // +enum
+// +k8s:validation-gen-nolint
 #IPFamilyPolicy: string // #enumIPFamilyPolicy
 
 #enumIPFamilyPolicy:
 	#IPFamilyPolicySingleStack |
-	#IPFamilyPolicyPreferDualStack |
-	#IPFamilyPolicyRequireDualStack
+		#IPFamilyPolicyPreferDualStack |
+		#IPFamilyPolicyRequireDualStack
 
 // IPFamilyPolicySingleStack indicates that this service is required to have a single IPFamily.
 // The IPFamily assigned is based on the default IPFamily used by the cluster
@@ -6135,13 +7385,17 @@ import (
 // IPFamily will be added by apiserver
 #IPFamilyPolicyRequireDualStack: #IPFamilyPolicy & "RequireDualStack"
 
-// for backwards compat
+// IPFamilyPolicy represents the dual-stack-ness requested or required by a Service
 // +enum
+// +k8s:validation-gen-nolint
+//
+// Deprecated: use IPFamilyPolicy instead.
 #IPFamilyPolicyType: #IPFamilyPolicy
 
 // ServiceSpec describes the attributes that a user creates on a service.
 #ServiceSpec: {
-	// The list of ports that are exposed by this service.
+
+	// ports is the list of ports that are exposed by this service.
 	// More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
 	// +patchMergeKey=port
 	// +patchStrategy=merge
@@ -6150,7 +7404,7 @@ import (
 	// +listMapKey=protocol
 	ports?: [...#ServicePort] @go(Ports,[]ServicePort) @protobuf(1,bytes,rep)
 
-	// Route service traffic to pods with label keys and values matching this
+	// selector routes service traffic to pods with label keys and values matching this
 	// selector. If empty or not present, the service is assumed to have an
 	// external process managing its endpoints, which Kubernetes will not
 	// modify. Only applies to types ClusterIP, NodePort, and LoadBalancer.
@@ -6178,7 +7432,7 @@ import (
 	// +optional
 	clusterIP?: string @go(ClusterIP) @protobuf(3,bytes,opt)
 
-	// ClusterIPs is a list of IP addresses assigned to this service, and are
+	// clusterIPs is a list of IP addresses assigned to this service, and are
 	// usually assigned randomly.  If an address is specified manually, is
 	// in-range (as per system configuration), and is not in use, it will be
 	// allocated to the service; otherwise creation of the service will fail.
@@ -6233,7 +7487,7 @@ import (
 	// +listType=atomic
 	externalIPs?: [...string] @go(ExternalIPs,[]string) @protobuf(5,bytes,rep)
 
-	// Supports "ClientIP" and "None". Used to maintain session affinity.
+	// sessionAffinity supports "ClientIP" and "None". Used to maintain session affinity.
 	// Enable client IP based session affinity.
 	// Must be ClientIP or None.
 	// Defaults to None.
@@ -6241,17 +7495,18 @@ import (
 	// +optional
 	sessionAffinity?: #ServiceAffinity @go(SessionAffinity) @protobuf(7,bytes,opt,casttype=ServiceAffinity)
 
-	// Only applies to Service Type: LoadBalancer.
+	// loadBalancerIP only applies to Service Type: LoadBalancer.
 	// This feature depends on whether the underlying cloud-provider supports specifying
 	// the loadBalancerIP when a load balancer is created.
 	// This field will be ignored if the cloud-provider does not support the feature.
+	//
 	// Deprecated: This field was under-specified and its meaning varies across implementations.
 	// Using it is non-portable and it may not support dual-stack.
 	// Users are encouraged to use implementation-specific annotations when available.
 	// +optional
 	loadBalancerIP?: string @go(LoadBalancerIP) @protobuf(8,bytes,opt)
 
-	// If specified and supported by the platform, this will restrict traffic through the cloud-provider
+	// loadBalancerSourceRanges If specified and supported by the platform, this will restrict traffic through the cloud-provider
 	// load-balancer will be restricted to the specified client IPs. This field will be ignored if the
 	// cloud-provider does not support the feature."
 	// More info: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/
@@ -6308,9 +7563,9 @@ import (
 
 	// sessionAffinityConfig contains the configurations of session affinity.
 	// +optional
-	sessionAffinityConfig?: null | #SessionAffinityConfig @go(SessionAffinityConfig,*SessionAffinityConfig) @protobuf(14,bytes,opt)
+	sessionAffinityConfig?: #SessionAffinityConfig @go(SessionAffinityConfig,*SessionAffinityConfig) @protobuf(14,bytes,opt)
 
-	// IPFamilies is a list of IP families (e.g. IPv4, IPv6) assigned to this
+	// ipFamilies is a list of IP families (e.g. IPv4, IPv6) assigned to this
 	// service. This field is usually assigned automatically based on cluster
 	// configuration and the ipFamilyPolicy field. If this field is specified
 	// manually, the requested family is available in the cluster,
@@ -6330,7 +7585,7 @@ import (
 	// +optional
 	ipFamilies?: [...#IPFamily] @go(IPFamilies,[]IPFamily) @protobuf(19,bytes,opt,casttype=IPFamily)
 
-	// IPFamilyPolicy represents the dual-stack-ness requested or required by
+	// ipFamilyPolicy represents the dual-stack-ness requested or required by
 	// this Service. If there is no value provided, then this field will be set
 	// to SingleStack. Services can be "SingleStack" (a single IP family),
 	// "PreferDualStack" (two IP families on dual-stack configured clusters or
@@ -6339,7 +7594,7 @@ import (
 	// ipFamilies and clusterIPs fields depend on the value of this field. This
 	// field will be wiped when updating a service to type ExternalName.
 	// +optional
-	ipFamilyPolicy?: null | #IPFamilyPolicy @go(IPFamilyPolicy,*IPFamilyPolicy) @protobuf(17,bytes,opt,casttype=IPFamilyPolicy)
+	ipFamilyPolicy?: #IPFamilyPolicy @go(IPFamilyPolicy,*IPFamilyPolicy) @protobuf(17,bytes,opt,casttype=IPFamilyPolicy)
 
 	// allocateLoadBalancerNodePorts defines if NodePorts will be automatically
 	// allocated for services with type LoadBalancer.  Default is "true". It
@@ -6349,7 +7604,7 @@ import (
 	// This field may only be set for services with type LoadBalancer and will
 	// be cleared if the type is changed to any other type.
 	// +optional
-	allocateLoadBalancerNodePorts?: null | bool @go(AllocateLoadBalancerNodePorts,*bool) @protobuf(20,bytes,opt)
+	allocateLoadBalancerNodePorts?: bool @go(AllocateLoadBalancerNodePorts,*bool) @protobuf(20,bytes,opt)
 
 	// loadBalancerClass is the class of the load balancer implementation this Service belongs to.
 	// If specified, the value of this field must be a label-style identifier, with an optional prefix,
@@ -6362,31 +7617,31 @@ import (
 	// This field can only be set when creating or updating a Service to type 'LoadBalancer'.
 	// Once set, it can not be changed. This field will be wiped when a service is updated to a non 'LoadBalancer' type.
 	// +optional
-	loadBalancerClass?: null | string @go(LoadBalancerClass,*string) @protobuf(21,bytes,opt)
+	loadBalancerClass?: string @go(LoadBalancerClass,*string) @protobuf(21,bytes,opt)
 
-	// InternalTrafficPolicy describes how nodes distribute service traffic they
+	// internalTrafficPolicy describes how nodes distribute service traffic they
 	// receive on the ClusterIP. If set to "Local", the proxy will assume that pods
 	// only want to talk to endpoints of the service on the same node as the pod,
 	// dropping the traffic if there are no local endpoints. The default value,
 	// "Cluster", uses the standard behavior of routing to all endpoints evenly
 	// (possibly modified by topology and other features).
 	// +optional
-	internalTrafficPolicy?: null | #ServiceInternalTrafficPolicy @go(InternalTrafficPolicy,*ServiceInternalTrafficPolicy) @protobuf(22,bytes,opt)
+	internalTrafficPolicy?: #ServiceInternalTrafficPolicy @go(InternalTrafficPolicy,*ServiceInternalTrafficPolicy) @protobuf(22,bytes,opt)
 
-	// TrafficDistribution offers a way to express preferences for how traffic
+	// trafficDistribution offers a way to express preferences for how traffic
 	// is distributed to Service endpoints. Implementations can use this field
 	// as a hint, but are not required to guarantee strict adherence. If the
 	// field is not set, the implementation will apply its default routing
 	// strategy. If set to "PreferClose", implementations should prioritize
 	// endpoints that are in the same zone.
-	// +featureGate=ServiceTrafficDistribution
 	// +optional
-	trafficDistribution?: null | string @go(TrafficDistribution,*string) @protobuf(23,bytes,opt)
+	trafficDistribution?: string @go(TrafficDistribution,*string) @protobuf(23,bytes,opt)
 }
 
 // ServicePort contains information on service's port.
 #ServicePort: {
-	// The name of this port within the service. This must be a DNS_LABEL.
+
+	// name is the name of this port within the service. This must be a DNS_LABEL.
 	// All ports within a ServiceSpec must have unique names. When considering
 	// the endpoints for a Service, this must match the 'name' field in the
 	// EndpointPort.
@@ -6394,13 +7649,13 @@ import (
 	// +optional
 	name?: string @go(Name) @protobuf(1,bytes,opt)
 
-	// The IP protocol for this port. Supports "TCP", "UDP", and "SCTP".
+	// protocol is the IP protocol for this port. Supports "TCP", "UDP", and "SCTP".
 	// Default is TCP.
 	// +default="TCP"
 	// +optional
 	protocol?: #Protocol @go(Protocol) @protobuf(2,bytes,opt,casttype=Protocol)
 
-	// The application protocol for this port.
+	// appProtocol is the application protocol for this port.
 	// This is used as a hint for implementations to offer richer behavior for protocols that they understand.
 	// This field follows standard Kubernetes label syntax.
 	// Valid values are either:
@@ -6416,12 +7671,12 @@ import (
 	// * Other protocols should use implementation-defined prefixed names such as
 	// mycompany.com/my-custom-protocol.
 	// +optional
-	appProtocol?: null | string @go(AppProtocol,*string) @protobuf(6,bytes,opt)
+	appProtocol?: string @go(AppProtocol,*string) @protobuf(6,bytes,opt)
 
-	// The port that will be exposed by this service.
+	// port is the port that will be exposed by this service.
 	port: int32 @go(Port) @protobuf(3,varint,opt)
 
-	// Number or name of the port to access on the pods targeted by the service.
+	// targetPort is the number or name of the port to access on the pods targeted by the service.
 	// Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
 	// If this is a string, it will be looked up as a named port in the
 	// target Pod's container ports. If this is not specified, the value
@@ -6432,7 +7687,7 @@ import (
 	// +optional
 	targetPort?: intstr.#IntOrString @go(TargetPort) @protobuf(4,bytes,opt)
 
-	// The port on each node on which this service is exposed when type is
+	// nodePort is the port on each node on which this service is exposed when type is
 	// NodePort or LoadBalancer.  Usually assigned by the system. If a value is
 	// specified, in-range, and not in use it will be used, otherwise the
 	// operation will fail.  If not specified, a port will be allocated if this
@@ -6448,20 +7703,22 @@ import (
 // Service is a named abstraction of software service (for example, mysql) consisting of local port
 // (for example 3306) that the proxy listens on, and the selector that determines which pods
 // will answer requests sent through the proxy.
+// +k8s:supportsSubresource="/status"
+// +k8s:supportsSubresource="/proxy"
 #Service: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the behavior of a service.
+	// spec defines the behavior of a service.
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #ServiceSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Most recently observed status of the service.
+	// status is the most recently observed status of the service.
 	// Populated by the system.
 	// Read-only.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
@@ -6493,12 +7750,12 @@ import (
 #ServiceAccount: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Secrets is a list of the secrets in the same namespace that pods running using this ServiceAccount are allowed to use.
+	// secrets is a list of the secrets in the same namespace that pods running using this ServiceAccount are allowed to use.
 	// Pods are only limited to this list if this service account has a "kubernetes.io/enforce-mountable-secrets" annotation set to "true".
 	// The "kubernetes.io/enforce-mountable-secrets" annotation is deprecated since v1.32.
 	// Prefer separate namespaces to isolate access to mounted secrets.
@@ -6512,7 +7769,7 @@ import (
 	// +listMapKey=name
 	secrets?: [...#ObjectReference] @go(Secrets,[]ObjectReference) @protobuf(2,bytes,rep)
 
-	// ImagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images
+	// imagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images
 	// in pods that reference this ServiceAccount. ImagePullSecrets are distinct from Secrets because Secrets
 	// can be mounted in the pod, but ImagePullSecrets are only accessed by the kubelet.
 	// More info: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod
@@ -6520,10 +7777,10 @@ import (
 	// +listType=atomic
 	imagePullSecrets?: [...#LocalObjectReference] @go(ImagePullSecrets,[]LocalObjectReference) @protobuf(3,bytes,rep)
 
-	// AutomountServiceAccountToken indicates whether pods running as this service account should have an API token automatically mounted.
+	// automountServiceAccountToken indicates whether pods running as this service account should have an API token automatically mounted.
 	// Can be overridden at the pod level.
 	// +optional
-	automountServiceAccountToken?: null | bool @go(AutomountServiceAccountToken,*bool) @protobuf(4,varint,opt)
+	automountServiceAccountToken?: bool @go(AutomountServiceAccountToken,*bool) @protobuf(4,varint,opt)
 }
 
 // ServiceAccountList is a list of ServiceAccount objects
@@ -6556,8 +7813,6 @@ import (
 //
 // Endpoints is a legacy API and does not contain information about all Service features.
 // Use discoveryv1.EndpointSlice for complete information about Service endpoints.
-//
-// Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
 #Endpoints: {
 	metav1.#TypeMeta
 
@@ -6591,9 +7846,8 @@ import (
 //
 //	a: [ 10.10.1.1:8675, 10.10.2.2:8675 ],
 //	b: [ 10.10.1.1:309, 10.10.2.2:309 ]
-//
-// Deprecated: This API is deprecated in v1.33+.
 #EndpointSubset: {
+
 	// IP addresses which offer the related ports that are marked as ready. These endpoints
 	// should be considered safe for load balancers and clients to utilize.
 	// +optional
@@ -6614,9 +7868,9 @@ import (
 }
 
 // EndpointAddress is a tuple that describes single IP address.
-// Deprecated: This API is deprecated in v1.33+.
 // +structType=atomic
 #EndpointAddress: {
+
 	// The IP of this endpoint.
 	// May not be loopback (127.0.0.0/8 or ::1), link-local (169.254.0.0/16 or fe80::/10),
 	// or link-local multicast (224.0.0.0/24 or ff02::/16).
@@ -6628,17 +7882,17 @@ import (
 
 	// Optional: Node hosting this endpoint. This can be used to determine endpoints local to a node.
 	// +optional
-	nodeName?: null | string @go(NodeName,*string) @protobuf(4,bytes,opt)
+	nodeName?: string @go(NodeName,*string) @protobuf(4,bytes,opt)
 
 	// Reference to object providing the endpoint.
 	// +optional
-	targetRef?: null | #ObjectReference @go(TargetRef,*ObjectReference) @protobuf(2,bytes,opt)
+	targetRef?: #ObjectReference @go(TargetRef,*ObjectReference) @protobuf(2,bytes,opt)
 }
 
 // EndpointPort is a tuple that describes a single port.
-// Deprecated: This API is deprecated in v1.33+.
 // +structType=atomic
 #EndpointPort: {
+
 	// The name of this port.  This must match the 'name' field in the
 	// corresponding ServicePort.
 	// Must be a DNS_LABEL.
@@ -6671,11 +7925,10 @@ import (
 	// * Other protocols should use implementation-defined prefixed names such as
 	// mycompany.com/my-custom-protocol.
 	// +optional
-	appProtocol?: null | string @go(AppProtocol,*string) @protobuf(4,bytes,opt)
+	appProtocol?: string @go(AppProtocol,*string) @protobuf(4,bytes,opt)
 }
 
 // EndpointsList is a list of endpoints.
-// Deprecated: This API is deprecated in v1.33+.
 #EndpointsList: {
 	metav1.#TypeMeta
 
@@ -6690,7 +7943,8 @@ import (
 
 // NodeSpec describes the attributes that a node is created with.
 #NodeSpec: {
-	// PodCIDR represents the pod IP range assigned to the node.
+
+	// podCIDR represents the pod IP range assigned to the node.
 	// +optional
 	podCIDR?: string @go(PodCIDR) @protobuf(1,bytes,opt)
 
@@ -6700,73 +7954,106 @@ import (
 	// +optional
 	// +patchStrategy=merge
 	// +listType=set
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	// +k8s:alpha(since: "1.38")=+k8s:update=NoUnset
 	podCIDRs?: [...string] @go(PodCIDRs,[]string) @protobuf(7,bytes,opt)
 
-	// ID of the node assigned by the cloud provider in the format: <ProviderName>://<ProviderSpecificNodeID>
+	// providerID is the ID of the node assigned by the cloud provider in the format: <ProviderName>://<ProviderSpecificNodeID>
 	// +optional
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:update=NoModify
+	// +k8s:beta(since: "1.38")=+k8s:update=NoUnset
 	providerID?: string @go(ProviderID) @protobuf(3,bytes,opt)
 
-	// Unschedulable controls node schedulability of new pods. By default, node is schedulable.
+	// unschedulable controls node schedulability of new pods. By default, node is schedulable.
 	// More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
 	// +optional
 	unschedulable?: bool @go(Unschedulable) @protobuf(4,varint,opt)
 
-	// If specified, the node's taints.
+	// taints if specified, is the node's taints.
 	// +optional
 	// +listType=atomic
 	taints?: [...#Taint] @go(Taints,[]Taint) @protobuf(5,bytes,opt)
 
-	// Deprecated: Previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. This feature is removed.
+	// configSource previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
 	// +optional
-	configSource?: null | #NodeConfigSource @go(ConfigSource,*NodeConfigSource) @protobuf(6,bytes,opt)
+	configSource?: #NodeConfigSource @go(ConfigSource,*NodeConfigSource) @protobuf(6,bytes,opt)
 
-	// Deprecated. Not all kubelets will set this field. Remove field after 1.13.
+	// externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13.
 	// see: https://issues.k8s.io/61966
 	// +optional
 	externalID?: string @go(DoNotUseExternalID) @protobuf(2,bytes,opt)
+
+	// podPreemptionPolicy controls the node-level preemption behaviors for pods on this node.
+	// This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
+	// +featureGate=InPlacePodVerticalScalingSchedulerPreemption
+	// +optional
+	// +k8s:optional
+	// +k8s:ifDisabled(InPlacePodVerticalScalingSchedulerPreemption)=+k8s:forbidden
+	podPreemptionPolicy?: #NodePodPreemptionPolicy @go(PodPreemptionPolicy,*NodePodPreemptionPolicy) @protobuf(8,bytes,opt)
+}
+
+// NodePodPreemptionPolicy defines the node-level policies governing preemption for pods on this node.
+#NodePodPreemptionPolicy: {
+
+	// disableResizePreemption lists the owners (e.g., autoscalers, operators, administrators)
+	// that have requested to disable scheduler and Kubelet preemption for in-place pod resize on this node.
+	// If this list is non-empty, resize-induced preemption is disabled on this node.
+	// This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
+	// +listType=set
+	// +k8s:listType=set
+	// +optional
+	// +k8s:maxItems=20
+	// +k8s:optional
+	// +k8s:eachVal=+k8s:format=k8s-label-key
+	disableResizePreemption?: [...string] @go(DisableResizePreemption,[]string) @protobuf(1,bytes,rep)
 }
 
 // NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil.
 // This API is deprecated since 1.22
 #NodeConfigSource: {
-	// ConfigMap is a reference to a Node's ConfigMap
-	configMap?: null | #ConfigMapNodeConfigSource @go(ConfigMap,*ConfigMapNodeConfigSource) @protobuf(2,bytes,opt)
+
+	// configMap is a reference to a Node's ConfigMap
+	configMap?: #ConfigMapNodeConfigSource @go(ConfigMap,*ConfigMapNodeConfigSource) @protobuf(2,bytes,opt)
 }
 
 // ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node.
 // This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
 #ConfigMapNodeConfigSource: {
-	// Namespace is the metadata.namespace of the referenced ConfigMap.
+
+	// namespace is the metadata.namespace of the referenced ConfigMap.
 	// This field is required in all cases.
 	namespace: string @go(Namespace) @protobuf(1,bytes,opt)
 
-	// Name is the metadata.name of the referenced ConfigMap.
+	// name is the metadata.name of the referenced ConfigMap.
 	// This field is required in all cases.
 	name: string @go(Name) @protobuf(2,bytes,opt)
 
-	// UID is the metadata.UID of the referenced ConfigMap.
+	// uid is the metadata.UID of the referenced ConfigMap.
 	// This field is forbidden in Node.Spec, and required in Node.Status.
 	// +optional
 	uid?: types.#UID @go(UID) @protobuf(3,bytes,opt)
 
-	// ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap.
+	// resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap.
 	// This field is forbidden in Node.Spec, and required in Node.Status.
 	// +optional
 	resourceVersion?: string @go(ResourceVersion) @protobuf(4,bytes,opt)
 
-	// KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure
+	// kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure
 	// This field is required in all cases.
 	kubeletConfigKey: string @go(KubeletConfigKey) @protobuf(5,bytes,opt)
 }
 
 // DaemonEndpoint contains information about a single Daemon endpoint.
 #DaemonEndpoint: {
+
 	// Port number of the given endpoint.
 	Port: int32 @protobuf(1,varint,opt)
 }
 
 // NodeDaemonEndpoints lists ports opened by daemons running on the Node.
 #NodeDaemonEndpoints: {
+
 	// Endpoint on which Kubelet is listening.
 	// +optional
 	kubeletEndpoint?: #DaemonEndpoint @go(KubeletEndpoint) @protobuf(1,bytes,opt)
@@ -6774,88 +8061,103 @@ import (
 
 // NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler.
 #NodeRuntimeHandlerFeatures: {
-	// RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
-	// +featureGate=RecursiveReadOnlyMounts
-	// +optional
-	recursiveReadOnlyMounts?: null | bool @go(RecursiveReadOnlyMounts,*bool) @protobuf(1,varint,opt)
 
-	// UserNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
-	// +featureGate=UserNamespacesSupport
+	// recursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
 	// +optional
-	userNamespaces?: null | bool @go(UserNamespaces,*bool) @protobuf(2,varint,opt)
+	recursiveReadOnlyMounts?: bool @go(RecursiveReadOnlyMounts,*bool) @protobuf(1,varint,opt)
+
+	// userNamespaces is set to true if the runtime handler supports UserNamespaces, including for volumes.
+	// +optional
+	userNamespaces?: bool @go(UserNamespaces,*bool) @protobuf(2,varint,opt)
+
+	// cgroupNamespaces is set to true if the runtime handler supports specifying
+	// whether to use the host cgroup namespace for privileged and non-privileged containers.
+	// +featureGate=CgroupNamespacesSupport
+	// +optional
+	cgroupNamespaces?: bool @go(CgroupNamespaces,*bool) @protobuf(3,varint,opt)
 }
 
 // NodeRuntimeHandler is a set of runtime handler information.
 #NodeRuntimeHandler: {
-	// Runtime handler name.
+
+	// name is the runtime handler name.
 	// Empty for the default runtime handler.
 	// +optional
 	name?: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Supported features.
+	// features is the set of supported features.
 	// +optional
-	features?: null | #NodeRuntimeHandlerFeatures @go(Features,*NodeRuntimeHandlerFeatures) @protobuf(2,bytes,opt)
+	features?: #NodeRuntimeHandlerFeatures @go(Features,*NodeRuntimeHandlerFeatures) @protobuf(2,bytes,opt)
 }
 
 // NodeFeatures describes the set of features implemented by the CRI implementation.
 // The features contained in the NodeFeatures should depend only on the cri implementation
 // independent of runtime handlers.
 #NodeFeatures: {
-	// SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
+
+	// supplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
 	// +optional
-	supplementalGroupsPolicy?: null | bool @go(SupplementalGroupsPolicy,*bool) @protobuf(1,varint,opt)
+	supplementalGroupsPolicy?: bool @go(SupplementalGroupsPolicy,*bool) @protobuf(1,varint,opt)
 }
 
 // NodeSystemInfo is a set of ids/uuids to uniquely identify the node.
 #NodeSystemInfo: {
-	// MachineID reported by the node. For unique machine identification
+
+	// machineID reported by the node. For unique machine identification
 	// in the cluster this field is preferred. Learn more from man(5)
 	// machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
 	machineID: string @go(MachineID) @protobuf(1,bytes,opt)
 
-	// SystemUUID reported by the node. For unique machine identification
+	// systemUUID reported by the node. For unique machine identification
 	// MachineID is preferred. This field is specific to Red Hat hosts
 	// https://access.redhat.com/documentation/en-us/red_hat_subscription_management/1/html/rhsm/uuid
 	systemUUID: string @go(SystemUUID) @protobuf(2,bytes,opt)
 
-	// Boot ID reported by the node.
+	// bootID reported by the node.
 	bootID: string @go(BootID) @protobuf(3,bytes,opt)
 
-	// Kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
+	// kernelVersion is kernel Version reported by the node from 'uname -r' (e.g. 3.16.0-0.bpo.4-amd64).
 	kernelVersion: string @go(KernelVersion) @protobuf(4,bytes,opt)
 
-	// OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
+	// osImage reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).
 	osImage: string @go(OSImage) @protobuf(5,bytes,opt)
 
-	// ContainerRuntime Version reported by the node through runtime remote API (e.g. containerd://1.4.2).
+	// containerRuntimeVersion reported by the node through runtime remote API (e.g. containerd://1.4.2).
 	containerRuntimeVersion: string @go(ContainerRuntimeVersion) @protobuf(6,bytes,opt)
 
-	// Kubelet Version reported by the node.
+	// kubeletVersion reported by the node.
 	kubeletVersion: string @go(KubeletVersion) @protobuf(7,bytes,opt)
 
-	// Deprecated: KubeProxy Version reported by the node.
+	// kubeProxyVersion reported by the node, deprecated.
 	kubeProxyVersion: string @go(KubeProxyVersion) @protobuf(8,bytes,opt)
 
-	// The Operating System reported by the node
+	// operatingSystem reported by the node.
 	operatingSystem: string @go(OperatingSystem) @protobuf(9,bytes,opt)
 
-	// The Architecture reported by the node
+	// architecture reported by the node.
 	architecture: string @go(Architecture) @protobuf(10,bytes,opt)
 
-	// Swap Info reported by the node.
-	swap?: null | #NodeSwapStatus @go(Swap,*NodeSwapStatus) @protobuf(11,bytes,opt)
+	// swap reported by the node.
+	swap?: #NodeSwapStatus @go(Swap,*NodeSwapStatus) @protobuf(11,bytes,opt)
+
+	// runningInUserNamespace indicates whether the node is running in a user namespace.
+	// +featureGate=KubeletInUserNamespace
+	// +optional
+	runningInUserNamespace?: bool @go(RunningInUserNamespace,*bool) @protobuf(12,varint,opt)
 }
 
 // NodeSwapStatus represents swap memory information.
 #NodeSwapStatus: {
-	// Total amount of swap memory in bytes.
+
+	// capacity is the total amount of swap memory in bytes.
 	// +optional
-	capacity?: null | int64 @go(Capacity,*int64) @protobuf(1,varint,opt)
+	capacity?: int64 @go(Capacity,*int64) @protobuf(1,varint,opt)
 }
 
 // NodeConfigStatus describes the status of the config assigned by Node.Spec.ConfigSource.
 #NodeConfigStatus: {
-	// Assigned reports the checkpointed config the node will try to use.
+
+	// assigned reports the checkpointed config the node will try to use.
 	// When Node.Spec.ConfigSource is updated, the node checkpoints the associated
 	// config payload to local disk, along with a record indicating intended
 	// config. The node refers to this record to choose its config checkpoint, and
@@ -6864,16 +8166,16 @@ import (
 	// it tries to make the Assigned config the Active config by loading and
 	// validating the checkpointed payload identified by Assigned.
 	// +optional
-	assigned?: null | #NodeConfigSource @go(Assigned,*NodeConfigSource) @protobuf(1,bytes,opt)
+	assigned?: #NodeConfigSource @go(Assigned,*NodeConfigSource) @protobuf(1,bytes,opt)
 
-	// Active reports the checkpointed config the node is actively using.
+	// active reports the checkpointed config the node is actively using.
 	// Active will represent either the current version of the Assigned config,
 	// or the current LastKnownGood config, depending on whether attempting to use the
 	// Assigned config results in an error.
 	// +optional
-	active?: null | #NodeConfigSource @go(Active,*NodeConfigSource) @protobuf(2,bytes,opt)
+	active?: #NodeConfigSource @go(Active,*NodeConfigSource) @protobuf(2,bytes,opt)
 
-	// LastKnownGood reports the checkpointed config the node will fall back to
+	// lastKnownGood reports the checkpointed config the node will fall back to
 	// when it encounters an error attempting to use the Assigned config.
 	// The Assigned config becomes the LastKnownGood config when the node determines
 	// that the Assigned config is stable and correct.
@@ -6885,9 +8187,9 @@ import (
 	// You should not make assumptions about the node's method of determining config stability
 	// and correctness, as this may change or become configurable in the future.
 	// +optional
-	lastKnownGood?: null | #NodeConfigSource @go(LastKnownGood,*NodeConfigSource) @protobuf(3,bytes,opt)
+	lastKnownGood?: #NodeConfigSource @go(LastKnownGood,*NodeConfigSource) @protobuf(3,bytes,opt)
 
-	// Error describes any problems reconciling the Spec.ConfigSource to the Active config.
+	// error describes any problems reconciling the Spec.ConfigSource to the Active config.
 	// Errors may occur, for example, attempting to checkpoint Spec.ConfigSource to the local Assigned
 	// record, attempting to checkpoint the payload associated with Spec.ConfigSource, attempting
 	// to load or validate the Assigned config, etc.
@@ -6905,6 +8207,7 @@ import (
 
 // NodeStatus is information about the current status of a node.
 #NodeStatus: {
+
 	// Capacity represents the total resources of a node.
 	// More info: https://kubernetes.io/docs/reference/node/node-status/#capacity
 	// +optional
@@ -6973,29 +8276,37 @@ import (
 
 	// Status of the config assigned to the node via the dynamic Kubelet config feature.
 	// +optional
-	config?: null | #NodeConfigStatus @go(Config,*NodeConfigStatus) @protobuf(11,bytes,opt)
+	config?: #NodeConfigStatus @go(Config,*NodeConfigStatus) @protobuf(11,bytes,opt)
 
 	// The available runtime handlers.
-	// +featureGate=RecursiveReadOnlyMounts
-	// +featureGate=UserNamespacesSupport
 	// +optional
 	// +listType=atomic
 	runtimeHandlers?: [...#NodeRuntimeHandler] @go(RuntimeHandlers,[]NodeRuntimeHandler) @protobuf(12,bytes,rep)
 
 	// Features describes the set of features implemented by the CRI implementation.
-	// +featureGate=SupplementalGroupsPolicy
 	// +optional
-	features?: null | #NodeFeatures @go(Features,*NodeFeatures) @protobuf(13,bytes,rep)
+	features?: #NodeFeatures @go(Features,*NodeFeatures) @protobuf(13,bytes,rep)
+
+	// DeclaredFeatures represents the features related to feature gates that are declared by the node.
+	// +featureGate=NodeDeclaredFeatures
+	// +optional
+	// +listType=atomic
+	declaredFeatures?: [...string] @go(DeclaredFeatures,[]string) @protobuf(14,bytes,rep)
 }
 
 #UniqueVolumeName: string
 
 // AttachedVolume describes a volume attached to a node
 #AttachedVolume: {
-	// Name of the attached volume
+
+	// name of the attached volume
 	name: #UniqueVolumeName @go(Name) @protobuf(1,bytes,rep)
 
-	// DevicePath represents the device path where the volume should be available
+	// devicePath represents the path where the attached volume is available on
+	// the node. On Linux nodes, this is the host block-device node (e.g. /dev/xvdX)
+	// that the kubelet uses to mount and format the volume. On Windows nodes there
+	// is no /dev device tree, so this carries the CSI VolumeID (the attach identity
+	// reported by the CSI driver) instead of a device path.
 	devicePath: string @go(DevicePath) @protobuf(2,bytes,rep)
 }
 
@@ -7003,7 +8314,8 @@ import (
 // Node annotation with key scheduler.alpha.kubernetes.io/preferAvoidPods and
 // will eventually become a field of NodeStatus.
 #AvoidPods: {
-	// Bounded-sized list of signatures of pods that should avoid this node, sorted
+
+	// preferAvoidPods is a bounded-sized list of signatures of pods that should avoid this node, sorted
 	// in timestamp order from oldest to newest. Size of the slice is unspecified.
 	// +optional
 	// +listType=atomic
@@ -7012,18 +8324,19 @@ import (
 
 // Describes a class of pods that should avoid this node.
 #PreferAvoidPodsEntry: {
-	// The class of pods.
+
+	// podSignature represents the class of pods.
 	podSignature: #PodSignature @go(PodSignature) @protobuf(1,bytes,opt)
 
-	// Time at which this entry was added to the list.
+	// evictionTime is the time at which this entry was added to the list.
 	// +optional
 	evictionTime?: metav1.#Time @go(EvictionTime) @protobuf(2,bytes,opt)
 
-	// (brief) reason why this entry was added to the list.
+	// reason is the (brief) reason why this entry was added to the list.
 	// +optional
 	reason?: string @go(Reason) @protobuf(3,bytes,opt)
 
-	// Human readable message indicating why this entry was added to the list.
+	// message is a human readable message indicating why this entry was added to the list.
 	// +optional
 	message?: string @go(Message) @protobuf(4,bytes,opt)
 }
@@ -7031,31 +8344,34 @@ import (
 // Describes the class of pods that should avoid this node.
 // Exactly one field should be set.
 #PodSignature: {
-	// Reference to controller whose pods should avoid this node.
+
+	// podController is a reference to controller whose pods should avoid this node.
 	// +optional
-	podController?: null | metav1.#OwnerReference @go(PodController,*metav1.OwnerReference) @protobuf(1,bytes,opt)
+	podController?: metav1.#OwnerReference @go(PodController,*metav1.OwnerReference) @protobuf(1,bytes,opt)
 }
 
 // Describe a container image
 #ContainerImage: {
-	// Names by which this image is known.
+
+	// names by which this image is known.
 	// e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
 	// +optional
 	// +listType=atomic
 	names?: [...string] @go(Names,[]string) @protobuf(1,bytes,rep)
 
-	// The size of the image in bytes.
+	// sizeBytes is the size of the image in bytes.
 	// +optional
 	sizeBytes?: int64 @go(SizeBytes) @protobuf(2,varint,opt)
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #NodePhase: string // #enumNodePhase
 
 #enumNodePhase:
 	#NodePending |
-	#NodeRunning |
-	#NodeTerminated
+		#NodeRunning |
+		#NodeTerminated
 
 // NodePending means the node has been created/added by the system, but not configured.
 #NodePending: #NodePhase & "Pending"
@@ -7070,10 +8386,15 @@ import (
 
 #enumNodeConditionType:
 	#NodeReady |
-	#NodeMemoryPressure |
-	#NodeDiskPressure |
-	#NodePIDPressure |
-	#NodeNetworkUnavailable
+		#NodeMemoryPressure |
+		#NodeDiskPressure |
+		#NodePIDPressure |
+		#NodeNetworkUnavailable |
+		#NodeGracefulNodeShutdownInProgress |
+		#NodeDrainInProgress |
+		#NodeDrained |
+		#NodeMaintenancePlanned |
+		#NodeMaintenanceInProgress
 
 // NodeReady means kubelet is healthy and ready to accept pods.
 #NodeReady: #NodeConditionType & "Ready"
@@ -7090,27 +8411,64 @@ import (
 // NodeNetworkUnavailable means that network for the node is not correctly configured.
 #NodeNetworkUnavailable: #NodeConditionType & "NetworkUnavailable"
 
+// NodeGracefulNodeShutdownInProgress reports whether Graceful Node Shutdown is determined to be in progress on this Node.
+//
+// The admin is responsible for setting and clearing this condition.
+#NodeGracefulNodeShutdownInProgress: #NodeConditionType & "GracefulNodeShutdownInProgress"
+
+// NodeDrainInProgress reports that this Node is actively being drained,
+// according to the admin's definition of drain.
+// Commonly, this involves removing some amount of Pods, volumes, and networks.
+//
+// The admin is responsible for setting and clearing this condition.
+#NodeDrainInProgress: #NodeConditionType & "DrainInProgress"
+
+// NodeDrained reports that this Node has reached the drain criteria selected by the admin.
+//
+// The admin is responsible for setting and clearing this condition.
+#NodeDrained: #NodeConditionType & "Drained"
+
+// NodeMaintenancePlanned reports that this Node is expected to undergo a change in the future.
+// If this change impacts Node users, the admin should drain the Node first.
+//
+// Admins can use the Node maintenance condition for cases like hardware or software rollout,
+// remediation, decommissioning, or debugging.
+//
+// The admin is responsible for setting and clearing this condition.
+#NodeMaintenancePlanned: #NodeConditionType & "MaintenancePlanned"
+
+// NodeMaintenanceInProgress reports that this Node is actively undergoing maintenance.
+//
+// The admin decides whether the change will impact Node users and require a Node drain.
+// For example, it is recommended to drain a Node before a Kubernetes upgrade.
+// In contrast, a kernel live patch may not require a Node drain, but it can still be useful
+// to communicate that maintenance is in progress.
+//
+// The admin is responsible for setting and clearing this condition.
+#NodeMaintenanceInProgress: #NodeConditionType & "MaintenanceInProgress"
+
 // NodeCondition contains condition information for a node.
 #NodeCondition: {
-	// Type of node condition.
+
+	// type is the type of node condition.
 	type: #NodeConditionType @go(Type) @protobuf(1,bytes,opt,casttype=NodeConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
+	// status is the status of the condition, one of True, False, Unknown.
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
 
-	// Last time we got an update on a given condition.
+	// lastHeartbeatTime is the last time we got an update on a given condition.
 	// +optional
 	lastHeartbeatTime?: metav1.#Time @go(LastHeartbeatTime) @protobuf(3,bytes,opt)
 
-	// Last time the condition transit from one status to another.
+	// lastTransitionTime is the last time the condition transit from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(4,bytes,opt)
 
-	// (brief) reason for the condition's last transition.
+	// reason is the (brief) reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(5,bytes,opt)
 
-	// Human readable message indicating details about last transition.
+	// message is a human readable message indicating details about last transition.
 	// +optional
 	message?: string @go(Message) @protobuf(6,bytes,opt)
 }
@@ -7119,10 +8477,10 @@ import (
 
 #enumNodeAddressType:
 	#NodeHostName |
-	#NodeInternalIP |
-	#NodeExternalIP |
-	#NodeInternalDNS |
-	#NodeExternalDNS
+		#NodeInternalIP |
+		#NodeExternalIP |
+		#NodeInternalDNS |
+		#NodeExternalDNS
 
 // NodeHostName identifies a name of the node. Although every node can be assumed
 // to have a NodeAddress of this type, its exact syntax and semantics are not
@@ -7165,10 +8523,11 @@ import (
 
 // NodeAddress contains information for the node's address.
 #NodeAddress: {
-	// Node address type, one of Hostname, ExternalIP or InternalIP.
+
+	// type is the node address type, one of Hostname, ExternalIP or InternalIP.
 	type: #NodeAddressType @go(Type) @protobuf(1,bytes,opt,casttype=NodeAddressType)
 
-	// The node address.
+	// address is the node address.
 	address: string @go(Address) @protobuf(2,bytes,opt)
 }
 
@@ -7177,25 +8536,27 @@ import (
 
 #enumResourceName:
 	#ResourceCPU |
-	#ResourceMemory |
-	#ResourceStorage |
-	#ResourceEphemeralStorage |
-	#ResourcePods |
-	#ResourceServices |
-	#ResourceReplicationControllers |
-	#ResourceQuotas |
-	#ResourceSecrets |
-	#ResourceConfigMaps |
-	#ResourcePersistentVolumeClaims |
-	#ResourceServicesNodePorts |
-	#ResourceServicesLoadBalancers |
-	#ResourceRequestsCPU |
-	#ResourceRequestsMemory |
-	#ResourceRequestsStorage |
-	#ResourceRequestsEphemeralStorage |
-	#ResourceLimitsCPU |
-	#ResourceLimitsMemory |
-	#ResourceLimitsEphemeralStorage
+		#ResourceMemory |
+		#ResourceStorage |
+		#ResourceEphemeralStorage |
+		#ResourceSwap |
+		#ResourcePID |
+		#ResourcePods |
+		#ResourceServices |
+		#ResourceReplicationControllers |
+		#ResourceQuotas |
+		#ResourceSecrets |
+		#ResourceConfigMaps |
+		#ResourcePersistentVolumeClaims |
+		#ResourceServicesNodePorts |
+		#ResourceServicesLoadBalancers |
+		#ResourceRequestsCPU |
+		#ResourceRequestsMemory |
+		#ResourceRequestsStorage |
+		#ResourceRequestsEphemeralStorage |
+		#ResourceLimitsCPU |
+		#ResourceLimitsMemory |
+		#ResourceLimitsEphemeralStorage
 
 // CPU, in cores. (500m = .5 cores)
 #ResourceCPU: #ResourceName & "cpu"
@@ -7208,6 +8569,19 @@ import (
 
 // Local ephemeral storage, in bytes. (500Gi = 500GiB = 500 * 1024 * 1024 * 1024)
 #ResourceEphemeralStorage: #ResourceName & "ephemeral-storage"
+
+// Swap limit, in bytes. Only valid in limits (containers[*].resources.limits.swap
+// and pod.spec.resources.limits.swap); requests.swap is forbidden.
+#ResourceSwap: #ResourceName & "swap"
+
+// PID limit for a pod (integer count of processes).
+// ResourcePID is a pod-level PID limit set via spec.resources.limits.pids.
+// Valid range: 128-16384.
+// Only limits are accepted; requests.pids is forbidden. The effective
+// limit enforced by the kubelet is min(node podPidsLimit, pod pid limit).
+// Requires the PerPodPIDLimit feature gate and cgroupsv2.
+// When omitted, the node-level --pod-pids-limit applies.
+#ResourcePID: #ResourceName & "pids"
 
 // Default namespace prefix.
 #ResourceDefaultNamespacePrefix: "kubernetes.io/"
@@ -7223,20 +8597,22 @@ import (
 
 // Node is a worker node in Kubernetes.
 // Each node will have a unique identifier in the cache (i.e. in etcd).
+// +k8s:supportsSubresource="/status"
+// +k8s:supportsSubresource="/proxy"
 #Node: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the behavior of a node.
+	// spec defines the behavior of a node.
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #NodeSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Most recently observed status of the node.
+	// status is the most recently observed status of the node.
 	// Populated by the system.
 	// Read-only.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
@@ -7267,7 +8643,8 @@ import (
 
 // NamespaceSpec describes the attributes on a Namespace.
 #NamespaceSpec: {
-	// Finalizers is an opaque list of values that must be empty to permanently remove object from storage.
+
+	// finalizers is an opaque list of values that must be empty to permanently remove object from storage.
 	// More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
 	// +optional
 	// +listType=atomic
@@ -7276,6 +8653,7 @@ import (
 
 // NamespaceStatus is information about the current status of a Namespace.
 #NamespaceStatus: {
+
 	// Phase is the current lifecycle phase of the namespace.
 	// More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
 	// +optional
@@ -7291,11 +8669,12 @@ import (
 }
 
 // +enum
+// +k8s:validation-gen-nolint
 #NamespacePhase: string // #enumNamespacePhase
 
 #enumNamespacePhase:
 	#NamespaceActive |
-	#NamespaceTerminating
+		#NamespaceTerminating
 
 // NamespaceActive means the namespace is available for use in the system
 #NamespaceActive: #NamespacePhase & "Active"
@@ -7311,10 +8690,10 @@ import (
 
 #enumNamespaceConditionType:
 	#NamespaceDeletionDiscoveryFailure |
-	#NamespaceDeletionContentFailure |
-	#NamespaceDeletionGVParsingFailure |
-	#NamespaceContentRemaining |
-	#NamespaceFinalizersRemaining
+		#NamespaceDeletionContentFailure |
+		#NamespaceDeletionGVParsingFailure |
+		#NamespaceContentRemaining |
+		#NamespaceFinalizersRemaining
 
 // NamespaceDeletionDiscoveryFailure contains information about namespace deleter errors during resource discovery.
 #NamespaceDeletionDiscoveryFailure: #NamespaceConditionType & "NamespaceDeletionDiscoveryFailure"
@@ -7333,41 +8712,44 @@ import (
 
 // NamespaceCondition contains details about state of namespace.
 #NamespaceCondition: {
-	// Type of namespace controller condition.
+
+	// type of namespace controller condition.
 	type: #NamespaceConditionType @go(Type) @protobuf(1,bytes,opt,casttype=NamespaceConditionType)
 
-	// Status of the condition, one of True, False, Unknown.
+	// status of the condition, one of True, False, Unknown.
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
 
-	// Last time the condition transitioned from one status to another.
+	// lastTransitionTime is the last time the condition transitioned from one status to another.
 	// +optional
 	lastTransitionTime?: metav1.#Time @go(LastTransitionTime) @protobuf(4,bytes,opt)
 
-	// Unique, one-word, CamelCase reason for the condition's last transition.
+	// reason is the unique, one-word, CamelCase reason for the condition's last transition.
 	// +optional
 	reason?: string @go(Reason) @protobuf(5,bytes,opt)
 
-	// Human-readable message indicating details about last transition.
+	// message is a human-readable message indicating details about last transition.
 	// +optional
 	message?: string @go(Message) @protobuf(6,bytes,opt)
 }
 
 // Namespace provides a scope for Names.
 // Use of multiple namespaces is optional.
+// +k8s:supportsSubresource="/status"
+// +k8s:supportsSubresource="/finalize"
 #Namespace: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the behavior of the Namespace.
+	// spec defines the behavior of the Namespace.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #NamespaceSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status describes the current status of a Namespace.
+	// status describes the current status of a Namespace.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #NamespaceStatus @go(Status) @protobuf(3,bytes,opt)
@@ -7387,25 +8769,27 @@ import (
 	items: [...#Namespace] @go(Items,[]Namespace) @protobuf(2,bytes,rep)
 }
 
-// Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+// Binding assigns a pod to a node.
 #Binding: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// The target object that you want to bind to the standard object.
+	// target is the node that you want to bind the pod to.
 	target: #ObjectReference @go(Target) @protobuf(2,bytes,opt)
 }
 
 // Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
 // +k8s:openapi-gen=false
 #Preconditions: {
-	// Specifies the target UID.
+
+	// uid specifies the target UID.
 	// +optional
-	uid?: null | types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
+	uid?: types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
 }
 
 // LogStreamStdout is the stream type for stdout.
@@ -7421,48 +8805,48 @@ import (
 #PodLogOptions: {
 	metav1.#TypeMeta
 
-	// The container for which to stream logs. Defaults to only container if there is one container in the pod.
+	// container is the container for which to stream logs. Defaults to only container if there is one container in the pod.
 	// +optional
 	container?: string @go(Container) @protobuf(1,bytes,opt)
 
-	// Follow the log stream of the pod. Defaults to false.
+	// follow indicates whether to follow the log stream of the pod. Defaults to false.
 	// +optional
 	follow?: bool @go(Follow) @protobuf(2,varint,opt)
 
-	// Return previous terminated container logs. Defaults to false.
+	// previous indicates whether to return previous terminated container logs. Defaults to false.
 	// +optional
 	previous?: bool @go(Previous) @protobuf(3,varint,opt)
 
-	// A relative time in seconds before the current time from which to show logs. If this value
+	// sinceSeconds is a relative time in seconds before the current time from which to show logs. If this value
 	// precedes the time a pod was started, only logs since the pod start will be returned.
 	// If this value is in the future, no logs will be returned.
 	// Only one of sinceSeconds or sinceTime may be specified.
 	// +optional
-	sinceSeconds?: null | int64 @go(SinceSeconds,*int64) @protobuf(4,varint,opt)
+	sinceSeconds?: int64 @go(SinceSeconds,*int64) @protobuf(4,varint,opt)
 
-	// An RFC3339 timestamp from which to show logs. If this value
+	// sinceTime is an RFC3339 timestamp from which to show logs. If this value
 	// precedes the time a pod was started, only logs since the pod start will be returned.
 	// If this value is in the future, no logs will be returned.
 	// Only one of sinceSeconds or sinceTime may be specified.
 	// +optional
-	sinceTime?: null | metav1.#Time @go(SinceTime,*metav1.Time) @protobuf(5,bytes,opt)
+	sinceTime?: metav1.#Time @go(SinceTime,*metav1.Time) @protobuf(5,bytes,opt)
 
-	// If true, add an RFC3339 or RFC3339Nano timestamp at the beginning of every line
+	// timestamps indicates whether to add an RFC3339 or RFC3339Nano timestamp at the beginning of every line
 	// of log output. Defaults to false.
 	// +optional
 	timestamps?: bool @go(Timestamps) @protobuf(6,varint,opt)
 
-	// If set, the number of lines from the end of the logs to show. If not specified,
+	// tailLines is the number of lines from the end of the logs to show. If not specified,
 	// logs are shown from the creation of the container or sinceSeconds or sinceTime.
 	// Note that when "TailLines" is specified, "Stream" can only be set to nil or "All".
 	// +optional
-	tailLines?: null | int64 @go(TailLines,*int64) @protobuf(7,varint,opt)
+	tailLines?: int64 @go(TailLines,*int64) @protobuf(7,varint,opt)
 
-	// If set, the number of bytes to read from the server before terminating the
+	// limitBytes is the number of bytes to read from the server before terminating the
 	// log output. This may not display a complete final line of logging, and may return
 	// slightly more or slightly less than the specified limit.
 	// +optional
-	limitBytes?: null | int64 @go(LimitBytes,*int64) @protobuf(8,varint,opt)
+	limitBytes?: int64 @go(LimitBytes,*int64) @protobuf(8,varint,opt)
 
 	// insecureSkipTLSVerifyBackend indicates that the apiserver should not confirm the validity of the
 	// serving certificate of the backend it is connecting to.  This will make the HTTPS connection between the apiserver
@@ -7473,13 +8857,13 @@ import (
 	// +optional
 	insecureSkipTLSVerifyBackend?: bool @go(InsecureSkipTLSVerifyBackend) @protobuf(9,varint,opt)
 
-	// Specify which container log stream to return to the client.
+	// stream specifies which container log stream to return to the client.
 	// Acceptable values are "All", "Stdout" and "Stderr". If not specified, "All" is used, and both stdout and stderr
 	// are returned interleaved.
 	// Note that when "TailLines" is specified, "Stream" can only be set to nil or "All".
 	// +featureGate=PodLogsQuerySplitStreams
 	// +optional
-	stream?: null | string @go(Stream,*string) @protobuf(10,varint,opt)
+	stream?: string @go(Stream,*string) @protobuf(10,varint,opt)
 }
 
 // PodAttachOptions is the query options to a Pod's remote attach call.
@@ -7489,29 +8873,29 @@ import (
 #PodAttachOptions: {
 	metav1.#TypeMeta
 
-	// Stdin if true, redirects the standard input stream of the pod for this call.
+	// stdin if true, redirects the standard input stream of the pod for this call.
 	// Defaults to false.
 	// +optional
 	stdin?: bool @go(Stdin) @protobuf(1,varint,opt)
 
-	// Stdout if true indicates that stdout is to be redirected for the attach call.
+	// stdout if true indicates that stdout is to be redirected for the attach call.
 	// Defaults to true.
 	// +optional
 	stdout?: bool @go(Stdout) @protobuf(2,varint,opt)
 
-	// Stderr if true indicates that stderr is to be redirected for the attach call.
+	// stderr if true indicates that stderr is to be redirected for the attach call.
 	// Defaults to true.
 	// +optional
 	stderr?: bool @go(Stderr) @protobuf(3,varint,opt)
 
-	// TTY if true indicates that a tty will be allocated for the attach call.
+	// tty if true indicates that a tty will be allocated for the attach call.
 	// This is passed through the container runtime so the tty
 	// is allocated on the worker node by the container runtime.
 	// Defaults to false.
 	// +optional
 	tty?: bool @go(TTY) @protobuf(4,varint,opt)
 
-	// The container in which to execute the command.
+	// container is the container in which to execute the command.
 	// Defaults to only container if there is only one container in the pod.
 	// +optional
 	container?: string @go(Container) @protobuf(5,bytes,opt)
@@ -7524,30 +8908,30 @@ import (
 #PodExecOptions: {
 	metav1.#TypeMeta
 
-	// Redirect the standard input stream of the pod for this call.
+	// stdin redirects the standard input stream of the pod for this call.
 	// Defaults to false.
 	// +optional
 	stdin?: bool @go(Stdin) @protobuf(1,varint,opt)
 
-	// Redirect the standard output stream of the pod for this call.
+	// stdout redirects the standard output stream of the pod for this call.
 	// +optional
 	stdout?: bool @go(Stdout) @protobuf(2,varint,opt)
 
-	// Redirect the standard error stream of the pod for this call.
+	// stderr redirects the standard error stream of the pod for this call.
 	// +optional
 	stderr?: bool @go(Stderr) @protobuf(3,varint,opt)
 
-	// TTY if true indicates that a tty will be allocated for the exec call.
+	// tty if true indicates that a tty will be allocated for the exec call.
 	// Defaults to false.
 	// +optional
 	tty?: bool @go(TTY) @protobuf(4,varint,opt)
 
-	// Container in which to execute the command.
+	// container in which to execute the command.
 	// Defaults to only container if there is only one container in the pod.
 	// +optional
 	container?: string @go(Container) @protobuf(5,bytes,opt)
 
-	// Command is the remote command to execute. argv array. Not executed within a shell.
+	// command is the remote command to execute. argv array. Not executed within a shell.
 	// +listType=atomic
 	command: [...string] @go(Command,[]string) @protobuf(6,bytes,rep)
 }
@@ -7561,7 +8945,7 @@ import (
 #PodPortForwardOptions: {
 	metav1.#TypeMeta
 
-	// List of ports to forward
+	// ports is the list of ports to forward
 	// Required when using WebSockets
 	// +optional
 	// +listType=atomic
@@ -7572,7 +8956,7 @@ import (
 #PodProxyOptions: {
 	metav1.#TypeMeta
 
-	// Path is the URL path to use for the current proxy request to pod.
+	// path is the URL path to use for the current proxy request to pod.
 	// +optional
 	path?: string @go(Path) @protobuf(1,bytes,opt)
 }
@@ -7581,7 +8965,7 @@ import (
 #NodeProxyOptions: {
 	metav1.#TypeMeta
 
-	// Path is the URL path to use for the current proxy request to node.
+	// path is the URL path to use for the current proxy request to node.
 	// +optional
 	path?: string @go(Path) @protobuf(1,bytes,opt)
 }
@@ -7590,7 +8974,7 @@ import (
 #ServiceProxyOptions: {
 	metav1.#TypeMeta
 
-	// Path is the part of URLs that include service endpoints, suffixes,
+	// path is the part of URLs that include service endpoints, suffixes,
 	// and parameters to use for the current proxy request to service.
 	// For example, the whole request URL is
 	// http://localhost/api/v1/namespaces/kube-system/services/elasticsearch-logging/_search?q=user:kimchy.
@@ -7618,36 +9002,37 @@ import (
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 // +structType=atomic
 #ObjectReference: {
-	// Kind of the referent.
+
+	// kind of the referent.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	// +optional
 	kind?: string @go(Kind) @protobuf(1,bytes,opt)
 
-	// Namespace of the referent.
+	// namespace of the referent.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
 	// +optional
 	namespace?: string @go(Namespace) @protobuf(2,bytes,opt)
 
-	// Name of the referent.
+	// name of the referent.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
 	// +optional
 	name?: string @go(Name) @protobuf(3,bytes,opt)
 
-	// UID of the referent.
+	// uid of the referent.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
 	// +optional
 	uid?: types.#UID @go(UID) @protobuf(4,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
 
-	// API version of the referent.
+	// apiVersion is API version of the referent.
 	// +optional
 	apiVersion?: string @go(APIVersion) @protobuf(5,bytes,opt)
 
-	// Specific resourceVersion to which this reference is made, if any.
+	// resourceVersion is the specific resourceVersion to which this reference is made, if any.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
 	// +optional
 	resourceVersion?: string @go(ResourceVersion) @protobuf(6,bytes,opt)
 
-	// If referring to a piece of an object instead of an entire object, this string
+	// fieldPath if referring to a piece of an object instead of an entire object, this string
 	// should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2].
 	// For example, if the object reference is to a container within a pod, this would take on a value like:
 	// "spec.containers{name}" (where "name" refers to the name of the container that triggered
@@ -7674,7 +9059,8 @@ import (
 // For example, ServiceReferences for admission registration: https://github.com/kubernetes/api/blob/release-1.17/admissionregistration/v1/types.go#L533 .
 // +structType=atomic
 #LocalObjectReference: {
-	// Name of the referent.
+
+	// name of the referent.
 	// This field is effectively required, but due to backwards compatibility is
 	// allowed to be empty. Instances of this type with an empty value here are
 	// almost certainly wrong.
@@ -7704,16 +9090,17 @@ import (
 // For example, ServiceReferences for admission registration: https://github.com/kubernetes/api/blob/release-1.17/admissionregistration/v1/types.go#L533 .
 // +structType=atomic
 #TypedLocalObjectReference: {
-	// APIGroup is the group for the resource being referenced.
+
+	// apiGroup is the group for the resource being referenced.
 	// If APIGroup is not specified, the specified Kind must be in the core API group.
 	// For any other third-party types, APIGroup is required.
 	// +optional
-	apiGroup?: null | string @go(APIGroup,*string) @protobuf(1,bytes,opt)
+	apiGroup?: string @go(APIGroup,*string) @protobuf(1,bytes,opt)
 
-	// Kind is the type of resource being referenced
+	// kind is the type of resource being referenced
 	kind: string @go(Kind) @protobuf(2,bytes,opt)
 
-	// Name is the name of resource being referenced
+	// name is the name of resource being referenced
 	name: string @go(Name) @protobuf(3,bytes,opt)
 }
 
@@ -7721,18 +9108,19 @@ import (
 #SerializedReference: {
 	metav1.#TypeMeta
 
-	// The reference to an object in the system.
+	// reference is the reference to an object in the system.
 	// +optional
 	reference?: #ObjectReference @go(Reference) @protobuf(1,bytes,opt)
 }
 
 // EventSource contains information for an event.
 #EventSource: {
-	// Component from which the event is generated.
+
+	// component from which the event is generated.
 	// +optional
 	component?: string @go(Component) @protobuf(1,bytes,opt)
 
-	// Node name on which the event is generated.
+	// host name on which the event is generated.
 	// +optional
 	host?: string @go(Host) @protobuf(2,bytes,opt)
 }
@@ -7752,76 +9140,78 @@ import (
 #Event: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	metadata: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// The object that this event is about.
+	// involvedObject is the object that this event is about.
 	involvedObject: #ObjectReference @go(InvolvedObject) @protobuf(2,bytes,opt)
 
-	// This should be a short, machine understandable string that gives the reason
+	// reason is a short, machine understandable string that gives the reason
 	// for the transition into the object's current status.
 	// TODO: provide exact specification for format.
 	// +optional
 	reason?: string @go(Reason) @protobuf(3,bytes,opt)
 
-	// A human-readable description of the status of this operation.
+	// message is a human-readable description of the status of this operation.
 	// TODO: decide on maximum length.
 	// +optional
 	message?: string @go(Message) @protobuf(4,bytes,opt)
 
-	// The component reporting this event. Should be a short machine understandable string.
+	// source is the component reporting this event. Should be a short machine understandable string.
 	// +optional
 	source?: #EventSource @go(Source) @protobuf(5,bytes,opt)
 
-	// The time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
+	// firstTimestamp is the time at which the event was first recorded. (Time of server receipt is in TypeMeta.)
 	// +optional
 	firstTimestamp?: metav1.#Time @go(FirstTimestamp) @protobuf(6,bytes,opt)
 
-	// The time at which the most recent occurrence of this event was recorded.
+	// lastTimestamp is the time at which the most recent occurrence of this event was recorded.
 	// +optional
 	lastTimestamp?: metav1.#Time @go(LastTimestamp) @protobuf(7,bytes,opt)
 
-	// The number of times this event has occurred.
+	// count is the number of times this event has occurred.
 	// +optional
 	count?: int32 @go(Count) @protobuf(8,varint,opt)
 
-	// Type of this event (Normal, Warning), new types could be added in the future
+	// type is the type of this event (Normal, Warning), new types could be added in the future
 	// +optional
 	type?: string @go(Type) @protobuf(9,bytes,opt)
 
-	// Time when this Event was first observed.
+	// eventTime is the time when this Event was first observed.
 	// +optional
 	eventTime?: metav1.#MicroTime @go(EventTime) @protobuf(10,bytes,opt)
 
-	// Data about the Event series this event represents or nil if it's a singleton Event.
+	// series is data about the Event series this event represents or nil if it's a singleton Event.
 	// +optional
-	series?: null | #EventSeries @go(Series,*EventSeries) @protobuf(11,bytes,opt)
+	series?: #EventSeries @go(Series,*EventSeries) @protobuf(11,bytes,opt)
 
-	// What action was taken/failed regarding to the Regarding object.
+	// action is what action was taken/failed regarding to the Regarding object.
 	// +optional
 	action?: string @go(Action) @protobuf(12,bytes,opt)
 
-	// Optional secondary object for more complex actions.
+	// related is an optional secondary object for more complex actions.
 	// +optional
-	related?: null | #ObjectReference @go(Related,*ObjectReference) @protobuf(13,bytes,opt)
+	related?: #ObjectReference @go(Related,*ObjectReference) @protobuf(13,bytes,opt)
 
-	// Name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
+	// reportingComponent is the name of the controller that emitted this Event, e.g. `kubernetes.io/kubelet`.
 	// +optional
 	reportingComponent?: string @go(ReportingController) @protobuf(14,bytes,opt)
 
-	// ID of the controller instance, e.g. `kubelet-xyzf`.
+	// reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`.
 	// +optional
 	reportingInstance?: string @go(ReportingInstance) @protobuf(15,bytes,opt)
 }
 
 // EventSeries contain information on series of events, i.e. thing that was/is happening
 // continuously for some time.
+// +structType=atomic
 #EventSeries: {
-	// Number of occurrences in this series up to the last heartbeat time
+
+	// count is the number of occurrences in this series up to the last heartbeat time
 	count?: int32 @go(Count) @protobuf(1,varint)
 
-	// Time of the last occurrence observed
+	// lastObservedTime is the time of the last occurrence observed
 	lastObservedTime?: metav1.#MicroTime @go(LastObservedTime) @protobuf(2,bytes)
 }
 
@@ -7847,8 +9237,8 @@ import (
 
 #enumLimitType:
 	#LimitTypePod |
-	#LimitTypeContainer |
-	#LimitTypePersistentVolumeClaim
+		#LimitTypeContainer |
+		#LimitTypePersistentVolumeClaim
 
 // Limit that applies to all pods in a namespace
 #LimitTypePod: #LimitType & "Pod"
@@ -7861,33 +9251,35 @@ import (
 
 // LimitRangeItem defines a min/max usage limit for any resource that matches on kind.
 #LimitRangeItem: {
-	// Type of resource that this limit applies to.
+
+	// type of resource that this limit applies to.
 	type: #LimitType @go(Type) @protobuf(1,bytes,opt,casttype=LimitType)
 
-	// Max usage constraints on this kind by resource name.
+	// max usage constraints on this kind by resource name.
 	// +optional
 	max?: #ResourceList @go(Max) @protobuf(2,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Min usage constraints on this kind by resource name.
+	// min usage constraints on this kind by resource name.
 	// +optional
 	min?: #ResourceList @go(Min) @protobuf(3,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Default resource requirement limit value by resource name if resource limit is omitted.
+	// default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
 	// +optional
 	default?: #ResourceList @go(Default) @protobuf(4,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+	// defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
 	// +optional
 	defaultRequest?: #ResourceList @go(DefaultRequest) @protobuf(5,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+	// maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
 	// +optional
 	maxLimitRequestRatio?: #ResourceList @go(MaxLimitRequestRatio) @protobuf(6,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 }
 
 // LimitRangeSpec defines a min/max usage limit for resources that match on kind.
 #LimitRangeSpec: {
-	// Limits is the list of LimitRangeItem objects that are enforced.
+
+	// limits is the list of LimitRangeItem objects that are enforced.
 	// +listType=atomic
 	limits: [...#LimitRangeItem] @go(Limits,[]LimitRangeItem) @protobuf(1,bytes,rep)
 }
@@ -7896,12 +9288,12 @@ import (
 #LimitRange: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the limits enforced.
+	// spec defines the limits enforced.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #LimitRangeSpec @go(Spec) @protobuf(2,bytes,opt)
@@ -7972,6 +9364,9 @@ import (
 // resource.k8s.io devices requested with a certain DeviceClass, number
 #ResourceClaimsPerClass: ".deviceclass.resource.k8s.io/devices"
 
+// resource.k8s.io devices requested with a certain DeviceClass by implicit extended resource name, number
+#ResourceImplicitExtendedClaimsPerClass: "requests.deviceclass.resource.kubernetes.io/"
+
 // HugePages request, in bytes. (500Gi = 500GiB = 500 * 1024 * 1024 * 1024)
 // As burst is not supported for HugePages, we would only quota its request, and ignore the limit.
 #ResourceRequestsHugePagesPrefix: "requests.hugepages-"
@@ -7981,16 +9376,17 @@ import (
 
 // A ResourceQuotaScope defines a filter that must match each object tracked by a quota
 // +enum
+// +k8s:validation-gen-nolint
 #ResourceQuotaScope: string // #enumResourceQuotaScope
 
 #enumResourceQuotaScope:
 	#ResourceQuotaScopeTerminating |
-	#ResourceQuotaScopeNotTerminating |
-	#ResourceQuotaScopeBestEffort |
-	#ResourceQuotaScopeNotBestEffort |
-	#ResourceQuotaScopePriorityClass |
-	#ResourceQuotaScopeCrossNamespacePodAffinity |
-	#ResourceQuotaScopeVolumeAttributesClass
+		#ResourceQuotaScopeNotTerminating |
+		#ResourceQuotaScopeBestEffort |
+		#ResourceQuotaScopeNotBestEffort |
+		#ResourceQuotaScopePriorityClass |
+		#ResourceQuotaScopeCrossNamespacePodAffinity |
+		#ResourceQuotaScopeVolumeAttributesClass
 
 // Match all pod objects where spec.activeDeadlineSeconds >=0
 #ResourceQuotaScopeTerminating: #ResourceQuotaScope & "Terminating"
@@ -8015,12 +9411,13 @@ import (
 
 // ResourceQuotaSpec defines the desired hard limits to enforce for Quota.
 #ResourceQuotaSpec: {
+
 	// hard is the set of desired hard limits for each named resource.
 	// More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
 	// +optional
 	hard?: #ResourceList @go(Hard) @protobuf(1,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// A collection of filters that must match each object tracked by a quota.
+	// scopes is a collection of filters that must match each object tracked by a quota.
 	// If not specified, the quota matches all objects.
 	// +optional
 	// +listType=atomic
@@ -8030,14 +9427,15 @@ import (
 	// but expressed using ScopeSelectorOperator in combination with possible values.
 	// For a resource to match, both scopes AND scopeSelector (if specified in spec), must be matched.
 	// +optional
-	scopeSelector?: null | #ScopeSelector @go(ScopeSelector,*ScopeSelector) @protobuf(3,bytes,opt)
+	scopeSelector?: #ScopeSelector @go(ScopeSelector,*ScopeSelector) @protobuf(3,bytes,opt)
 }
 
 // A scope selector represents the AND of the selectors represented
 // by the scoped-resource selector requirements.
 // +structType=atomic
 #ScopeSelector: {
-	// A list of scope selector requirements by scope of the resources.
+
+	// matchExpressions is a list of scope selector requirements by scope of the resources.
 	// +optional
 	// +listType=atomic
 	matchExpressions?: [...#ScopedResourceSelectorRequirement] @go(MatchExpressions,[]ScopedResourceSelectorRequirement) @protobuf(1,bytes,rep)
@@ -8046,14 +9444,15 @@ import (
 // A scoped-resource selector requirement is a selector that contains values, a scope name, and an operator
 // that relates the scope name and values.
 #ScopedResourceSelectorRequirement: {
-	// The name of the scope that the selector applies to.
+
+	// scopeName is the name of the scope that the selector applies to.
 	scopeName: #ResourceQuotaScope @go(ScopeName) @protobuf(1,bytes,opt)
 
-	// Represents a scope's relationship to a set of values.
+	// operator represents a scope's relationship to a set of values.
 	// Valid operators are In, NotIn, Exists, DoesNotExist.
 	operator: #ScopeSelectorOperator @go(Operator) @protobuf(2,bytes,opt,casttype=ScopedResourceSelectorOperator)
 
-	// An array of string values. If the operator is In or NotIn,
+	// values is an array of string values. If the operator is In or NotIn,
 	// the values array must be non-empty. If the operator is Exists or DoesNotExist,
 	// the values array must be empty.
 	// This array is replaced during a strategic merge patch.
@@ -8065,13 +9464,14 @@ import (
 // A scope selector operator is the set of operators that can be used in
 // a scope selector requirement.
 // +enum
+// +k8s:validation-gen-nolint
 #ScopeSelectorOperator: string // #enumScopeSelectorOperator
 
 #enumScopeSelectorOperator:
 	#ScopeSelectorOpIn |
-	#ScopeSelectorOpNotIn |
-	#ScopeSelectorOpExists |
-	#ScopeSelectorOpDoesNotExist
+		#ScopeSelectorOpNotIn |
+		#ScopeSelectorOpExists |
+		#ScopeSelectorOpDoesNotExist
 
 #ScopeSelectorOpIn:           #ScopeSelectorOperator & "In"
 #ScopeSelectorOpNotIn:        #ScopeSelectorOperator & "NotIn"
@@ -8080,31 +9480,33 @@ import (
 
 // ResourceQuotaStatus defines the enforced hard limits and observed use.
 #ResourceQuotaStatus: {
-	// Hard is the set of enforced hard limits for each named resource.
+
+	// hard is the set of enforced hard limits for each named resource.
 	// More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
 	// +optional
 	hard?: #ResourceList @go(Hard) @protobuf(1,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 
-	// Used is the current observed total usage of the resource in the namespace.
+	// used is the current observed total usage of the resource in the namespace.
 	// +optional
 	used?: #ResourceList @go(Used) @protobuf(2,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 }
 
 // ResourceQuota sets aggregate quota restrictions enforced per namespace
+// +k8s:supportsSubresource="/status"
 #ResourceQuota: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Spec defines the desired quota.
+	// spec defines the desired quota.
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	spec?: #ResourceQuotaSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Status defines the actual enforced quota and its current usage.
+	// status defines the actual enforced quota and its current usage.
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
 	// +optional
 	status?: #ResourceQuotaStatus @go(Status) @protobuf(3,bytes,opt)
@@ -8129,19 +9531,19 @@ import (
 #Secret: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Immutable, if set to true, ensures that data stored in the Secret cannot
+	// immutable if set to true, ensures that data stored in the Secret cannot
 	// be updated (only object metadata can be modified).
 	// If not set to true, the field can be modified at any time.
 	// Defaulted to nil.
 	// +optional
-	immutable?: null | bool @go(Immutable,*bool) @protobuf(5,varint,opt)
+	immutable?: bool @go(Immutable,*bool) @protobuf(5,varint,opt)
 
-	// Data contains the secret data. Each key must consist of alphanumeric
+	// data contains the secret data. Each key must consist of alphanumeric
 	// characters, '-', '_' or '.'. The serialized form of the secret data is a
 	// base64 encoded string, representing the arbitrary (possibly non-string)
 	// data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
@@ -8156,9 +9558,11 @@ import (
 	// +optional
 	stringData?: {[string]: string} @go(StringData,map[string]string) @protobuf(4,bytes,rep)
 
-	// Used to facilitate programmatic handling of secret data.
+	// type is used to facilitate programmatic handling of secret data.
 	// More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
 	// +optional
+	// +k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:immutable
 	type?: #SecretType @go(Type) @protobuf(3,bytes,opt,casttype=SecretType)
 }
 
@@ -8168,13 +9572,13 @@ import (
 
 #enumSecretType:
 	#SecretTypeOpaque |
-	#SecretTypeServiceAccountToken |
-	#SecretTypeDockercfg |
-	#SecretTypeDockerConfigJson |
-	#SecretTypeBasicAuth |
-	#SecretTypeSSHAuth |
-	#SecretTypeTLS |
-	#SecretTypeBootstrapToken
+		#SecretTypeServiceAccountToken |
+		#SecretTypeDockercfg |
+		#SecretTypeDockerConfigJson |
+		#SecretTypeBasicAuth |
+		#SecretTypeSSHAuth |
+		#SecretTypeTLS |
+		#SecretTypeBootstrapToken
 
 // SecretTypeOpaque is the default. Arbitrary user-defined data
 #SecretTypeOpaque: #SecretType & "Opaque"
@@ -8284,19 +9688,19 @@ import (
 #ConfigMap: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Immutable, if set to true, ensures that data stored in the ConfigMap cannot
+	// immutable if set to true, ensures that data stored in the ConfigMap cannot
 	// be updated (only object metadata can be modified).
 	// If not set to true, the field can be modified at any time.
 	// Defaulted to nil.
 	// +optional
-	immutable?: null | bool @go(Immutable,*bool) @protobuf(4,varint,opt)
+	immutable?: bool @go(Immutable,*bool) @protobuf(4,varint,opt)
 
-	// Data contains the configuration data.
+	// data contains the configuration data.
 	// Each key must consist of alphanumeric characters, '-', '_' or '.'.
 	// Values with non-UTF-8 byte sequences must use the BinaryData field.
 	// The keys stored in Data must not overlap with the keys in
@@ -8304,13 +9708,15 @@ import (
 	// +optional
 	data?: {[string]: string} @go(Data,map[string]string) @protobuf(2,bytes,rep)
 
-	// BinaryData contains the binary data.
+	// binaryData contains the binary data.
 	// Each key must consist of alphanumeric characters, '-', '_' or '.'.
 	// BinaryData can contain byte sequences that are not in the UTF-8 range.
 	// The keys stored in BinaryData must not overlap with the ones in
 	// the Data field, this is enforced during validation process.
 	// Using this field will require 1.10+ apiserver and
 	// kubelet.
+	// Note: BinaryData keys are not currently propagated to container env vars
+	// via ConfigMapKeyRef or ConfigMapRef env sources; only Data keys are used.
 	// +optional
 	binaryData?: {[string]: bytes} @go(BinaryData,map[string][]byte) @protobuf(3,bytes,rep)
 }
@@ -8337,33 +9743,34 @@ import (
 
 // Information about the condition of a component.
 #ComponentCondition: {
-	// Type of condition for a component.
+
+	// type of condition for a component.
 	// Valid value: "Healthy"
 	type: #ComponentConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ComponentConditionType)
 
-	// Status of the condition for a component.
+	// status of the condition for a component.
 	// Valid values for "Healthy": "True", "False", or "Unknown".
 	status: #ConditionStatus @go(Status) @protobuf(2,bytes,opt,casttype=ConditionStatus)
 
-	// Message about the condition for a component.
+	// message about the condition for a component.
 	// For example, information about a health check.
 	// +optional
 	message?: string @go(Message) @protobuf(3,bytes,opt)
 
-	// Condition error code for a component.
+	// error is the condition error code for a component.
 	// For example, a health check error code.
 	// +optional
 	error?: string @go(Error) @protobuf(4,bytes,opt)
 }
 
 // ComponentStatus (and ComponentStatusList) holds the cluster validation info.
-// Deprecated: This API is deprecated in v1.19+
 #ComponentStatus: {
 	metav1.#TypeMeta
 
 	// Standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// List of component conditions observed
@@ -8376,7 +9783,6 @@ import (
 }
 
 // Status of all the conditions for the component as a list of ComponentStatus objects.
-// Deprecated: This API is deprecated in v1.19+
 #ComponentStatusList: {
 	metav1.#TypeMeta
 
@@ -8392,12 +9798,13 @@ import (
 // DownwardAPIVolumeSource represents a volume containing downward API info.
 // Downward API volumes support ownership management and SELinux relabeling.
 #DownwardAPIVolumeSource: {
-	// Items is a list of downward API volume file
+
+	// items is a list of downward API volume file
 	// +optional
 	// +listType=atomic
 	items?: [...#DownwardAPIVolumeFile] @go(Items,[]DownwardAPIVolumeFile) @protobuf(1,bytes,rep)
 
-	// Optional: mode bits to use on created files by default. Must be a
+	// defaultMode is mode bits to use on created files by default. Must be a
 	// Optional: mode bits used to set permissions on created files by default.
 	// Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511.
 	// YAML accepts both octal and decimal values, JSON requires decimal values for mode bits.
@@ -8406,40 +9813,57 @@ import (
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	defaultMode?: null | int32 @go(DefaultMode,*int32) @protobuf(2,varint,opt)
+	defaultMode?: int32 @go(DefaultMode,*int32) @protobuf(2,varint,opt)
+
+	// defaultUser is Optional: The owner UID of the created files by default.
+	// The defaultUser field is only used as a fallback when the item-level user field is unset.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	defaultUser?: int64 @go(DefaultUser,*int64) @protobuf(3,varint,opt)
 }
 
 #DownwardAPIVolumeSourceDefaultMode: int32 & 0o644
 
 // DownwardAPIVolumeFile represents information to create the file containing the pod field
 #DownwardAPIVolumeFile: {
-	// Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'
+
+	// path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'
+	// +required
 	path: string @go(Path) @protobuf(1,bytes,opt)
 
-	// Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+	// fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
 	// +optional
-	fieldRef?: null | #ObjectFieldSelector @go(FieldRef,*ObjectFieldSelector) @protobuf(2,bytes,opt)
+	fieldRef?: #ObjectFieldSelector @go(FieldRef,*ObjectFieldSelector) @protobuf(2,bytes,opt)
 
-	// Selects a resource of the container: only resources limits and requests
+	// resourceFieldRef selects a resource of the container: only resources limits and requests
 	// (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
 	// +optional
-	resourceFieldRef?: null | #ResourceFieldSelector @go(ResourceFieldRef,*ResourceFieldSelector) @protobuf(3,bytes,opt)
+	resourceFieldRef?: #ResourceFieldSelector @go(ResourceFieldRef,*ResourceFieldSelector) @protobuf(3,bytes,opt)
 
-	// Optional: mode bits used to set permissions on this file, must be an octal value
+	// mode is optional: mode bits used to set permissions on this file, must be an octal value
 	// between 0000 and 0777 or a decimal value between 0 and 511.
 	// YAML accepts both octal and decimal values, JSON requires decimal values for mode bits.
 	// If not specified, the volume defaultMode will be used.
 	// This might be in conflict with other options that affect the file
 	// mode, like fsGroup, and the result can be other mode bits set.
 	// +optional
-	mode?: null | int32 @go(Mode,*int32) @protobuf(4,varint,opt)
+	mode?: int32 @go(Mode,*int32) @protobuf(4,varint,opt)
+
+	// user is Optional: The owner UID of the created file.
+	// If specified, the item-level user field takes precedence over defaultUser.
+	// (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+	// +featureGate=AtomicWriteVolumeUserFields
+	// +optional
+	user?: int64 @go(User,*int64) @protobuf(5,varint,opt)
 }
 
 // Represents downward API info for projecting into a projected volume.
 // Note that this is identical to a downwardAPI volume source without the default
 // mode.
 #DownwardAPIProjection: {
-	// Items is a list of DownwardAPIVolume file
+
+	// items is a list of DownwardAPIVolume file
 	// +optional
 	// +listType=atomic
 	items?: [...#DownwardAPIVolumeFile] @go(Items,[]DownwardAPIVolumeFile) @protobuf(1,bytes,rep)
@@ -8449,66 +9873,67 @@ import (
 // Some fields are present in both SecurityContext and PodSecurityContext.  When both
 // are set, the values in SecurityContext take precedence.
 #SecurityContext: {
-	// The capabilities to add/drop when running containers.
+
+	// capabilities is the capabilities to add/drop when running containers.
 	// Defaults to the default set of capabilities granted by the container runtime.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	capabilities?: null | #Capabilities @go(Capabilities,*Capabilities) @protobuf(1,bytes,opt)
+	capabilities?: #Capabilities @go(Capabilities,*Capabilities) @protobuf(1,bytes,opt)
 
-	// Run container in privileged mode.
+	// privileged indicates whether to run container in privileged mode.
 	// Processes in privileged containers are essentially equivalent to root on the host.
 	// Defaults to false.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	privileged?: null | bool @go(Privileged,*bool) @protobuf(2,varint,opt)
+	privileged?: bool @go(Privileged,*bool) @protobuf(2,varint,opt)
 
-	// The SELinux context to be applied to the container.
+	// seLinuxOptions is the SELinux context to be applied to the container.
 	// If unspecified, the container runtime will allocate a random SELinux context for each
 	// container.  May also be set in PodSecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	seLinuxOptions?: null | #SELinuxOptions @go(SELinuxOptions,*SELinuxOptions) @protobuf(3,bytes,opt)
+	seLinuxOptions?: #SELinuxOptions @go(SELinuxOptions,*SELinuxOptions) @protobuf(3,bytes,opt)
 
-	// The Windows specific settings applied to all containers.
+	// windowsOptions is the Windows specific settings applied to all containers.
 	// If unspecified, the options from the PodSecurityContext will be used.
 	// If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// Note that this field cannot be set when spec.os.name is linux.
 	// +optional
-	windowsOptions?: null | #WindowsSecurityContextOptions @go(WindowsOptions,*WindowsSecurityContextOptions) @protobuf(10,bytes,opt)
+	windowsOptions?: #WindowsSecurityContextOptions @go(WindowsOptions,*WindowsSecurityContextOptions) @protobuf(10,bytes,opt)
 
-	// The UID to run the entrypoint of the container process.
+	// runAsUser is the UID to run the entrypoint of the container process.
 	// Defaults to user specified in image metadata if unspecified.
 	// May also be set in PodSecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	runAsUser?: null | int64 @go(RunAsUser,*int64) @protobuf(4,varint,opt)
+	runAsUser?: int64 @go(RunAsUser,*int64) @protobuf(4,varint,opt)
 
-	// The GID to run the entrypoint of the container process.
+	// runAsGroup is the GID to run the entrypoint of the container process.
 	// Uses runtime default if unset.
 	// May also be set in PodSecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	runAsGroup?: null | int64 @go(RunAsGroup,*int64) @protobuf(8,varint,opt)
+	runAsGroup?: int64 @go(RunAsGroup,*int64) @protobuf(8,varint,opt)
 
-	// Indicates that the container must run as a non-root user.
+	// runAsNonRoot indicates that the container must run as a non-root user.
 	// If true, the Kubelet will validate the image at runtime to ensure that it
 	// does not run as UID 0 (root) and fail to start the container if it does.
 	// If unset or false, no such validation will be performed.
 	// May also be set in PodSecurityContext.  If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// +optional
-	runAsNonRoot?: null | bool @go(RunAsNonRoot,*bool) @protobuf(5,varint,opt)
+	runAsNonRoot?: bool @go(RunAsNonRoot,*bool) @protobuf(5,varint,opt)
 
-	// Whether this container has a read-only root filesystem.
+	// readOnlyRootFilesystem indicates whether this container has a read-only root filesystem.
 	// Default is false.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	readOnlyRootFilesystem?: null | bool @go(ReadOnlyRootFilesystem,*bool) @protobuf(6,varint,opt)
+	readOnlyRootFilesystem?: bool @go(ReadOnlyRootFilesystem,*bool) @protobuf(6,varint,opt)
 
-	// AllowPrivilegeEscalation controls whether a process can gain more
+	// allowPrivilegeEscalation controls whether a process can gain more
 	// privileges than its parent process. This bool directly controls if
 	// the no_new_privs flag will be set on the container process.
 	// AllowPrivilegeEscalation is true always when the container is:
@@ -8516,36 +9941,77 @@ import (
 	// 2) has CAP_SYS_ADMIN
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	allowPrivilegeEscalation?: null | bool @go(AllowPrivilegeEscalation,*bool) @protobuf(7,varint,opt)
+	allowPrivilegeEscalation?: bool @go(AllowPrivilegeEscalation,*bool) @protobuf(7,varint,opt)
 
 	// procMount denotes the type of proc mount to use for the containers.
 	// The default value is Default which uses the container runtime defaults for
 	// readonly paths and masked paths.
-	// This requires the ProcMountType feature flag to be enabled.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	procMount?: null | #ProcMountType @go(ProcMount,*ProcMountType) @protobuf(9,bytes,opt)
+	procMount?: #ProcMountType @go(ProcMount,*ProcMountType) @protobuf(9,bytes,opt)
 
-	// The seccomp options to use by this container. If seccomp options are
+	// seccompProfile is the seccomp options to use by this container. If seccomp options are
 	// provided at both the pod & container level, the container options
 	// override the pod options.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	seccompProfile?: null | #SeccompProfile @go(SeccompProfile,*SeccompProfile) @protobuf(11,bytes,opt)
+	// +k8s:alpha(since: "1.38")=+k8s:optional
+	seccompProfile?: #SeccompProfile @go(SeccompProfile,*SeccompProfile) @protobuf(11,bytes,opt)
 
 	// appArmorProfile is the AppArmor options to use by this container. If set, this profile
 	// overrides the pod's appArmorProfile.
 	// Note that this field cannot be set when spec.os.name is windows.
 	// +optional
-	appArmorProfile?: null | #AppArmorProfile @go(AppArmorProfile,*AppArmorProfile) @protobuf(12,bytes,opt)
+	appArmorProfile?: #AppArmorProfile @go(AppArmorProfile,*AppArmorProfile) @protobuf(12,bytes,opt)
+
+	// cgroupOptions holds the cgroup options for this container.
+	// If mountMode is specified, the scheduler only places the pod on a node
+	// whose status.declaredFeatures includes CgroupOptions.
+	// (Alpha) This field requires the CgroupOptions feature gate to be enabled.
+	// This field cannot be set for ephemeral containers or when spec.os.name is windows.
+	// +featureGate=CgroupOptions
+	// +optional
+	// +k8s:optional
+	cgroupOptions?: #CgroupOptions @go(CgroupOptions,*CgroupOptions) @protobuf(13,bytes,opt)
 }
 
+// CgroupOptions defines options for cgroup filesystem access.
+#CgroupOptions: {
+
+	// mountMode controls how the cgroup filesystem is mounted in the container.
+	// Valid values are "ReadOnly" and "ReadWrite". If not specified, the
+	// container runtime's default mount mode is used.
+	// The kubelet refuses to create a container with an unrecognized value.
+	// "ReadOnly" cannot be set when the container's privileged field is true.
+	// "ReadWrite" cannot be set when spec.hostNetwork is true and
+	// spec.hostUsers is false.
+	// +optional
+	// +k8s:optional
+	mountMode?: #CgroupMountMode @go(MountMode,*CgroupMountMode) @protobuf(1,bytes,opt)
+}
+
+// CgroupMountMode defines how the cgroup filesystem is mounted in a container.
 // +enum
+// +k8s:enum
+#CgroupMountMode: string // #enumCgroupMountMode
+
+#enumCgroupMountMode:
+	#CgroupMountModeReadOnly |
+		#CgroupMountModeReadWrite
+
+// CgroupMountModeReadOnly mounts the cgroup filesystem read-only.
+#CgroupMountModeReadOnly: #CgroupMountMode & "ReadOnly"
+
+// CgroupMountModeReadWrite mounts the cgroup filesystem read-write.
+#CgroupMountModeReadWrite: #CgroupMountMode & "ReadWrite"
+
+// +enum
+// +k8s:validation-gen-nolint
 #ProcMountType: string // #enumProcMountType
 
 #enumProcMountType:
 	#DefaultProcMount |
-	#UnmaskedProcMount
+		#UnmaskedProcMount
 
 // DefaultProcMount uses the container runtime defaults for readonly and masked
 // paths for /proc.  Most container runtimes mask certain paths in /proc to avoid
@@ -8559,63 +10025,66 @@ import (
 
 // SELinuxOptions are the labels to be applied to the container
 #SELinuxOptions: {
-	// User is a SELinux user label that applies to the container.
+
+	// user is a SELinux user label that applies to the container.
 	// +optional
 	user?: string @go(User) @protobuf(1,bytes,opt)
 
-	// Role is a SELinux role label that applies to the container.
+	// role is a SELinux role label that applies to the container.
 	// +optional
 	role?: string @go(Role) @protobuf(2,bytes,opt)
 
-	// Type is a SELinux type label that applies to the container.
+	// type is a SELinux type label that applies to the container.
 	// +optional
 	type?: string @go(Type) @protobuf(3,bytes,opt)
 
-	// Level is SELinux level label that applies to the container.
+	// level is SELinux level label that applies to the container.
 	// +optional
 	level?: string @go(Level) @protobuf(4,bytes,opt)
 }
 
 // WindowsSecurityContextOptions contain Windows-specific options and credentials.
 #WindowsSecurityContextOptions: {
-	// GMSACredentialSpecName is the name of the GMSA credential spec to use.
-	// +optional
-	gmsaCredentialSpecName?: null | string @go(GMSACredentialSpecName,*string) @protobuf(1,bytes,opt)
 
-	// GMSACredentialSpec is where the GMSA admission webhook
+	// gmsaCredentialSpecName is the name of the GMSA credential spec to use.
+	// +optional
+	gmsaCredentialSpecName?: string @go(GMSACredentialSpecName,*string) @protobuf(1,bytes,opt)
+
+	// gmsaCredentialSpec is where the GMSA admission webhook
 	// (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the
 	// GMSA credential spec named by the GMSACredentialSpecName field.
 	// +optional
-	gmsaCredentialSpec?: null | string @go(GMSACredentialSpec,*string) @protobuf(2,bytes,opt)
+	gmsaCredentialSpec?: string @go(GMSACredentialSpec,*string) @protobuf(2,bytes,opt)
 
-	// The UserName in Windows to run the entrypoint of the container process.
+	// runAsUserName is the UserName in Windows to run the entrypoint of the container process.
 	// Defaults to the user specified in image metadata if unspecified.
 	// May also be set in PodSecurityContext. If set in both SecurityContext and
 	// PodSecurityContext, the value specified in SecurityContext takes precedence.
 	// +optional
-	runAsUserName?: null | string @go(RunAsUserName,*string) @protobuf(3,bytes,opt)
+	runAsUserName?: string @go(RunAsUserName,*string) @protobuf(3,bytes,opt)
 
-	// HostProcess determines if a container should be run as a 'Host Process' container.
+	// hostProcess determines if a container should be run as a 'Host Process' container.
 	// All of a Pod's containers must have the same effective HostProcess value
 	// (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers).
 	// In addition, if HostProcess is true then HostNetwork must also be set to true.
 	// +optional
-	hostProcess?: null | bool @go(HostProcess,*bool) @protobuf(4,bytes,opt)
+	hostProcess?: bool @go(HostProcess,*bool) @protobuf(4,bytes,opt)
 }
 
 // RangeAllocation is not a public type.
 #RangeAllocation: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Range is string that identifies the range represented by 'data'.
+	// range is string that identifies the range represented by 'data'.
 	range: string @go(Range) @protobuf(2,bytes,opt)
 
-	// Data is a bit array containing all allocated addresses in the previous segment.
+	// data is a bit array containing all allocated addresses in the previous segment.
 	data: bytes @go(Data,[]byte) @protobuf(3,bytes,opt)
 }
 
@@ -8630,10 +10099,11 @@ import (
 
 // Sysctl defines a kernel parameter to be set
 #Sysctl: {
-	// Name of a property to set
+
+	// name of a property to set
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
-	// Value of a property to set
+	// value of a property to set
 	value: string @go(Value) @protobuf(2,bytes,opt)
 }
 
@@ -8687,14 +10157,15 @@ import (
 
 // PortStatus represents the error condition of a service port
 #PortStatus: {
-	// Port is the port number of the service port of which status is recorded here
+
+	// port is the port number of the service port of which status is recorded here
 	port: int32 @go(Port) @protobuf(1,varint,opt)
 
-	// Protocol is the protocol of the service port of which status is recorded here
+	// protocol is the protocol of the service port of which status is recorded here
 	// The supported values are: "TCP", "UDP", "SCTP"
 	protocol: #Protocol @go(Protocol) @protobuf(2,bytes,opt,casttype=Protocol)
 
-	// Error is to record the problem with the service port
+	// error is to record the problem with the service port
 	// The format of the error shall comply with the following rules:
 	// - built-in error values shall be specified in this file and those shall use
 	//   CamelCase names
@@ -8706,7 +10177,7 @@ import (
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`
 	// +kubebuilder:validation:MaxLength=316
-	error?: null | string @go(Error,*string) @protobuf(3,bytes,opt)
+	error?: string @go(Error,*string) @protobuf(3,bytes,opt)
 }
 
 // LoadBalancerIPMode represents the mode of the LoadBalancer ingress IP
@@ -8714,7 +10185,7 @@ import (
 
 #enumLoadBalancerIPMode:
 	#LoadBalancerIPModeVIP |
-	#LoadBalancerIPModeProxy
+		#LoadBalancerIPModeProxy
 
 // LoadBalancerIPModeVIP indicates that traffic is delivered to the node with
 // the destination set to the load-balancer's IP and port.
@@ -8726,7 +10197,8 @@ import (
 
 // ImageVolumeSource represents a image volume resource.
 #ImageVolumeSource: {
-	// Required: Image or artifact reference to be used.
+
+	// reference is required: Image or artifact reference to be used.
 	// Behaves in the same way as pod.spec.containers[*].image.
 	// Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets.
 	// More info: https://kubernetes.io/docs/concepts/containers/images
@@ -8735,11 +10207,71 @@ import (
 	// +optional
 	reference?: string @go(Reference) @protobuf(1,bytes,opt)
 
-	// Policy for pulling OCI objects. Possible values are:
+	// pullPolicy is the policy for pulling OCI objects. Possible values are:
 	// Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails.
 	// Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present.
 	// IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.
 	// Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.
 	// +optional
 	pullPolicy?: #PullPolicy @go(PullPolicy) @protobuf(2,bytes,opt,casttype=PullPolicy)
+}
+
+// ExtraNodeAllocatableResource describes node allocatable resources that are added to the
+// resources of a pod or of one of its containers.
+//
+// A list that is not empty must satisfy:
+//   - It has exactly one pod entry (empty containerName).
+//   - Each container entry names an init or regular container.
+//   - No two entries have the same containerName.
+//   - In each entry, requests must not exceed limits for the resources that have both.
+//   - The sum of the requests of the regular and sidecar container entries must not exceed the
+//     pod entry's requests.
+//   - The limits of each regular and sidecar container entry must not exceed the pod entry's limits
+//     for the resources that the pod entry limits.
+//
+// Non-restartable init container entries are not checked against the pod entry, because the spec
+// of the containers that run after them may already cover them.
+//
+// For DRA, the scheduler fills the entries from the `nodeAllocatableResources` of the devices
+// allocated to the pod's claims:
+//   - Each container entry, summed over the devices that the container uses:
+//     `overhead.perContainer` in requests, and `mapping` + `overhead.perPod` +
+//     `overhead.perContainer` in limits.
+//   - The pod entry: `mapping` + `overhead.perPod`, summed over all devices, plus what the
+//     container entries' requests add to the peak of the spec requests and limits.
+//
+// A container can use all the resources of its devices, while the pod entry caps the extra
+// resources that the containers use together.
+#ExtraNodeAllocatableResource: {
+
+	// containerName is the name of the init or regular container that these resources are added to.
+	// An empty name marks the pod entry, whose requests and limits apply to the entire pod.
+	// +required
+	containerName: string @go(ContainerName) @protobuf(1,bytes,opt)
+
+	// requests are added to the requests of the pod or container, as described in containerName.
+	// A resource that is missing from requests counts as zero; it is not defaulted from limits.
+	// The kubelet applies them as follows:
+	// - Pod cgroup: the requests of the pod entry are added to the aggregate of the containers'
+	//   spec requests, unless the pod level resources (`spec.resources`) set the resource. That value
+	//   is then used as is and must already include the extra resources.
+	// - Container cgroup: the requests of the container entry are added to the container's spec
+	//   requests.
+	// +optional
+	// +k8s:optional
+	requests?: #ResourceList @go(Requests) @protobuf(2,bytes,rep,casttype=ResourceList,castkey=ResourceName)
+
+	// limits are added to the limits of the pod or container, as described in containerName.
+	// The kubelet applies them as follows:
+	// - Pod cgroup: the limits of the pod entry are added to the aggregate of the containers' spec
+	//   limits when they are set, unless the pod level resources (`spec.resources`) set the resource.
+	//   That value is then used as is and must already include the extra resources.
+	// - Container cgroup: the limits of the container entry are added to the container's spec limits.
+	//   For cpu and memory only when the container spec sets a limit; for hugepages also when it does
+	//   not, unless the pod level resources (`spec.resources`) set a hugepages limit.
+	// - Ephemeral-storage is not enforced through cgroups. The limits are added to the container's
+	//   and the pod's limits that kubelet eviction uses, when the spec sets one.
+	// +required
+	// +k8s:required
+	limits: #ResourceList @go(Limits) @protobuf(3,bytes,rep,casttype=ResourceList,castkey=ResourceName)
 }

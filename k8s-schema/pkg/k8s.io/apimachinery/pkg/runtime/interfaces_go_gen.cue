@@ -57,6 +57,7 @@ package runtime
 
 // SerializerInfo contains information about a specific serialization format
 #SerializerInfo: {
+
 	// MediaType is the value that represents this serializer over the wire.
 	MediaType: string
 
@@ -82,11 +83,12 @@ package runtime
 
 	// StreamSerializer, if set, describes the streaming serialization format
 	// for this media type.
-	StreamSerializer?: null | #StreamSerializerInfo @go(,*StreamSerializerInfo)
+	StreamSerializer?: #StreamSerializerInfo @go(,*StreamSerializerInfo)
 }
 
 // StreamSerializerInfo contains information about a specific stream serialization format
 #StreamSerializerInfo: {
+
 	// EncodesAsText indicates this serializer can be encoded to UTF-8 safely.
 	EncodesAsText: bool
 
@@ -167,3 +169,6 @@ package runtime
 // Unstructured objects store values as map[string]interface{}, with only values that can be serialized
 // to JSON allowed.
 #Unstructured: _
+
+// ApplyConfiguration is an interface that root apply configuration types implement.
+#ApplyConfiguration: _

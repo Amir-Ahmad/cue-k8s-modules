@@ -14,7 +14,7 @@ import (
 #NetworkPolicy: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -27,11 +27,12 @@ import (
 // PolicyType string describes the NetworkPolicy type
 // This type is beta-level in 1.8
 // +enum
+// +k8s:validation-gen-nolint
 #PolicyType: string // #enumPolicyType
 
 #enumPolicyType:
 	#PolicyTypeIngress |
-	#PolicyTypeEgress
+		#PolicyTypeEgress
 
 // PolicyTypeIngress is a NetworkPolicy that affects ingress traffic on selected pods
 #PolicyTypeIngress: #PolicyType & "Ingress"
@@ -41,13 +42,15 @@ import (
 
 // NetworkPolicySpec provides the specification of a NetworkPolicy
 #NetworkPolicySpec: {
+
 	// podSelector selects the pods to which this NetworkPolicy object applies.
-	// The array of ingress rules is applied to any pods selected by this field.
+	// The array of rules is applied to any pods selected by this field. An empty
+	// selector matches all pods in the policy's namespace.
 	// Multiple network policies can select the same set of pods. In this case,
 	// the ingress rules for each are combined additively.
-	// This field is NOT optional and follows standard label selector semantics.
-	// An empty podSelector matches all pods in this namespace.
-	podSelector: metav1.#LabelSelector @go(PodSelector) @protobuf(1,bytes,opt)
+	// This field is optional. If it is not specified, it defaults to an empty selector.
+	// +optional
+	podSelector?: metav1.#LabelSelector @go(PodSelector) @protobuf(1,bytes,opt)
 
 	// ingress is a list of ingress rules to be applied to the selected pods.
 	// Traffic is allowed to a pod if there are no NetworkPolicies selecting the pod
@@ -58,6 +61,7 @@ import (
 	// solely to ensure that the pods it selects are isolated by default)
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.37")=+k8s:optional
 	ingress?: [...#NetworkPolicyIngressRule] @go(Ingress,[]NetworkPolicyIngressRule) @protobuf(2,bytes,rep)
 
 	// egress is a list of egress rules to be applied to the selected pods. Outgoing traffic
@@ -69,6 +73,7 @@ import (
 	// This field is beta-level in 1.8
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.37")=+k8s:optional
 	egress?: [...#NetworkPolicyEgressRule] @go(Egress,[]NetworkPolicyEgressRule) @protobuf(3,bytes,rep)
 
 	// policyTypes is a list of rule types that the NetworkPolicy relates to.
@@ -89,6 +94,7 @@ import (
 // NetworkPolicyIngressRule describes a particular set of traffic that is allowed to the pods
 // matched by a NetworkPolicySpec's podSelector. The traffic must match both ports and from.
 #NetworkPolicyIngressRule: {
+
 	// ports is a list of ports which should be made accessible on the pods selected for
 	// this rule. Each item in this list is combined using a logical OR. If this field is
 	// empty or missing, this rule matches all ports (traffic not restricted by port).
@@ -105,6 +111,7 @@ import (
 	// allows traffic only if the traffic matches at least one item in the from list.
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.37")=+k8s:optional
 	from?: [...#NetworkPolicyPeer] @go(From,[]NetworkPolicyPeer) @protobuf(2,bytes,rep)
 }
 
@@ -112,6 +119,7 @@ import (
 // matched by a NetworkPolicySpec's podSelector. The traffic must match both ports and to.
 // This type is beta-level in 1.8
 #NetworkPolicyEgressRule: {
+
 	// ports is a list of destination ports for outgoing traffic.
 	// Each item in this list is combined using a logical OR. If this field is
 	// empty or missing, this rule matches all ports (traffic not restricted by port).
@@ -128,37 +136,42 @@ import (
 	// allows traffic only if the traffic matches at least one item in the to list.
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.37")=+k8s:optional
 	to?: [...#NetworkPolicyPeer] @go(To,[]NetworkPolicyPeer) @protobuf(2,bytes,rep)
 }
 
 // NetworkPolicyPort describes a port to allow traffic on
 #NetworkPolicyPort: {
+
 	// protocol represents the protocol (TCP, UDP, or SCTP) which traffic must match.
 	// If not specified, this field defaults to TCP.
 	// +optional
-	protocol?: null | v1.#Protocol @go(Protocol,*v1.Protocol) @protobuf(1,bytes,opt,casttype=k8s.io/api/core/v1.Protocol)
+	protocol?: v1.#Protocol @go(Protocol,*v1.Protocol) @protobuf(1,bytes,opt,casttype=k8s.io/api/core/v1.Protocol)
 
 	// port represents the port on the given protocol. This can either be a numerical or named
 	// port on a pod. If this field is not provided, this matches all port names and
 	// numbers.
 	// If present, only traffic on the specified protocol AND port will be matched.
 	// +optional
-	port?: null | intstr.#IntOrString @go(Port,*intstr.IntOrString) @protobuf(2,bytes,opt)
+	port?: intstr.#IntOrString @go(Port,*intstr.IntOrString) @protobuf(2,bytes,opt)
 
 	// endPort indicates that the range of ports from port to endPort if set, inclusive,
 	// should be allowed by the policy. This field cannot be defined if the port field
 	// is not defined or if the port field is defined as a named (string) port.
 	// The endPort must be equal or greater than port.
 	// +optional
-	endPort?: null | int32 @go(EndPort,*int32) @protobuf(3,bytes,opt)
+	endPort?: int32 @go(EndPort,*int32) @protobuf(3,bytes,opt)
 }
 
 // IPBlock describes a particular CIDR (Ex. "192.168.1.0/24","2001:db8::/64") that is allowed
 // to the pods matched by a NetworkPolicySpec's podSelector. The except entry describes CIDRs
 // that should not be included within this rule.
 #IPBlock: {
+
 	// cidr is a string representing the IPBlock
 	// Valid examples are "192.168.1.0/24" or "2001:db8::/64"
+	// +required
+	// +k8s:beta(since: "1.37")=+k8s:required
 	cidr: string @go(CIDR) @protobuf(1,bytes)
 
 	// except is a slice of CIDRs that should not be included within an IPBlock
@@ -172,6 +185,7 @@ import (
 // NetworkPolicyPeer describes a peer to allow traffic to/from. Only certain combinations of
 // fields are allowed
 #NetworkPolicyPeer: {
+
 	// podSelector is a label selector which selects pods. This field follows standard label
 	// selector semantics; if present but empty, it selects all pods.
 	//
@@ -179,7 +193,7 @@ import (
 	// the pods matching podSelector in the Namespaces selected by NamespaceSelector.
 	// Otherwise it selects the pods matching podSelector in the policy's own namespace.
 	// +optional
-	podSelector?: null | metav1.#LabelSelector @go(PodSelector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
+	podSelector?: metav1.#LabelSelector @go(PodSelector,*metav1.LabelSelector) @protobuf(1,bytes,opt)
 
 	// namespaceSelector selects namespaces using cluster-scoped labels. This field follows
 	// standard label selector semantics; if present but empty, it selects all namespaces.
@@ -188,12 +202,13 @@ import (
 	// the pods matching podSelector in the namespaces selected by namespaceSelector.
 	// Otherwise it selects all pods in the namespaces selected by namespaceSelector.
 	// +optional
-	namespaceSelector?: null | metav1.#LabelSelector @go(NamespaceSelector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	namespaceSelector?: metav1.#LabelSelector @go(NamespaceSelector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
 	// ipBlock defines policy on a particular IPBlock. If this field is set then
 	// neither of the other fields can be.
 	// +optional
-	ipBlock?: null | #IPBlock @go(IPBlock,*IPBlock) @protobuf(3,bytes,rep)
+	// +k8s:beta(since: "1.37")=+k8s:optional
+	ipBlock?: #IPBlock @go(IPBlock,*IPBlock) @protobuf(3,bytes,rep)
 }
 
 // NetworkPolicyList is a list of NetworkPolicy objects.
@@ -213,10 +228,11 @@ import (
 // endpoints defined by a backend. An Ingress can be configured to give services
 // externally-reachable urls, load balance traffic, terminate SSL, offer name
 // based virtual hosting etc.
+// +k8s:supportsSubresource="/status"
 #Ingress: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -247,6 +263,7 @@ import (
 
 // IngressSpec describes the Ingress the user wishes to exist.
 #IngressSpec: {
+
 	// ingressClassName is the name of an IngressClass cluster resource. Ingress
 	// controller implementations use this field to know whether they should be
 	// serving this Ingress resource, by a transitive connection
@@ -258,14 +275,14 @@ import (
 	// though the annotation is officially deprecated, for backwards compatibility
 	// reasons, ingress controllers should still honor that annotation if present.
 	// +optional
-	ingressClassName?: null | string @go(IngressClassName,*string) @protobuf(4,bytes,opt)
+	ingressClassName?: string @go(IngressClassName,*string) @protobuf(4,bytes,opt)
 
 	// defaultBackend is the backend that should handle requests that don't
 	// match any rule. If Rules are not specified, DefaultBackend must be specified.
 	// If DefaultBackend is not set, the handling of requests that do not match any
 	// of the rules will be up to the Ingress controller.
 	// +optional
-	defaultBackend?: null | #IngressBackend @go(DefaultBackend,*IngressBackend) @protobuf(1,bytes,opt)
+	defaultBackend?: #IngressBackend @go(DefaultBackend,*IngressBackend) @protobuf(1,bytes,opt)
 
 	// tls represents the TLS configuration. Currently the Ingress only supports a
 	// single TLS port, 443. If multiple members of this list specify different hosts,
@@ -285,6 +302,7 @@ import (
 
 // IngressTLS describes the transport layer security associated with an ingress.
 #IngressTLS: {
+
 	// hosts is a list of hosts included in the TLS certificate. The values in
 	// this list must match the name/s used in the tlsSecret. Defaults to the
 	// wildcard host setting for the loadbalancer controller fulfilling this
@@ -304,6 +322,7 @@ import (
 
 // IngressStatus describe the current state of the Ingress.
 #IngressStatus: {
+
 	// loadBalancer contains the current status of the load-balancer.
 	// +optional
 	loadBalancer?: #IngressLoadBalancerStatus @go(LoadBalancer) @protobuf(1,bytes,opt)
@@ -311,6 +330,7 @@ import (
 
 // IngressLoadBalancerStatus represents the status of a load-balancer.
 #IngressLoadBalancerStatus: {
+
 	// ingress is a list containing ingress points for the load-balancer.
 	// +optional
 	// +listType=atomic
@@ -319,6 +339,7 @@ import (
 
 // IngressLoadBalancerIngress represents the status of a load-balancer ingress point.
 #IngressLoadBalancerIngress: {
+
 	// ip is set for load-balancer ingress points that are IP based.
 	// +optional
 	ip?: string @go(IP) @protobuf(1,bytes,opt)
@@ -335,12 +356,15 @@ import (
 
 // IngressPortStatus represents the error condition of a service port
 #IngressPortStatus: {
+
 	// port is the port number of the ingress port.
-	port: int32 @go(Port) @protobuf(1,varint,opt)
+	// +optional
+	port?: int32 @go(Port) @protobuf(1,varint,opt)
 
 	// protocol is the protocol of the ingress port.
 	// The supported values are: "TCP", "UDP", "SCTP"
-	protocol: v1.#Protocol @go(Protocol) @protobuf(2,bytes,opt,casttype=Protocol)
+	// +optional
+	protocol?: v1.#Protocol @go(Protocol) @protobuf(2,bytes,opt,casttype=Protocol)
 
 	// error is to record the problem with the service port
 	// The format of the error shall comply with the following rules:
@@ -354,13 +378,14 @@ import (
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:Pattern=`^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$`
 	// +kubebuilder:validation:MaxLength=316
-	error?: null | string @go(Error,*string) @protobuf(3,bytes,opt)
+	error?: string @go(Error,*string) @protobuf(3,bytes,opt)
 }
 
 // IngressRule represents the rules mapping the paths under a specified host to
 // the related backend services. Incoming requests are first evaluated for a host
 // match, then routed to the backend associated with the matching IngressRuleValue.
 #IngressRule: {
+
 	// host is the fully qualified domain name of a network host, as defined by RFC 3986.
 	// Note the following deviations from the "host" part of the
 	// URI as defined in RFC 3986:
@@ -394,8 +419,10 @@ import (
 // mixing different types of rules in a single Ingress is disallowed, so exactly
 // one of the following must be set.
 #IngressRuleValue: {
+
+	// http is a HTTP IngressRuleValue, which contains a list of http selectors
 	// +optional
-	http?: null | #HTTPIngressRuleValue @go(HTTP,*HTTPIngressRuleValue) @protobuf(1,bytes,opt)
+	http?: #HTTPIngressRuleValue @go(HTTP,*HTTPIngressRuleValue) @protobuf(1,bytes,opt)
 }
 
 // HTTPIngressRuleValue is a list of http selectors pointing to backends.
@@ -404,19 +431,22 @@ import (
 // to match against everything after the last '/' and before the first '?'
 // or '#'.
 #HTTPIngressRuleValue: {
+
 	// paths is a collection of paths that map requests to backends.
 	// +listType=atomic
+	// +required
 	paths: [...#HTTPIngressPath] @go(Paths,[]HTTPIngressPath) @protobuf(1,bytes,rep)
 }
 
 // PathType represents the type of path referred to by a HTTPIngressPath.
 // +enum
+// +k8s:validation-gen-nolint
 #PathType: string // #enumPathType
 
 #enumPathType:
 	#PathTypeExact |
-	#PathTypePrefix |
-	#PathTypeImplementationSpecific
+		#PathTypePrefix |
+		#PathTypeImplementationSpecific
 
 // PathTypeExact matches the URL path exactly and with case sensitivity.
 #PathTypeExact: #PathType & "Exact"
@@ -446,6 +476,7 @@ import (
 // HTTPIngressPath associates a path with a backend. Incoming urls matching the
 // path are forwarded to the backend.
 #HTTPIngressPath: {
+
 	// path is matched against the path of an incoming request. Currently it can
 	// contain characters disallowed from the conventional "path" part of a URL
 	// as defined by RFC 3986. Paths must begin with a '/' and must be present
@@ -467,7 +498,8 @@ import (
 	//   the IngressClass. Implementations can treat this as a separate PathType
 	//   or treat it identically to Prefix or Exact path types.
 	// Implementations are required to support all path types.
-	pathType?: null | #PathType @go(PathType,*PathType) @protobuf(3,bytes,opt)
+	// +required
+	pathType: #PathType @go(PathType,*PathType) @protobuf(3,bytes,opt)
 
 	// backend defines the referenced service endpoint to which the traffic
 	// will be forwarded to.
@@ -476,23 +508,26 @@ import (
 
 // IngressBackend describes all endpoints for a given service and port.
 #IngressBackend: {
+
 	// service references a service as a backend.
 	// This is a mutually exclusive setting with "Resource".
 	// +optional
-	service?: null | #IngressServiceBackend @go(Service,*IngressServiceBackend) @protobuf(4,bytes,opt)
+	service?: #IngressServiceBackend @go(Service,*IngressServiceBackend) @protobuf(4,bytes,opt)
 
 	// resource is an ObjectRef to another Kubernetes resource in the namespace
 	// of the Ingress object. If resource is specified, a service.Name and
 	// service.Port must not be specified.
 	// This is a mutually exclusive setting with "Service".
 	// +optional
-	resource?: null | v1.#TypedLocalObjectReference @go(Resource,*v1.TypedLocalObjectReference) @protobuf(3,bytes,opt)
+	resource?: v1.#TypedLocalObjectReference @go(Resource,*v1.TypedLocalObjectReference) @protobuf(3,bytes,opt)
 }
 
 // IngressServiceBackend references a Kubernetes Service as a Backend.
 #IngressServiceBackend: {
+
 	// name is the referenced service. The service must exist in
 	// the same namespace as the Ingress object.
+	// +required
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
 	// port of the referenced service. A port name or port number
@@ -503,6 +538,7 @@ import (
 // ServiceBackendPort is the service port being referenced.
 // +structType=atomic
 #ServiceBackendPort: {
+
 	// name is the name of the port on the Service.
 	// This is a mutually exclusive setting with "Number".
 	// +optional
@@ -522,32 +558,38 @@ import (
 #IngressClass: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// spec is the desired state of the IngressClass.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #IngressClassSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #IngressClassSpec @go(Spec) @protobuf(2,bytes,opt)
 }
 
 // IngressClassSpec provides information about the class of an Ingress.
 #IngressClassSpec: {
+
 	// controller refers to the name of the controller that should handle this
 	// class. This allows for different "flavors" that are controlled by the
 	// same controller. For example, you may have different parameters for the
 	// same implementing controller. This should be specified as a
 	// domain-prefixed path no more than 250 characters in length, e.g.
 	// "acme.io/ingress-controller". This field is immutable.
-	controller?: string @go(Controller) @protobuf(1,bytes,opt)
+	// +required
+	// +k8s:alpha(since: "1.38")=+k8s:required
+	// +k8s:alpha(since: "1.38")=+k8s:immutable
+	// +k8s:alpha(since: "1.38")=+k8s:maxBytes=250
+	controller: string @go(Controller) @protobuf(1,bytes,opt)
 
 	// parameters is a link to a custom resource containing additional
 	// configuration for the controller. This is optional if the controller does
 	// not require extra parameters.
 	// +optional
-	parameters?: null | #IngressClassParametersReference @go(Parameters,*IngressClassParametersReference) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:optional
+	parameters?: #IngressClassParametersReference @go(Parameters,*IngressClassParametersReference) @protobuf(2,bytes,opt)
 }
 
 // IngressClassParametersReferenceScopeNamespace indicates that the
@@ -561,28 +603,33 @@ import (
 // IngressClassParametersReference identifies an API object. This can be used
 // to specify a cluster or namespace-scoped resource.
 #IngressClassParametersReference: {
+
 	// apiGroup is the group for the resource being referenced. If APIGroup is
 	// not specified, the specified Kind must be in the core API group. For any
 	// other third-party types, APIGroup is required.
 	// +optional
-	apiGroup?: null | string @go(APIGroup,*string) @protobuf(1,bytes,opt,name=aPIGroup)
+	apiGroup?: string @go(APIGroup,*string) @protobuf(1,bytes,opt,name=aPIGroup)
 
 	// kind is the type of resource being referenced.
+	// +required
+	// +k8s:beta(since: "1.37")=+k8s:required
 	kind: string @go(Kind) @protobuf(2,bytes,opt)
 
 	// name is the name of resource being referenced.
+	// +required
+	// +k8s:beta(since: "1.37")=+k8s:required
 	name: string @go(Name) @protobuf(3,bytes,opt)
 
 	// scope represents if this refers to a cluster or namespace scoped resource.
 	// This may be set to "Cluster" (default) or "Namespace".
 	// +optional
-	scope?: null | string @go(Scope,*string) @protobuf(4,bytes,opt)
+	scope?: string @go(Scope,*string) @protobuf(4,bytes,opt)
 
 	// namespace is the namespace of the resource being referenced. This field is
 	// required when scope is set to "Namespace" and must be unset when scope is set to
 	// "Cluster".
 	// +optional
-	namespace?: null | string @go(Namespace,*string) @protobuf(5,bytes,opt)
+	namespace?: string @go(Namespace,*string) @protobuf(5,bytes,opt)
 }
 
 // IngressClassList is a collection of IngressClasses.
@@ -607,42 +654,48 @@ import (
 #IPAddress: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
 	// spec is the desired state of the IPAddress.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
-	// +optional
-	spec?: #IPAddressSpec @go(Spec) @protobuf(2,bytes,opt)
+	// +required
+	spec: #IPAddressSpec @go(Spec) @protobuf(2,bytes,opt)
 }
 
 // IPAddressSpec describe the attributes in an IP Address.
 #IPAddressSpec: {
-	// ParentRef references the resource that an IPAddress is attached to.
+
+	// parentRef references the resource that an IPAddress is attached to.
 	// An IPAddress must reference a parent object.
 	// +required
-	parentRef?: null | #ParentReference @go(ParentRef,*ParentReference) @protobuf(1,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:required
+	// +k8s:beta(since: "1.37")=+k8s:immutable
+	parentRef: #ParentReference @go(ParentRef,*ParentReference) @protobuf(1,bytes,opt)
 }
 
 // ParentReference describes a reference to a parent object.
 #ParentReference: {
-	// Group is the group of the object being referenced.
+
+	// group is the group of the object being referenced.
 	// +optional
 	group?: string @go(Group) @protobuf(1,bytes,opt)
 
-	// Resource is the resource of the object being referenced.
+	// resource is the resource of the object being referenced.
 	// +required
-	resource?: string @go(Resource) @protobuf(2,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:required
+	resource: string @go(Resource) @protobuf(2,bytes,opt)
 
-	// Namespace is the namespace of the object being referenced.
+	// namespace is the namespace of the object being referenced.
 	// +optional
 	namespace?: string @go(Namespace) @protobuf(3,bytes,opt)
 
-	// Name is the name of the object being referenced.
+	// name is the name of the object being referenced.
 	// +required
-	name?: string @go(Name) @protobuf(4,bytes,opt)
+	// +k8s:beta(since: "1.37")=+k8s:required
+	name: string @go(Name) @protobuf(4,bytes,opt)
 }
 
 // IPAddressList contains a list of IPAddress.
@@ -660,10 +713,11 @@ import (
 
 // ServiceCIDR defines a range of IP addresses using CIDR format (e.g. 192.168.0.0/24 or 2001:db2::/64).
 // This range is used to allocate ClusterIPs to Service objects.
+// +k8s:supportsSubresource="/status"
 #ServiceCIDR: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -681,7 +735,8 @@ import (
 
 // ServiceCIDRSpec define the CIDRs the user wants to use for allocating ClusterIPs for Services.
 #ServiceCIDRSpec: {
-	// CIDRs defines the IP blocks in CIDR notation (e.g. "192.168.0.0/24" or "2001:db8::/64")
+
+	// cidrs defines the IP blocks in CIDR notation (e.g. "192.168.0.0/24" or "2001:db8::/64")
 	// from which to assign service cluster IPs. Max of two CIDRs is allowed, one of each IP family.
 	// This field is immutable.
 	// +optional
@@ -699,6 +754,7 @@ import (
 
 // ServiceCIDRStatus describes the current state of the ServiceCIDR.
 #ServiceCIDRStatus: {
+
 	// conditions holds an array of metav1.Condition that describe the state of the ServiceCIDR.
 	// Current service state
 	// +optional
@@ -706,6 +762,7 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=type
+	// +k8s:beta(since: "1.38")=+k8s:eachVal=+k8s:opaqueType
 	conditions?: [...metav1.#Condition] @go(Conditions,[]metav1.Condition) @protobuf(1,bytes,rep)
 }
 

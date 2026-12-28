@@ -13,29 +13,30 @@ import (
 
 // PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.
 #PodDisruptionBudgetSpec: {
-	// An eviction is allowed if at least "minAvailable" pods selected by
+
+	// minAvailable indicates that an eviction is allowed if at least "minAvailable" pods selected by
 	// "selector" will still be available after the eviction, i.e. even in the
 	// absence of the evicted pod.  So for example you can prevent all voluntary
 	// evictions by specifying "100%".
 	// +optional
-	minAvailable?: null | intstr.#IntOrString @go(MinAvailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
+	minAvailable?: intstr.#IntOrString @go(MinAvailable,*intstr.IntOrString) @protobuf(1,bytes,opt)
 
-	// Label query over pods whose evictions are managed by the disruption
+	// selector is a label query over pods whose evictions are managed by the disruption
 	// budget.
 	// A null selector will match no pods, while an empty ({}) selector will select
 	// all pods within the namespace.
 	// +patchStrategy=replace
 	// +optional
-	selector?: null | metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
+	selector?: metav1.#LabelSelector @go(Selector,*metav1.LabelSelector) @protobuf(2,bytes,opt)
 
-	// An eviction is allowed if at most "maxUnavailable" pods selected by
+	// maxUnavailable indicates that an eviction is allowed if at most "maxUnavailable" pods selected by
 	// "selector" are unavailable after the eviction, i.e. even in absence of
 	// the evicted pod. For example, one can prevent all voluntary evictions
 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
 	// +optional
-	maxUnavailable?: null | intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(3,bytes,opt)
+	maxUnavailable?: intstr.#IntOrString @go(MaxUnavailable,*intstr.IntOrString) @protobuf(3,bytes,opt)
 
-	// UnhealthyPodEvictionPolicy defines the criteria for when unhealthy pods
+	// unhealthyPodEvictionPolicy defines the criteria for when unhealthy pods
 	// should be considered for eviction. Current implementation considers healthy pods,
 	// as pods that have status.conditions item with type="Ready",status="True".
 	//
@@ -58,17 +59,18 @@ import (
 	// Clients making eviction decisions should disallow eviction of unhealthy pods
 	// if they encounter an unrecognized policy in this field.
 	// +optional
-	unhealthyPodEvictionPolicy?: null | #UnhealthyPodEvictionPolicyType @go(UnhealthyPodEvictionPolicy,*UnhealthyPodEvictionPolicyType) @protobuf(4,bytes,opt)
+	unhealthyPodEvictionPolicy?: #UnhealthyPodEvictionPolicyType @go(UnhealthyPodEvictionPolicy,*UnhealthyPodEvictionPolicyType) @protobuf(4,bytes,opt)
 }
 
 // UnhealthyPodEvictionPolicyType defines the criteria for when unhealthy pods
 // should be considered for eviction.
 // +enum
+// +k8s:validation-gen-nolint
 #UnhealthyPodEvictionPolicyType: string // #enumUnhealthyPodEvictionPolicyType
 
 #enumUnhealthyPodEvictionPolicyType:
 	#IfHealthyBudget |
-	#AlwaysAllow
+		#AlwaysAllow
 
 // IfHealthyBudget policy means that running pods (status.phase="Running"),
 // but not yet healthy can be evicted only if the guarded application is not
@@ -86,6 +88,7 @@ import (
 // PodDisruptionBudgetStatus represents information about the status of a
 // PodDisruptionBudget. Status may trail the actual state of a system.
 #PodDisruptionBudgetStatus: {
+
 	// Most recent generation observed when updating this PDB status. DisruptionsAllowed and other
 	// status information is valid only if observedGeneration equals to PDB's object generation.
 	// +optional
@@ -106,16 +109,20 @@ import (
 	disruptedPods?: {[string]: metav1.#Time} @go(DisruptedPods,map[string]metav1.Time) @protobuf(2,bytes,rep)
 
 	// Number of pod disruptions that are currently allowed.
-	disruptionsAllowed: int32 @go(DisruptionsAllowed) @protobuf(3,varint,opt)
+	// +optional
+	disruptionsAllowed?: int32 @go(DisruptionsAllowed) @protobuf(3,varint,opt)
 
 	// current number of healthy pods
-	currentHealthy: int32 @go(CurrentHealthy) @protobuf(4,varint,opt)
+	// +optional
+	currentHealthy?: int32 @go(CurrentHealthy) @protobuf(4,varint,opt)
 
 	// minimum desired number of healthy pods
-	desiredHealthy: int32 @go(DesiredHealthy) @protobuf(5,varint,opt)
+	// +optional
+	desiredHealthy?: int32 @go(DesiredHealthy) @protobuf(5,varint,opt)
 
 	// total number of pods counted by this disruption budget
-	expectedPods: int32 @go(ExpectedPods) @protobuf(6,varint,opt)
+	// +optional
+	expectedPods?: int32 @go(ExpectedPods) @protobuf(6,varint,opt)
 
 	// Conditions contain conditions for PDB. The disruption controller sets the
 	// DisruptionAllowed condition. The following are known values for the reason field
@@ -135,6 +142,9 @@ import (
 	// +patchStrategy=merge
 	// +listType=map
 	// +listMapKey=type
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	// +k8s:beta(since: "1.38")=+k8s:listType=map
+	// +k8s:beta(since: "1.38")=+k8s:listMapKey=type
 	conditions?: [...metav1.#Condition] @go(Conditions,[]metav1.Condition) @protobuf(7,bytes,rep)
 }
 
@@ -155,19 +165,20 @@ import (
 #InsufficientPodsReason: "InsufficientPods"
 
 // PodDisruptionBudget is an object to define the max disruption that can be caused to a collection of pods
+// +k8s:supportsSubresource="/status"
 #PodDisruptionBudget: {
 	metav1.#TypeMeta
 
-	// Standard object's metadata.
+	// metadata is the standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// Specification of the desired behavior of the PodDisruptionBudget.
+	// spec is the specification of the desired behavior of the PodDisruptionBudget.
 	// +optional
 	spec?: #PodDisruptionBudgetSpec @go(Spec) @protobuf(2,bytes,opt)
 
-	// Most recently observed status of the PodDisruptionBudget.
+	// status is the most recently observed status of the PodDisruptionBudget.
 	// +optional
 	status?: #PodDisruptionBudgetStatus @go(Status) @protobuf(3,bytes,opt)
 }
@@ -191,11 +202,12 @@ import (
 #Eviction: {
 	metav1.#TypeMeta
 
-	// ObjectMeta describes the pod that is being evicted.
+	// metadata describes the pod that is being evicted.
 	// +optional
+	// +k8s:opaqueType
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
 
-	// DeleteOptions may be provided
+	// deleteOptions may be provided
 	// +optional
-	deleteOptions?: null | metav1.#DeleteOptions @go(DeleteOptions,*metav1.DeleteOptions) @protobuf(2,bytes,opt)
+	deleteOptions?: metav1.#DeleteOptions @go(DeleteOptions,*metav1.DeleteOptions) @protobuf(2,bytes,opt)
 }

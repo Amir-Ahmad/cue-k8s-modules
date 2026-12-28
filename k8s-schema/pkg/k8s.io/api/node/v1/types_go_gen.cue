@@ -19,6 +19,7 @@ import (
 #RuntimeClass: {
 	metav1.#TypeMeta
 
+	// metadata is the standard object metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
 	metadata?: metav1.#ObjectMeta @go(ObjectMeta) @protobuf(1,bytes,opt)
@@ -33,24 +34,30 @@ import (
 	// in a pod.
 	// The Handler must be lowercase, conform to the DNS Label (RFC 1123) requirements,
 	// and is immutable.
+	// +required
+	// +k8s:format="k8s-short-name"
+	// +k8s:immutable
+	// +k8s:required
 	handler: string @go(Handler) @protobuf(2,bytes,opt)
 
 	// overhead represents the resource overhead associated with running a pod for a
 	// given RuntimeClass. For more details, see
 	//  https://kubernetes.io/docs/concepts/scheduling-eviction/pod-overhead/
 	// +optional
-	overhead?: null | #Overhead @go(Overhead,*Overhead) @protobuf(3,bytes,opt)
+	overhead?: #Overhead @go(Overhead,*Overhead) @protobuf(3,bytes,opt)
 
 	// scheduling holds the scheduling constraints to ensure that pods running
 	// with this RuntimeClass are scheduled to nodes that support it.
 	// If scheduling is nil, this RuntimeClass is assumed to be supported by all
 	// nodes.
 	// +optional
-	scheduling?: null | #Scheduling @go(Scheduling,*Scheduling) @protobuf(4,bytes,opt)
+	// +k8s:beta(since: "1.38")=+k8s:optional
+	scheduling?: #Scheduling @go(Scheduling,*Scheduling) @protobuf(4,bytes,opt)
 }
 
 // Overhead structure represents the resource overhead associated with running a pod.
 #Overhead: {
+
 	// podFixed represents the fixed resource overhead associated with running a pod.
 	// +optional
 	podFixed?: corev1.#ResourceList @go(PodFixed) @protobuf(1,bytes,opt,casttype=k8s.io/api/core/v1.ResourceList,castkey=k8s.io/api/core/v1.ResourceName,castvalue=k8s.io/apimachinery/pkg/api/resource.Quantity)
@@ -59,6 +66,7 @@ import (
 // Scheduling specifies the scheduling constraints for nodes supporting a
 // RuntimeClass.
 #Scheduling: {
+
 	// nodeSelector lists labels that must be present on nodes that support this
 	// RuntimeClass. Pods using this RuntimeClass can only be scheduled to a
 	// node matched by this selector. The RuntimeClass nodeSelector is merged
@@ -73,6 +81,7 @@ import (
 	// tolerated by the pod and the RuntimeClass.
 	// +optional
 	// +listType=atomic
+	// +k8s:beta(since: "1.38")=+k8s:optional
 	tolerations?: [...corev1.#Toleration] @go(Tolerations,[]corev1.Toleration) @protobuf(2,bytes,rep)
 }
 
