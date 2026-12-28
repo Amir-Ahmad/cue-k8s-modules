@@ -6,6 +6,7 @@ package app
 
 out: (#PodTemplate & {#config: {
 	metadata: labels: foo: "bar"
+	spec: automountServiceAccountToken: true
 	container: app: {
 		image: "nginx:latest"
 		env: ENVIRONMENT: "testing"
@@ -17,6 +18,7 @@ metadata:
   labels:
     foo: bar
 spec:
+  automountServiceAccountToken: true
   containers:
     - name: app
       image: nginx:latest

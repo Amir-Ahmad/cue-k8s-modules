@@ -54,6 +54,7 @@ app: foo: {
           app.kubernetes.io/component: foobar
           sidecar.istio.io/inject: "true"
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: main
             image: foobar:latest

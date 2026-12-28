@@ -45,6 +45,7 @@ out: (#App & {config: {
           app.kubernetes.io/name: migration
           app.kubernetes.io/component: migration
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: migration
             image: migrate/migrate:v4.16.2

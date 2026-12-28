@@ -141,6 +141,7 @@ out: (#App & {config: {
             env:
               - name: DATABASE_URL
                 value: postgres://...
+        automountServiceAccountToken: false
         containers:
           - name: app
             image: app:v1.2.3

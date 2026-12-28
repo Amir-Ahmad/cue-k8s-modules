@@ -39,6 +39,7 @@ out: (#App & {config: {
           app.kubernetes.io/name: nginx
           app.kubernetes.io/component: nginx
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: nginx
             image: nginx:latest

@@ -45,6 +45,7 @@ out: (#App & {config: {
               app.kubernetes.io/name: backup
               app.kubernetes.io/component: backup
           spec:
+            automountServiceAccountToken: false
             containers:
               - name: main
                 image: alpine:3.18

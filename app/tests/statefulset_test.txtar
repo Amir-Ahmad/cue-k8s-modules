@@ -53,6 +53,7 @@ out: (#App & {config: {
           app.kubernetes.io/name: postgres
           app.kubernetes.io/component: postgres
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: postgres
             image: postgres:15

@@ -39,6 +39,7 @@ spec:
       annotations:
         config/foobar-checksum: bW+slY5Hn17Ai0wSD6V7fTGSj8XnQ5+T1wGIqr0A2Pg=
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: main
           image: foobar:latest
@@ -78,6 +79,7 @@ spec:
       volumes:
         - emptyDir: {}
           name: data
+      automountServiceAccountToken: false
       containers:
         - name: main
           image: third:1.0.0
@@ -152,6 +154,7 @@ spec:
         app.kubernetes.io/name: foobar
         app.kubernetes.io/component: foo-sts
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: main
           image: second:latest
@@ -184,6 +187,7 @@ spec:
             app.kubernetes.io/name: foobar
             app.kubernetes.io/component: foo-cronjob
         spec:
+          automountServiceAccountToken: false
           containers:
             - name: main
               image: cronjob:v1
@@ -207,6 +211,7 @@ spec:
         app.kubernetes.io/name: foobar
         app.kubernetes.io/component: foo-job
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: main
           image: job:v1

@@ -44,6 +44,10 @@ import (
 	out: k8s.#PodTemplateSpec & {
 		metadata: c.metadata
 		spec: c.spec & {
+			// Kubernetes mounts a service account token by default, but most
+			// workloads using this module do not require Kubernetes API access.
+			automountServiceAccountToken: bool | *false
+
 			containers: [
 				for x in c.container {(#Container & {#config: {x}}).out},
 			]

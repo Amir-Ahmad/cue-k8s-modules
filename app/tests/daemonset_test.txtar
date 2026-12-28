@@ -42,6 +42,7 @@ out: (#App & {config: {
           app.kubernetes.io/name: fluentd
           app.kubernetes.io/component: fluentd
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: main
             image: fluentd:v1.16-1

@@ -59,6 +59,7 @@ initContainers:
       runAsNonRoot: true
       seccompProfile:
         type: RuntimeDefault
+automountServiceAccountToken: false
 containers:
   - name: api
     image: api:v1

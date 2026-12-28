@@ -93,6 +93,7 @@ out: (#App & {config: {
         annotations:
           config/appconfig-checksum: uRud6eAyMFNUG+YgKdT5B5/+og8TISo/Fld3tMm+QvM=
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: webapp
             image: webapp:v1.0.0
@@ -125,6 +126,7 @@ out: (#App & {config: {
         annotations:
           config/appconfig-checksum: uRud6eAyMFNUG+YgKdT5B5/+og8TISo/Fld3tMm+QvM=
       spec:
+        automountServiceAccountToken: false
         containers:
           - name: nginx
             image: nginx:1.25

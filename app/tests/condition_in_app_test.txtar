@@ -51,6 +51,7 @@ out: (#App & {config: {
               path: dummy/path
               type: DirectoryOrCreate
             name: fooconfig
+        automountServiceAccountToken: false
         containers:
           - name: foo
             image: foo:latest
