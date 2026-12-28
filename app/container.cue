@@ -10,6 +10,9 @@ import (
 	name!:  string
 	image!: string
 
+	// Enforce a non-root Linux security context
+	harden: bool | *false
+
 	// Set :latest images to always pull
 	imagePullPolicy?: "IfNotPresent" | "Always" | "Never"
 	if image != _|_ if strings.HasSuffix(image, ":latest") == true {
@@ -63,8 +66,22 @@ import (
 
 	out: k8s.#Container & {
 		// Send through everything other than our abstractions
-		for k, v in X.#config if v != _|_ && !list.Contains(["env", "envSecret", "volumeMount", "port"], k) {
+		for k, v in X.#config if v != _|_ && !list.Contains(["env", "envSecret", "volumeMount", "port", "harden"], k) {
 			(k): v
+		}
+
+		if X.#config.harden {
+			securityContext: {
+				allowPrivilegeEscalation: false
+				privileged:               false
+				runAsNonRoot:             true
+				seccompProfile: type: "RuntimeDefault"
+				capabilities: {
+					drop: ["ALL"]
+					// only allow NET_BIND_SERVICE when running hardened.
+					add?: [..."NET_BIND_SERVICE"]
+				}
+			}
 		}
 
 		env: list.Concat([

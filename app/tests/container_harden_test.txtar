@@ -1,0 +1,78 @@
+exec cue export -e out --out yaml ./apps/...
+cmp stdout golden.yaml
+! exec cue export -e out ./invalid/...
+stderr 'privileged: conflicting values'
+! exec cue export -e out ./capability/...
+stderr 'capabilities.add.0: conflicting values'
+
+-- apps/harden.cue --
+package app
+
+out: (#PodTemplate & {#config: {
+	metadata: name: "example"
+	container: api: {
+		image: "api:v1"
+		harden: true
+		securityContext: readOnlyRootFilesystem: true
+	}
+	container: sidecar: {
+		image: "sidecar:v1"
+		harden: false
+	}
+	initContainer: setup: {
+		image: "setup:v1"
+		harden: true
+	}
+}}).out.spec
+
+-- invalid/harden.cue --
+package app
+
+out: (#Container & {#config: {
+	name: "api"
+	image: "api:v1"
+	harden: true
+	securityContext: privileged: true
+}}).out
+
+-- capability/harden.cue --
+package app
+
+out: (#Container & {#config: {
+	name: "api"
+	image: "api:v1"
+	harden: true
+	securityContext: capabilities: add: ["SYS_ADMIN"]
+}}).out
+
+-- golden.yaml --
+initContainers:
+  - name: setup
+    image: setup:v1
+    env: []
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      privileged: false
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+containers:
+  - name: api
+    image: api:v1
+    env: []
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      privileged: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+  - name: sidecar
+    image: sidecar:v1
+    env: []
