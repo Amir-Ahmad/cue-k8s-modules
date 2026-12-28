@@ -1,6 +1,7 @@
 package k8s
 
 import (
+	admission_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/admissionregistration/v1"
 	apps_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/apps/v1"
 	core_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/core/v1"
 	net_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/networking/v1"
@@ -98,6 +99,26 @@ import (
 #ClusterRoleBinding: rbac_v1.#ClusterRoleBinding & {
 	apiVersion: "rbac.authorization.k8s.io/v1"
 	kind:       "ClusterRoleBinding"
+}
+
+#ValidatingAdmissionPolicy: admission_v1.#ValidatingAdmissionPolicy & {
+	apiVersion: "admissionregistration.k8s.io/v1"
+	kind:       "ValidatingAdmissionPolicy"
+}
+
+#ValidatingAdmissionPolicyBinding: admission_v1.#ValidatingAdmissionPolicyBinding & {
+	apiVersion: "admissionregistration.k8s.io/v1"
+	kind:       "ValidatingAdmissionPolicyBinding"
+}
+
+#MutatingAdmissionPolicy: admission_v1.#MutatingAdmissionPolicy & {
+	apiVersion: "admissionregistration.k8s.io/v1"
+	kind:       "MutatingAdmissionPolicy"
+}
+
+#MutatingAdmissionPolicyBinding: admission_v1.#MutatingAdmissionPolicyBinding & {
+	apiVersion: "admissionregistration.k8s.io/v1"
+	kind:       "MutatingAdmissionPolicyBinding"
 }
 
 #NetworkPolicy: net_v1.#NetworkPolicy & {

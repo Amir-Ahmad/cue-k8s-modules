@@ -36,6 +36,12 @@ import (
 #ObjectMap: clusterscoped: ClusterRoleBinding?: [string]: k8s.#ClusterRoleBinding
 #ObjectMap: clusterscoped: PersistentVolume?: [string]:   k8s.#PersistentVolume
 
+// Admission policies and bindings
+#ObjectMap: clusterscoped: ValidatingAdmissionPolicy?: [string]:        k8s.#ValidatingAdmissionPolicy
+#ObjectMap: clusterscoped: ValidatingAdmissionPolicyBinding?: [string]: k8s.#ValidatingAdmissionPolicyBinding
+#ObjectMap: clusterscoped: MutatingAdmissionPolicy?: [string]:          k8s.#MutatingAdmissionPolicy
+#ObjectMap: clusterscoped: MutatingAdmissionPolicyBinding?: [string]:   k8s.#MutatingAdmissionPolicyBinding
+
 // Some common CRDs
 #ObjectMap: namespaced: ExternalSecret?: [string]:           eso_v1.#ExternalSecret
 #ObjectMap: namespaced: SecretStore?: [string]:              eso_v1.#SecretStore
