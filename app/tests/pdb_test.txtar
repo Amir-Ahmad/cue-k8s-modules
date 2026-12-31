@@ -1,0 +1,71 @@
+exec cue export -e budgets --out yaml ./apps/...
+cmp stdout golden/pdb.yaml
+
+! exec cue export -e both ./apps/...
+stderr 'both: .*empty disjunction'
+! exec cue export -e neither ./apps/...
+stderr 'neither.*(minAvailable|maxUnavailable|disjunction)'
+! exec cue export -e negative ./apps/...
+stderr 'negative[.:]'
+! exec cue export -e tooHigh ./apps/...
+stderr 'tooHigh[.:]'
+! exec cue export -e customSelector ./apps/...
+stderr 'customSelector[.:]'
+
+-- apps/pdb.cue --
+package app
+
+out: (#App & {config: {
+	name: "shop"
+	common: namespace: "prod"
+	controller: web: {
+		type: "Deployment"
+		metadata: labels: team: "store"
+		container: web: image: "nginx:latest"
+		pdb: maxUnavailable: "25%"
+	}
+	controller: worker: {
+		type: "Deployment"
+		container: worker: image: "worker:latest"
+		pdb: minAvailable: 1
+	}
+}}).out
+
+budgets: [for obj in out if obj.kind == "PodDisruptionBudget" {obj}]
+
+both:           #PDBConfig & {minAvailable: 1, maxUnavailable: 1}
+neither:        #PDBConfig & {}
+negative:       #PDBConfig & {minAvailable: -1}
+tooHigh:        #PDBConfig & {maxUnavailable: "101%"}
+customSelector: #PDBConfig & {minAvailable: 1, selector: {}}
+
+-- golden/pdb.yaml --
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    name: web
+    namespace: prod
+    labels:
+      app.kubernetes.io/name: shop
+      app.kubernetes.io/component: web
+      team: store
+  spec:
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: shop
+        app.kubernetes.io/component: web
+    maxUnavailable: 25%
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    name: worker
+    namespace: prod
+    labels:
+      app.kubernetes.io/name: shop
+      app.kubernetes.io/component: worker
+  spec:
+    minAvailable: 1
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: shop
+        app.kubernetes.io/component: worker
