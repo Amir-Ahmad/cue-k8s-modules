@@ -1,0 +1,12 @@
+pre-commit:
+  commands:
+    format-app:
+      root: app/
+      glob: "*.cue"
+      run: cue fmt -s {staged_files}
+      stage_fixed: true
+    format-k8s-schema:
+      root: k8s-schema/
+      glob: "*.cue"
+      run: cue fmt -s {staged_files}
+      stage_fixed: true
