@@ -34,7 +34,7 @@ app: foobar: {
 			env: ENVIRONMENT: "staging"
 		}
 		// Create an emptydir volume and mount at "/data"
-		volume: "data": {
+		volume: data: {
 			emptyDir: {}
 			mount: main: "/data": {}
 		}

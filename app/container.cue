@@ -42,9 +42,9 @@ import (
 	port: [N=string]: #Port & {name: N}
 
 	// All the fields below will be sent through as is when specified.
-	command?: [...string]
-	args?: [...string]
-	envFrom?: [...k8s.#EnvFromSource]
+	command?:                  [...string]
+	args?:                     [...string]
+	envFrom?:                  [...k8s.#EnvFromSource]
 	workingDir?:               string
 	livenessProbe?:            k8s.#Probe
 	readinessProbe?:           k8s.#Probe

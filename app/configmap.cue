@@ -8,7 +8,7 @@ import (
 	metadata: k8s.#Metadata
 	// list of controllers to roll when configmap changes
 	rollControllers: [...string]
-	data: {...}
+	data:            {...}
 }
 
 #ConfigMap: {

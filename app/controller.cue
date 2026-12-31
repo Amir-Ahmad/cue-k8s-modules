@@ -48,11 +48,13 @@ import (
 			selector: matchLabels: c.selectorLabels
 		} & c.spec
 
-		spec: template: (#PodTemplate & {#config: c.pod & {
-			volume:        c.volume
-			container:     c.container
-			initContainer: c.initContainer
-		}}).out
+		spec: template: (#PodTemplate & {
+			#config: c.pod & {
+				volume:        c.volume
+				container:     c.container
+				initContainer: c.initContainer
+			}
+		}).out
 	}
 }
 
@@ -66,11 +68,13 @@ import (
 			selector: matchLabels: c.selectorLabels
 		} & c.spec
 
-		spec: template: (#PodTemplate & {#config: c.pod & {
-			volume:        c.volume
-			container:     c.container
-			initContainer: c.initContainer
-		}}).out
+		spec: template: (#PodTemplate & {
+			#config: c.pod & {
+				volume:        c.volume
+				container:     c.container
+				initContainer: c.initContainer
+			}
+		}).out
 	}
 }
 
@@ -85,11 +89,13 @@ import (
 			serviceName: c.metadata.name
 		} & c.spec
 
-		spec: template: (#PodTemplate & {#config: c.pod & {
-			volume:        c.volume
-			container:     c.container
-			initContainer: c.initContainer
-		}}).out
+		spec: template: (#PodTemplate & {
+			#config: c.pod & {
+				volume:        c.volume
+				container:     c.container
+				initContainer: c.initContainer
+			}
+		}).out
 	}
 }
 
@@ -100,11 +106,13 @@ import (
 		metadata: c.metadata
 		spec:     c.spec
 
-		spec: jobTemplate: spec: template: (#PodTemplate & {#config: c.pod & {
-			volume:        c.volume
-			container:     c.container
-			initContainer: c.initContainer
-		}}).out
+		spec: jobTemplate: spec: template: (#PodTemplate & {
+			#config: c.pod & {
+				volume:        c.volume
+				container:     c.container
+				initContainer: c.initContainer
+			}
+		}).out
 	}
 }
 
@@ -115,11 +123,13 @@ import (
 		metadata: c.metadata
 		spec:     c.spec
 
-		spec: template: (#PodTemplate & {#config: c.pod & {
-			volume:        c.volume
-			container:     c.container
-			initContainer: c.initContainer
-		}}).out
+		spec: template: (#PodTemplate & {
+			#config: c.pod & {
+				volume:        c.volume
+				container:     c.container
+				initContainer: c.initContainer
+			}
+		}).out
 	}
 }
 
