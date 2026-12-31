@@ -1,5 +1,32 @@
 [tools]
 go = "1.27.5"
+gotestsum = "v1.13.0"
 lefthook = "2.2.2"
 "aqua:cue-lang/cue" = "v0.18.1"
 "aqua:stefanprodan/timoni" = "v0.25.1"
+
+[tasks.test]
+description = "Run tests"
+dir = "test"
+run = "gotestsum -f testname -- ./... -count=1"
+
+[tasks.test-verbose]
+description = "Run tests with verbose output"
+dir = "test"
+run = "gotestsum -f standard-verbose -- ./... -v -count=1"
+
+[tasks.vet]
+description = "Vet all CUE modules"
+run = '''
+for mod in */cue.mod; do
+  cue -C "${mod%/cue.mod}" vet ./...
+done
+'''
+
+[tasks.fmt]
+description = "Format all CUE modules"
+run = '''
+for mod in */cue.mod; do
+  cue -C "${mod%/cue.mod}" fmt -s ./...
+done
+'''
