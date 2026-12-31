@@ -63,10 +63,10 @@ import (
 		pushSecretName?: strings.MaxRunes(
 			253,
 		) &
-		strings.MinRunes(
-			1,
-		) &
-		=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 		// PushSecretSpec defines what to do with the secrets.
 		pushSecretSpec!: {
@@ -172,10 +172,10 @@ import (
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 			}]
 
@@ -216,10 +216,10 @@ import (
 				name?: strings.MaxRunes(
 					253,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}]
 
 			// The Secret Selector (k8s source) for the Push Secret
@@ -257,10 +257,10 @@ import (
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 
 				// Select a Secret to Push.
@@ -270,10 +270,10 @@ import (
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Selector chooses secrets using a labelSelector.
 					selector?: {
@@ -329,10 +329,10 @@ import (
 							key!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// TemplateScope specifies how the template keys should be interpreted.
 							templateAs?: "Values" | "KeysAndValues"
@@ -342,10 +342,10 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 					}
 					literal?: string
 
@@ -357,10 +357,10 @@ import (
 							key!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// TemplateScope specifies how the template keys should be interpreted.
 							templateAs?: "Values" | "KeysAndValues"
@@ -370,10 +370,10 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 					}
 
 					// Target specifies where to place the template result.

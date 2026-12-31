@@ -40,7 +40,7 @@ import (
 			group!: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is the kind of the referent. Although implementations may support
 			// additional resources, the following types are part of the "Core"
@@ -60,10 +60,10 @@ import (
 			kind!: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Namespace is the namespace of the referent.
 			//
@@ -71,10 +71,10 @@ import (
 			namespace!: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}]
 
 		// To describes the resources that may be referenced by the resources
@@ -91,7 +91,7 @@ import (
 			group!: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is the kind of the referent. Although implementations may support
 			// additional resources, the following types are part of the "Core"
@@ -102,10 +102,10 @@ import (
 			kind!: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent. When unspecified, this policy
 			// refers to all resources of the specified Group and Kind in the local

@@ -94,16 +94,16 @@ import (
 					group?: strings.MaxRunes(
 						253,
 					) &
-					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is the kind of the Route.
 					kind!: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 				}]
 
 				// Namespaces indicates namespaces from which Routes may be attached to this
@@ -179,10 +179,10 @@ import (
 			hostname?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Name is the name of the Listener. This name MUST be unique within a
 			// ListenerSet.
@@ -193,10 +193,10 @@ import (
 			name!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Port is the network port. Multiple listeners may use the
 			// same port, subject to the Listener compatibility rules.
@@ -206,10 +206,10 @@ import (
 			protocol!: strings.MaxRunes(
 				255,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
 
 			// TLS is the TLS configuration for the Listener. This field is required if
 			// the Protocol field is "HTTPS" or "TLS". It is invalid to set this field
@@ -251,16 +251,16 @@ import (
 					group?: strings.MaxRunes(
 						253,
 					) &
-					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "Secret".
 					kind?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
@@ -281,10 +281,10 @@ import (
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}]
 
 				// Mode defines the TLS behavior for the TLS session initiated by the client.
@@ -330,16 +330,16 @@ import (
 			group?: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent. For example "Gateway".
 			kind?: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			name!: strings.MaxRunes(
@@ -354,10 +354,10 @@ import (
 			namespace?: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}
 	}
 
@@ -401,10 +401,10 @@ import (
 			reason!: strings.MaxRunes(
 				1024,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -413,7 +413,7 @@ import (
 			type!: strings.MaxRunes(
 				316,
 			) &
-			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Listeners provide status for each unique listener port defined in the Spec.
@@ -468,10 +468,10 @@ import (
 				reason!: strings.MaxRunes(
 					1024,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
@@ -480,17 +480,17 @@ import (
 				type!: strings.MaxRunes(
 					316,
 				) &
-				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+					=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 			}]
 
 			// Name is the name of the Listener that this status corresponds to.
 			name!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// SupportedKinds is the list indicating the Kinds supported by this
 			// listener. This MUST represent the kinds supported by an implementation for
@@ -506,16 +506,16 @@ import (
 				group?: strings.MaxRunes(
 					253,
 				) &
-				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the kind of the Route.
 				kind!: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 			}]
 		}]
 	}

@@ -61,10 +61,10 @@ import (
 			namespaces?: [...strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"]
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"]
 		}]
 
 		// Used to select the correct ESO controller (think: ingress.ingressClassName)
@@ -108,29 +108,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional ServiceAccountRef requests a token via the TokenRequest API.
@@ -148,20 +148,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -184,29 +184,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional service account field containing the name of a kubernetes ServiceAccount.
@@ -224,20 +224,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -251,29 +251,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -284,29 +284,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -317,29 +317,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -360,20 +360,20 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Namespace of the resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -388,29 +388,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -446,20 +446,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -473,29 +473,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// The SecretAccessKey is used for authentication
@@ -505,29 +505,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// The SessionToken used for authentication
@@ -539,29 +539,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -638,29 +638,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// The Azure clientId of the service principle or managed identity used for authentication.
@@ -670,29 +670,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// The Azure ClientSecret of the service principle used for authentication.
@@ -702,29 +702,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// The Azure tenantId of the managed identity used for authentication.
@@ -734,29 +734,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -814,20 +814,20 @@ import (
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Namespace of the resource being referred to.
 					// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 
 				// TenantID configures the Azure Tenant to send requests to. Required for
@@ -861,29 +861,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 						value?: strings.MinRunes(
 							1,
@@ -900,29 +900,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -943,29 +943,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -983,29 +983,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 						value?: strings.MinRunes(
 							1,
@@ -1031,29 +1031,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Value can be specified directly to set a value without using a secret.
@@ -1070,29 +1070,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Value can be specified directly to set a value without using a secret.
@@ -1108,29 +1108,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Value can be specified directly to set a value without using a secret.
@@ -1146,29 +1146,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Value can be specified directly to set a value without using a secret.
@@ -1184,29 +1184,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Value can be specified directly to set a value without using a secret.
@@ -1264,29 +1264,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -1306,29 +1306,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -1377,29 +1377,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -1416,29 +1416,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -1465,29 +1465,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -1513,29 +1513,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// The AccessKeySecret is used for authentication
@@ -1545,29 +1545,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -1597,29 +1597,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// A reference to a specific 'key' containing the Conjur username
@@ -1630,29 +1630,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -1683,20 +1683,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// ServiceID is the Conjur authn-azure webservice identifier (e.g. "prod").
@@ -1716,29 +1716,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// ClientKeyRef is a reference to a specific 'key' containing the private RSA client key
@@ -1749,29 +1749,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional HostID for cert authentication (can be omitted when using 'spiffe' mode).
@@ -1801,29 +1801,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -1858,29 +1858,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 
 							// A reference to a Secret key containing the AWS Secret Access Key.
@@ -1890,29 +1890,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 
 							// A reference to a Secret key containing the AWS Session Token.
@@ -1923,29 +1923,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -1970,29 +1970,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional ServiceAccountRef specifies the Kubernetes service account for which to request
@@ -2008,20 +2008,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// The conjur authn jwt webservice id
@@ -2040,29 +2040,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -2095,29 +2095,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -2128,29 +2128,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -2166,20 +2166,20 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Namespace of the resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// use static token to authenticate with
@@ -2192,29 +2192,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -2227,29 +2227,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the Secret resource being referred to.
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace of the Secret resource being referred to.
 					// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 
 				// Resource identifies the CRD by its API group, version and kind.
@@ -2284,29 +2284,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the object located at the provider type.
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace the Provider type is in.
 						// Can only be defined when used in a ClusterSecretStore.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// The type of provider to use such as "Secret", or "ConfigMap".
 						type!: "Secret" | "ConfigMap"
@@ -2351,29 +2351,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -2389,29 +2389,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -2455,20 +2455,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -2483,29 +2483,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -2540,29 +2540,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// AppSecret is the reference to the secret containing the Application Secret.
@@ -2572,29 +2572,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -2637,29 +2637,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -2680,29 +2680,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -2732,20 +2732,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -2777,29 +2777,29 @@ import (
 								name!: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// namespace in which the secret exists. If empty, secret will looked up in local namespace.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 
 							// region is for configuring the AWS region to be used.
 							region!: strings.MaxRunes(
 								50,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9-]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9-]+$"
 						}
 
 						// credConfig holds the configmap reference containing the GCP external account
@@ -2814,28 +2814,28 @@ import (
 							key!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// name of the configmap.
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// namespace in which the configmap exists. If empty, configmap will looked up in local namespace.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// externalTokenEndpoint is the endpoint explicitly set up to provide tokens,
@@ -2854,7 +2854,7 @@ import (
 						gcpServiceAccountEmail?: strings.MinRunes(
 							1,
 						) &
-						=~"^.*@.*\\.iam\\.gserviceaccount\\.com$"
+							=~"^.*@.*\\.iam\\.gserviceaccount\\.com$"
 
 						// serviceAccountRef is the reference to the kubernetes ServiceAccount to be
 						// used for obtaining the tokens,
@@ -2870,20 +2870,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -2922,29 +2922,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -2991,29 +2991,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -3029,29 +3029,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -3107,29 +3107,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -3152,29 +3152,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3188,29 +3188,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3221,29 +3221,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3257,29 +3257,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3290,29 +3290,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3326,29 +3326,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3362,29 +3362,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3395,29 +3395,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3431,29 +3431,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// ServiceAccountRef authenticates as this ServiceAccount, using a token from the TokenRequest API.
@@ -3469,20 +3469,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3493,29 +3493,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3529,29 +3529,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3562,29 +3562,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3595,29 +3595,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3631,29 +3631,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3664,29 +3664,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3697,29 +3697,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3730,29 +3730,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3763,29 +3763,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3796,29 +3796,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3829,29 +3829,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3865,29 +3865,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -3901,29 +3901,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -3934,29 +3934,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -3973,29 +3973,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -4041,29 +4041,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the Secret resource being referred to.
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace of the Secret resource being referred to.
 					// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 				folderID?:           string
 				getByTitleFallback?: bool
@@ -4087,29 +4087,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -4120,29 +4120,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -4158,20 +4158,20 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Namespace of the resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// use static token to authenticate with
@@ -4184,29 +4184,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -4218,39 +4218,39 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the Secret resource being referred to.
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace of the Secret resource being referred to.
 					// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 
 				// Remote namespace to fetch the secrets from
 				remoteNamespace?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// configures the Kubernetes server Address.
 				server?: {
@@ -4263,29 +4263,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the object located at the provider type.
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace the Provider type is in.
 						// Can only be defined when used in a ClusterSecretStore.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// The type of provider to use such as "Secret", or "ConfigMap".
 						type!: "Secret" | "ConfigMap"
@@ -4322,29 +4322,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Token authenticates with Nebius SecretStash by presenting a token.
@@ -4354,29 +4354,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// WorkloadIdentity defines configuration for workload identity authentication to Nebius IAM.
@@ -4386,7 +4386,7 @@ import (
 						iamServiceAccountID!: strings.MinRunes(
 							1,
 						) &
-						=~"^serviceaccount-[a-z][a-z0-9]{2}"
+							=~"^serviceaccount-[a-z][a-z0-9]{2}"
 
 						// ServiceAccountRef references a Kubernetes ServiceAccount used to request a
 						// temporary JWT via the TokenRequest API. The JWT is then exchanged for a
@@ -4402,20 +4402,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -4430,29 +4430,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 			}
@@ -4478,29 +4478,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -4528,29 +4528,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// OnboardbasePasscode is the passcode attached to the API Key
@@ -4560,29 +4560,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -4606,29 +4606,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -4651,29 +4651,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -4744,29 +4744,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Reference to a key in a Secret that contains the App Role secret used
@@ -4779,29 +4779,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -4829,29 +4829,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional service account field containing the name of a Kubernetes ServiceAccount.
@@ -4869,20 +4869,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -4902,29 +4902,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// UserPass authenticates with OpenBao by passing a username/password pair
@@ -4944,29 +4944,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Username is a username used to authenticate using the [UserPass
@@ -4990,29 +4990,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -5057,29 +5057,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// PrivateKey is the user's API Signing Key in PEM format, used for authentication.
@@ -5089,29 +5089,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -5151,20 +5151,20 @@ import (
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Namespace of the resource being referred to.
 					// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 
 				// Vault is the vault's OCID of the specific vault where secret is located.
@@ -5187,29 +5187,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the object located at the provider type.
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace the Provider type is in.
 							// Can only be defined when used in a ClusterSecretStore.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 							// The type of provider to use such as "Secret", or "ConfigMap".
 							type!: "Secret" | "ConfigMap"
@@ -5223,29 +5223,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -5256,29 +5256,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -5293,29 +5293,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -5346,29 +5346,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -5379,29 +5379,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -5416,29 +5416,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -5461,29 +5461,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -5508,29 +5508,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -5550,29 +5550,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -5591,29 +5591,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -5638,20 +5638,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -5682,29 +5682,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -5731,29 +5731,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -5775,29 +5775,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -5820,29 +5820,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -5871,29 +5871,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -5912,29 +5912,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// Value can be specified directly to set a value without using a secret.
@@ -5958,29 +5958,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -6019,29 +6019,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Reference to a key in a Secret that contains the App Role secret used
@@ -6054,29 +6054,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -6092,29 +6092,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Path where the Certificate authentication backend is mounted
@@ -6129,29 +6129,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// VaultRole specifies the Vault role to use for TLS certificate authentication.
@@ -6183,29 +6183,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -6221,20 +6221,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Specify a service account with Workload Identity
@@ -6263,20 +6263,20 @@ import (
 								name!: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Namespace of the resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 					}
@@ -6301,20 +6301,20 @@ import (
 								name!: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Namespace of the resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -6336,29 +6336,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 
 							// The SecretAccessKey is used for authentication
@@ -6368,29 +6368,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 
 							// The SessionToken used for authentication
@@ -6402,29 +6402,29 @@ import (
 								key?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[-._a-zA-Z0-9]+$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[-._a-zA-Z0-9]+$"
 
 								// The name of the Secret resource being referred to.
 								name?: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// The namespace of the Secret resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -6471,20 +6471,20 @@ import (
 								name!: strings.MaxRunes(
 									253,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Namespace of the resource being referred to.
 								// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 								namespace?: strings.MaxRunes(
 									63,
 								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									strings.MinRunes(
+										1,
+									) &
+									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}
 						}
 
@@ -6504,29 +6504,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -6551,29 +6551,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Optional service account field containing the name of a kubernetes ServiceAccount.
@@ -6591,20 +6591,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 
@@ -6624,29 +6624,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Username is an LDAP username used to authenticate using the LDAP Vault
@@ -6669,29 +6669,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// UserPass authenticates with Vault by passing username/password pair
@@ -6709,29 +6709,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Username is a username used to authenticate using the UserPass Vault
@@ -6752,29 +6752,29 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					// Can only be defined when used in a ClusterSecretStore.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -6833,29 +6833,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// KeySecretRef to a key in a Secret resource containing client private key
@@ -6867,29 +6867,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -6913,29 +6913,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretAccessKey is the reference to the secret containing the Secret Access Key.
@@ -6945,29 +6945,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// Token is the reference to the secret containing the STS(Security Token Service) Token.
@@ -6977,29 +6977,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -7026,29 +7026,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// SecretKeySelector is a reference to a specific 'key' within a Secret resource.
@@ -7059,29 +7059,29 @@ import (
 							key?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// The name of the Secret resource being referred to.
 							name?: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// The namespace of the Secret resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 					}
 				}
@@ -7101,28 +7101,28 @@ import (
 					key?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[-._a-zA-Z0-9]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[-._a-zA-Z0-9]+$"
 
 					// The name of the object located at the provider type.
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// The namespace the Provider type is in.
 					namespace?: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// The type of provider to use such as "Secret", or "ConfigMap".
 					type!: "Secret" | "ConfigMap"
@@ -7153,29 +7153,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}]
 
@@ -7201,29 +7201,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// WorkloadIdentity configures workload identity federation with Yandex Cloud.
@@ -7247,20 +7247,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// TokenExchangeEndpoint is the host:port of the Yandex Cloud token exchange service.
@@ -7279,29 +7279,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 
@@ -7340,29 +7340,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 
 					// WorkloadIdentity configures workload identity federation with Yandex Cloud.
@@ -7386,20 +7386,20 @@ import (
 							name!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Namespace of the resource being referred to.
 							// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}
 
 						// TokenExchangeEndpoint is the host:port of the Yandex Cloud token exchange service.
@@ -7418,29 +7418,29 @@ import (
 						key?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[-._a-zA-Z0-9]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[-._a-zA-Z0-9]+$"
 
 						// The name of the Secret resource being referred to.
 						name?: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// The namespace of the Secret resource being referred to.
 						// Ignored if referent is not cluster-scoped, otherwise defaults to the namespace of the referent.
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 					}
 				}
 

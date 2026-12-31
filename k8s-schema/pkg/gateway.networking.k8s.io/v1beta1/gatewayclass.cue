@@ -38,10 +38,10 @@ import (
 		controllerName!: strings.MaxRunes(
 			253,
 		) &
-		strings.MinRunes(
-			1,
-		) &
-		=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 		// Description helps describe a GatewayClass with more details.
 		description?: strings.MaxRunes(
@@ -72,16 +72,16 @@ import (
 			group!: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent.
 			kind!: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			name!: strings.MaxRunes(
@@ -96,10 +96,10 @@ import (
 			namespace?: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}
 	}
 
@@ -140,10 +140,10 @@ import (
 			reason!: strings.MaxRunes(
 				1024,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -152,7 +152,7 @@ import (
 			type!: strings.MaxRunes(
 				316,
 			) &
-			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// SupportedFeatures is the set of features the GatewayClass support.

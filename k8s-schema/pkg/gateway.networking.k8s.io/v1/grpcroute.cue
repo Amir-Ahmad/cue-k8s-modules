@@ -99,10 +99,10 @@ import (
 		hostnames?: list.MaxItems(16) & [...strings.MaxRunes(
 			253,
 		) &
-		strings.MinRunes(
-			1,
-		) &
-		=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
+			strings.MinRunes(
+				1,
+			) &
+			=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
 
 		// ParentRefs references the resources (usually Gateways) that a Route wants
 		// to be attached to. Note that the referenced parent resource needs to
@@ -164,7 +164,7 @@ import (
 			group?: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent.
 			//
@@ -177,10 +177,10 @@ import (
 			kind?: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			//
@@ -204,10 +204,10 @@ import (
 			namespace?: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 			// Port is the network port this Route targets. It can be interpreted
 			// differently based on the type of parent resource.
@@ -262,10 +262,10 @@ import (
 			sectionName?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 
 		// Rules are a list of GRPC matchers, filters and actions.
@@ -319,16 +319,16 @@ import (
 						group!: strings.MaxRunes(
 							253,
 						) &
-						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 						kind!: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
@@ -371,10 +371,10 @@ import (
 							name!: strings.MaxRunes(
 								256,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							value!: strings.MaxRunes(
@@ -430,10 +430,10 @@ import (
 							name!: strings.MaxRunes(
 								256,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							value!: strings.MaxRunes(
@@ -487,7 +487,7 @@ import (
 							group?: strings.MaxRunes(
 								253,
 							) &
-							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is the Kubernetes resource kind of the referent. For example
 							// "Service".
@@ -506,10 +506,10 @@ import (
 							kind?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
@@ -530,10 +530,10 @@ import (
 							namespace?: strings.MaxRunes(
 								63,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 							// Port specifies the destination port number to use for this resource.
 							// Port is required when the referent is a Kubernetes Service. In this
@@ -595,10 +595,10 @@ import (
 							name!: strings.MaxRunes(
 								256,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							value!: strings.MaxRunes(
@@ -654,10 +654,10 @@ import (
 							name!: strings.MaxRunes(
 								256,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							value!: strings.MaxRunes(
@@ -700,7 +700,7 @@ import (
 				group?: strings.MaxRunes(
 					253,
 				) &
-				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the Kubernetes resource kind of the referent. For example
 				// "Service".
@@ -719,10 +719,10 @@ import (
 				kind?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
@@ -743,10 +743,10 @@ import (
 				namespace?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port specifies the destination port number to use for this resource.
 				// Port is required when the referent is a Kubernetes Service. In this
@@ -810,16 +810,16 @@ import (
 					group!: strings.MaxRunes(
 						253,
 					) &
-					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 					kind!: strings.MaxRunes(
 						63,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
@@ -862,10 +862,10 @@ import (
 						name!: strings.MaxRunes(
 							256,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						value!: strings.MaxRunes(
@@ -921,10 +921,10 @@ import (
 						name!: strings.MaxRunes(
 							256,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						value!: strings.MaxRunes(
@@ -978,7 +978,7 @@ import (
 						group?: strings.MaxRunes(
 							253,
 						) &
-						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is the Kubernetes resource kind of the referent. For example
 						// "Service".
@@ -997,10 +997,10 @@ import (
 						kind?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
@@ -1021,10 +1021,10 @@ import (
 						namespace?: strings.MaxRunes(
 							63,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// Port specifies the destination port number to use for this resource.
 						// Port is required when the referent is a Kubernetes Service. In this
@@ -1086,10 +1086,10 @@ import (
 						name!: strings.MaxRunes(
 							256,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						value!: strings.MaxRunes(
@@ -1145,10 +1145,10 @@ import (
 						name!: strings.MaxRunes(
 							256,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						value!: strings.MaxRunes(
@@ -1250,10 +1250,10 @@ import (
 					name!: strings.MaxRunes(
 						256,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 					// Type specifies how to match against the value of the header.
 					type?: "Exact" | "RegularExpression"
@@ -1301,10 +1301,10 @@ import (
 			name?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 	}
 
@@ -1371,10 +1371,10 @@ import (
 				reason!: strings.MaxRunes(
 					1024,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
@@ -1383,7 +1383,7 @@ import (
 				type!: strings.MaxRunes(
 					316,
 				) &
-				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+					=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 			}]
 
 			// ControllerName is a domain/path string that indicates the name of the
@@ -1402,10 +1402,10 @@ import (
 			controllerName!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// ParentRef corresponds with a ParentRef in the spec that this
 			// RouteParentStatus struct describes the status of.
@@ -1419,7 +1419,7 @@ import (
 				group?: strings.MaxRunes(
 					253,
 				) &
-				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				//
@@ -1432,10 +1432,10 @@ import (
 				kind?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				//
@@ -1459,10 +1459,10 @@ import (
 				namespace?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port is the network port this Route targets. It can be interpreted
 				// differently based on the type of parent resource.
@@ -1517,10 +1517,10 @@ import (
 				sectionName?: strings.MaxRunes(
 					253,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}
 		}]
 	}

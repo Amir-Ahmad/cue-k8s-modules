@@ -60,10 +60,10 @@ import (
 			secretKey!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[-._a-zA-Z0-9]+$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[-._a-zA-Z0-9]+$"
 
 			// SourceRef allows you to override the source
 			// from which the value will be pulled.
@@ -104,10 +104,10 @@ import (
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 
 				// SecretStoreRef defines which SecretStore to fetch the ExternalSecret data.
@@ -120,10 +120,10 @@ import (
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 			}
 		}]
@@ -268,10 +268,10 @@ import (
 					name!: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 
 				// SecretStoreRef defines which SecretStore to fetch the ExternalSecret data.
@@ -284,10 +284,10 @@ import (
 					name?: strings.MaxRunes(
 						253,
 					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}
 			}
 		}]
@@ -319,10 +319,10 @@ import (
 			name?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}
 
 		// SyncWindows optionally restricts when periodic refreshes may occur.
@@ -348,7 +348,7 @@ import (
 				schedule!: strings.MinRunes(
 					1,
 				) &
-				=~"^(@(annually|yearly|monthly|weekly|daily|midnight|hourly)|@every [^\\s]+.*|[^\\s]+( [^\\s]+){4})$"
+					=~"^(@(annually|yearly|monthly|weekly|daily|midnight|hourly)|@every [^\\s]+.*|[^\\s]+( [^\\s]+){4})$"
 			}]
 		}
 
@@ -388,10 +388,10 @@ import (
 			name?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Template defines a blueprint for the created Secret resource.
 			template?: {
@@ -421,10 +421,10 @@ import (
 							key!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// TemplateScope specifies how the template keys should be interpreted.
 							templateAs?: "Values" | "KeysAndValues"
@@ -434,10 +434,10 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 					}
 					literal?: string
 
@@ -449,10 +449,10 @@ import (
 							key!: strings.MaxRunes(
 								253,
 							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[-._a-zA-Z0-9]+$"
+								strings.MinRunes(
+									1,
+								) &
+								=~"^[-._a-zA-Z0-9]+$"
 
 							// TemplateScope specifies how the template keys should be interpreted.
 							templateAs?: "Values" | "KeysAndValues"
@@ -462,10 +462,10 @@ import (
 						name!: strings.MaxRunes(
 							253,
 						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 					}
 
 					// Target specifies where to place the template result.

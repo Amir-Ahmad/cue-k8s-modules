@@ -110,16 +110,16 @@ import (
 			group!: strings.MaxRunes(
 				253,
 			) &
-			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the target resource.
 			kind!: strings.MaxRunes(
 				63,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the target resource.
 			name!: strings.MaxRunes(
@@ -143,10 +143,10 @@ import (
 			sectionName?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 
 		// Validation contains backend TLS validation configuration.
@@ -201,16 +201,16 @@ import (
 				group!: strings.MaxRunes(
 					253,
 				) &
-				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 				kind!: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
@@ -234,10 +234,10 @@ import (
 			hostname!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// SubjectAltNames contains one or more Subject Alternative Names.
 			// When specified the certificate served from the backend MUST
@@ -252,10 +252,10 @@ import (
 				hostname?: strings.MaxRunes(
 					253,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Type determines the format of the Subject Alternative Name. Always required.
 				//
@@ -271,10 +271,10 @@ import (
 				uri?: strings.MaxRunes(
 					253,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^(([^:/?#]+):)(//([^/?#]*))([^?#]*)(\\?([^#]*))?(#(.*))?"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^(([^:/?#]+):)(//([^/?#]*))([^?#]*)(\\?([^#]*))?(#(.*))?"
 			}]
 
 			// WellKnownCACertificates specifies whether a well-known set of CA certificates
@@ -299,10 +299,10 @@ import (
 			wellKnownCACertificates?: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^(System|([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]))$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^(System|([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]))$"
 		}
 	}
 
@@ -350,7 +350,7 @@ import (
 				group?: strings.MaxRunes(
 					253,
 				) &
-				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				//
@@ -363,10 +363,10 @@ import (
 				kind?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				//
@@ -390,10 +390,10 @@ import (
 				namespace?: strings.MaxRunes(
 					63,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port is the network port this Route targets. It can be interpreted
 				// differently based on the type of parent resource.
@@ -448,10 +448,10 @@ import (
 				sectionName?: strings.MaxRunes(
 					253,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}
 
 			// Conditions describes the status of the Policy with respect to the given Ancestor.
@@ -482,10 +482,10 @@ import (
 				reason!: strings.MaxRunes(
 					1024,
 				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
@@ -494,7 +494,7 @@ import (
 				type!: strings.MaxRunes(
 					316,
 				) &
-				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+					=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 			}]
 
 			// ControllerName is a domain/path string that indicates the name of the
@@ -513,10 +513,10 @@ import (
 			controllerName!: strings.MaxRunes(
 				253,
 			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 		}]
 	}
 
