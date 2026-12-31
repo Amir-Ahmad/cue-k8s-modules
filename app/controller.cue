@@ -12,6 +12,13 @@ import (
 #JobController:         "Job"
 #ControllerType:        #DeploymentController | #StatefulSetController | #DaemonSetController | #CronJobController | #JobController
 
+#PDBConfig: k8s.#PodDisruptionBudgetSpec & {
+	selector?: _|_
+	let availability = (int & >=0) | =~"^(100|[0-9]{1,2})%$"
+	({minAvailable!: availability, maxUnavailable?: _|_} |
+		{maxUnavailable!: availability, minAvailable?: _|_})
+}
+
 #ControllerConfig: {
 	type!:    #ControllerType
 	metadata: k8s.#Metadata
@@ -23,6 +30,10 @@ import (
 	// A minimal service is automatically created when there is 1+ exposed port.
 	// service.spec or service.metadata can be specified here for additional customisation.
 	service: #ServiceConfig
+
+	// Create a PodDisruptionBudget with the controller's selector.
+	// Set exactly one of minAvailable or maxUnavailable, e.g. pdb: maxUnavailable: "25%".
+	pdb?: #PDBConfig
 
 	// volume, container and initContainer are a port of #PodConfig but for ease of use,
 	// they can be specified directly in the controller.
@@ -163,6 +174,19 @@ import (
 		},
 		if c.type == #JobController {
 			(#Job & {#config: c}).out
+		},
+		if c.pdb != _|_ {
+			k8s.#PodDisruptionBudget & {
+				metadata: {
+					name:      c.metadata.name
+					namespace: c.metadata.namespace
+					labels:    c.metadata.labels
+				}
+				spec: {
+					selector: matchLabels: c.selectorLabels
+					for k, v in c.pdb {(k): v}
+				}
+			}
 		},
 		if len(combinedPorts) > 0 {
 			(#Service & {

@@ -128,6 +128,10 @@ import (
 	kind:       "NetworkPolicy"
 }
 
+#PodDisruptionBudgetSpec: policy_v1.#PodDisruptionBudgetSpec & {
+	unhealthyPodEvictionPolicy?: policy_v1.#IfHealthyBudget | policy_v1.#AlwaysAllow
+}
+
 #PodDisruptionBudget: policy_v1.#PodDisruptionBudget & {
 	apiVersion: "policy/v1"
 	kind:       "PodDisruptionBudget"
