@@ -21,14 +21,14 @@ import (
 	object: [T=string]: [string]: [string]: {
 		metadata: labels: X.common.labels
 		if T == "namespaced" {
-			metadata: namespace: string | *common.namespace
+			metadata: commonMetadata
 		}
 	}
 
 	// Common settings apply to all resources
 	common: {
 		// Specify a default namespace for namespaced resources. Can be overwritten by metadata.namespace on any resource
-		namespace!: string
+		namespace?: string
 
 		// Labels will be added to all resources
 		labels: [string]:                 string
@@ -39,8 +39,10 @@ import (
 	}
 
 	let commonMetadata = {
-		namespace: string | *X.common.namespace
-		labels:    X.common.labels
+		if X.common.namespace != _|_ {
+			namespace: string | *X.common.namespace
+		}
+		labels: X.common.labels
 	}
 
 	controller: [n=string]: C={
@@ -50,9 +52,11 @@ import (
 		}
 
 		service: metadata: commonMetadata & {
-			name:      string | *n
-			namespace: C.metadata.namespace
-			labels:    selectorLabels
+			name: string | *n
+			if C.metadata.namespace != _|_ {
+				namespace: C.metadata.namespace
+			}
+			labels: selectorLabels
 		}
 
 		pod: metadata: labels: common.podLabels & selectorLabels
@@ -96,19 +100,31 @@ import (
 	// k8s objects in format Kind: Namespace: Name: {}
 	object: [string]: [string]: [string]: k8s.#Object
 
-	for n, cmap in c.configmap {
+	// Validate namespaces before using them as object keys.
+	for path, resources in {
+		configmap:  c.configmap
+		controller: c.controller
+		ingress:    c.ingress
+		for scope, kinds in c.object if scope == "namespaced" for kind, objects in kinds {
+			"object.namespaced.\(kind)": objects
+		}
+	} for name, resource in resources if resource.metadata.namespace == _|_ {
+		out: error("set common.namespace or \(path).\(name).metadata.namespace")
+	}
+
+	for cmap in c.configmap if cmap.metadata.namespace != _|_ {
 		let obj = (#ConfigMap & {#config: cmap}).out
 		object: ConfigMap: "\(obj.metadata.namespace)": "\(obj.metadata.name)": obj
 	}
 
-	for n, controller in c.controller {
+	for controller in c.controller if controller.metadata.namespace != _|_ {
 		// Add controller objects
 		for obj in (#Controller & {#config: controller}).out {
 			object: "\(obj.kind)": "\(obj.metadata.namespace)": "\(obj.metadata.name)": obj
 		}
 	}
 
-	for ingress in c.ingress {
+	for ingress in c.ingress if ingress.metadata.namespace != _|_ {
 		let obj = (#Ingress & {#config: ingress}).out
 		object: "\(obj.kind)": "\(obj.metadata.namespace)": "\(obj.metadata.name)": obj
 	}

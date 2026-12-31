@@ -1,0 +1,56 @@
+! exec cue export -e out --out yaml ./apps/...
+stderr 'set common\.namespace or ingress\.hello\.metadata\.namespace'
+! stderr 'invalid dynamic field key'
+
+! exec cue export -e controllerOut ./apps/...
+stderr 'set common\.namespace or controller\.web\.metadata\.namespace'
+! stderr 'invalid dynamic field key'
+
+! exec cue export -e configmapOut ./apps/...
+stderr 'set common\.namespace or configmap\.settings\.metadata\.namespace'
+! stderr 'invalid dynamic field key'
+
+! exec cue export -e objectOut ./apps/...
+stderr 'set common\.namespace or object\.namespaced\.Secret\.token\.metadata\.namespace'
+
+exec cue export -e override --out yaml ./apps/...
+stdout 'namespace: custom'
+
+-- apps/foo.cue --
+package app
+
+out: (#App & {config: #Config}).out
+override: (#App & {config: #Config & {ingress: hello: metadata: namespace: "custom"}}).out
+
+controllerOut: (#App & {config: {
+	name: "foo"
+	controller: web: {
+		type: "Deployment"
+		container: web: {
+			image: "nginx:latest"
+			port: http: port: 8080
+		}
+	}
+}}).out
+
+configmapOut: (#App & {config: {
+	name: "foo"
+	configmap: settings: data: key: "value"
+}}).out
+
+objectOut: (#App & {config: {
+	name: "foo"
+	object: namespaced: Secret: token: {}
+}}).out
+
+#Config: {
+	name: "foo"
+	ingress: hello: {
+		type: "HTTPRoute"
+		hostnames: ["hello.example.com"]
+		serviceName: "hello"
+		servicePort: 8080
+		...
+	}
+	...
+}
