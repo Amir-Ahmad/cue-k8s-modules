@@ -53,6 +53,20 @@ out: (#App & {config: {
 				storageClassName: "fast-ssd"
 			}
 		}
+
+		PodDisruptionBudget: web: spec: {
+			minAvailable: 1
+			selector: matchLabels: app: "web"
+		}
+
+		HorizontalPodAutoscaler: web: spec: {
+			scaleTargetRef: {
+				apiVersion: "apps/v1"
+				kind: "Deployment"
+				name: "web"
+			}
+			maxReplicas: 5
+		}
 	}
 }}).out
 
@@ -128,3 +142,28 @@ out: (#App & {config: {
       requests:
         storage: 10Gi
     storageClassName: fast-ssd
+- apiVersion: policy/v1
+  kind: PodDisruptionBudget
+  metadata:
+    name: web
+    namespace: namespaced-test
+    labels:
+      app.kubernetes.io/name: rbac-app
+  spec:
+    minAvailable: 1
+    selector:
+      matchLabels:
+        app: web
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    name: web
+    namespace: namespaced-test
+    labels:
+      app.kubernetes.io/name: rbac-app
+  spec:
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: web
+    maxReplicas: 5

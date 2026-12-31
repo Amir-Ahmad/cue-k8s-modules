@@ -14,20 +14,22 @@ import (
 // Add typing for a bunch of common resources
 
 // Namespaced resources
-#ObjectMap: namespaced: ConfigMap?: [string]:             k8s.#ConfigMap
-#ObjectMap: namespaced: Secret?: [string]:                k8s.#Secret
-#ObjectMap: namespaced: Service?: [string]:               k8s.#Service
-#ObjectMap: namespaced: Deployment?: [string]:            k8s.#Deployment
-#ObjectMap: namespaced: StatefulSet?: [string]:           k8s.#StatefulSet
-#ObjectMap: namespaced: DaemonSet?: [string]:             k8s.#DaemonSet
-#ObjectMap: namespaced: Job?: [string]:                   k8s.#Job
-#ObjectMap: namespaced: CronJob?: [string]:               k8s.#CronJob
-#ObjectMap: namespaced: Ingress?: [string]:               k8s.#Ingress
-#ObjectMap: namespaced: ServiceAccount?: [string]:        k8s.#ServiceAccount
-#ObjectMap: namespaced: Role?: [string]:                  k8s.#Role
-#ObjectMap: namespaced: RoleBinding?: [string]:           k8s.#RoleBinding
-#ObjectMap: namespaced: NetworkPolicy?: [string]:         k8s.#NetworkPolicy
-#ObjectMap: namespaced: PersistentVolumeClaim?: [string]: k8s.#PersistentVolumeClaim
+#ObjectMap: namespaced: ConfigMap?: [string]:               k8s.#ConfigMap
+#ObjectMap: namespaced: Secret?: [string]:                  k8s.#Secret
+#ObjectMap: namespaced: Service?: [string]:                 k8s.#Service
+#ObjectMap: namespaced: Deployment?: [string]:              k8s.#Deployment
+#ObjectMap: namespaced: StatefulSet?: [string]:             k8s.#StatefulSet
+#ObjectMap: namespaced: DaemonSet?: [string]:               k8s.#DaemonSet
+#ObjectMap: namespaced: Job?: [string]:                     k8s.#Job
+#ObjectMap: namespaced: CronJob?: [string]:                 k8s.#CronJob
+#ObjectMap: namespaced: Ingress?: [string]:                 k8s.#Ingress
+#ObjectMap: namespaced: ServiceAccount?: [string]:          k8s.#ServiceAccount
+#ObjectMap: namespaced: Role?: [string]:                    k8s.#Role
+#ObjectMap: namespaced: RoleBinding?: [string]:             k8s.#RoleBinding
+#ObjectMap: namespaced: NetworkPolicy?: [string]:           k8s.#NetworkPolicy
+#ObjectMap: namespaced: PersistentVolumeClaim?: [string]:   k8s.#PersistentVolumeClaim
+#ObjectMap: namespaced: PodDisruptionBudget?: [string]:     k8s.#PodDisruptionBudget
+#ObjectMap: namespaced: HorizontalPodAutoscaler?: [string]: k8s.#HorizontalPodAutoscaler
 
 // Cluster scoped resources
 #ObjectMap: clusterscoped: Namespace?: [string]:          k8s.#Namespace

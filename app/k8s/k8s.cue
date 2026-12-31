@@ -3,6 +3,8 @@ package k8s
 import (
 	admission_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/admissionregistration/v1"
 	apps_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/apps/v1"
+	autoscaling_v2 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/autoscaling/v2"
+	policy_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/policy/v1"
 	core_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/core/v1"
 	net_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/networking/v1"
 	batch_v1 "github.com/amir-ahmad/cue-k8s-modules/k8s-schema/pkg/k8s.io/api/batch/v1"
@@ -124,6 +126,16 @@ import (
 #NetworkPolicy: net_v1.#NetworkPolicy & {
 	apiVersion: "networking.k8s.io/v1"
 	kind:       "NetworkPolicy"
+}
+
+#PodDisruptionBudget: policy_v1.#PodDisruptionBudget & {
+	apiVersion: "policy/v1"
+	kind:       "PodDisruptionBudget"
+}
+
+#HorizontalPodAutoscaler: autoscaling_v2.#HorizontalPodAutoscaler & {
+	apiVersion: "autoscaling/v2"
+	kind:       "HorizontalPodAutoscaler"
 }
 
 #Metadata: meta_v1.#ObjectMeta
