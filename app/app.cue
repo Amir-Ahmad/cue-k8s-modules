@@ -113,7 +113,9 @@ import (
 		object: "\(obj.kind)": "\(obj.metadata.namespace)": "\(obj.metadata.name)": obj
 	}
 
-	// output abstracted objects along with any objects defined in #AppConfig
+	// Constrain out to a list so exporting it also validates unused config fields.
+	out: ({config: c} & {config: #AppConfig, out: [...]}).out
+
 	out: list.Concat([[
 		for kind in object
 		for ns in kind

@@ -1,0 +1,48 @@
+# Export just .out, not the entire #App: unused config fields must still fail.
+! exec cue export -e out ./controller
+stderr 'config.controller.web.contianer: field not allowed'
+
+! exec cue export -e out ./pod
+stderr 'config.controller.web.pod.volum: field not allowed'
+
+# No ports are exposed, so this service isn't rendered.
+! exec cue export -e out ./service
+stderr 'config.controller.web.service.specc: field not allowed'
+
+-- controller/app.cue --
+package app
+
+out: (#App & {config: {
+	name: "web"
+	common: namespace: "default"
+	controller: web: {
+		type: "Deployment"
+		contianer: web: image: "nginx"
+	}
+}}).out
+
+-- pod/app.cue --
+package app
+
+out: (#App & {config: {
+	name: "web"
+	common: namespace: "default"
+	controller: web: {
+		type: "Deployment"
+		container: web: image: "nginx"
+		pod: volum: data: emptyDir: {}
+	}
+}}).out
+
+-- service/app.cue --
+package app
+
+out: (#App & {config: {
+	name: "web"
+	common: namespace: "default"
+	controller: web: {
+		type: "Deployment"
+		container: web: image: "nginx"
+		service: specc: type: "ClusterIP"
+	}
+}}).out
