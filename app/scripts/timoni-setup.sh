@@ -30,7 +30,7 @@ setup_timoni(){
 
   cat > "${dest}/cue.mod/module.cue" <<'EOF'
 module: "github.com/amir-ahmad/cue-k8s-modules"
-language: version: "v0.12.0"
+language: version: "v0.14.0"
 EOF
 
   cat > "${dest}/timoni.cue" <<'EOF'
